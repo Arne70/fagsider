@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Einfache Satzanalyse | Deutsch für Norwegen</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .tab-active {
+            background-color: #4f46e5;
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.35);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .chunk-btn {
+            transition: all 0.2s ease;
+        }
+        .chunk-btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white font-bold text-lg shadow-md">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-lg sm:text-xl text-slate-900 leading-tight">Satzanalyse <span class="text-indigo-600">Pro</span></h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">Grammatik-Guide & Training (Tysk Vg1/Vg2)</p>
+                </div>
+            </div>
+
+            <!-- Punkte-Anzeige & Navigation -->
+            <div class="flex items-center gap-3 sm:gap-5">
+                <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                    <a href="#theorie" class="px-3 py-1.5 text-sm font-medium rounded-lg text-slate-700 hover:bg-white hover:text-indigo-600 transition">1. Übersicht</a>
+                    <a href="#fragen-und-nordisch" class="px-3 py-1.5 text-sm font-medium rounded-lg text-slate-700 hover:bg-white hover:text-indigo-600 transition">2. Merksätze & Norrøn</a>
+                    <a href="#spiele" class="px-3 py-1.5 text-sm font-medium rounded-lg text-slate-700 hover:bg-white hover:text-indigo-600 transition">3. Spiele & Training</a>
+                </nav>
+
+                <div class="flex items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl">
+                    <i class="fa-solid fa-star text-amber-500"></i>
+                    <span class="text-xs font-semibold text-amber-900 uppercase tracking-wider hidden sm:inline">Punkte:</span>
+                    <span id="global-score" class="font-display font-extrabold text-amber-700 text-base">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-indigo-900 via-indigo-800 to-slate-900 text-white py-12 sm:py-16">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/30 border border-indigo-400/30 text-indigo-200 text-xs font-semibold mb-4">
+                    <span>🇳🇴 Enkel setningsanalyse</span>
+                    <span>•</span>
+                    <span>🇩🇪 Der Schlüssel zum richtigen Kasus</span>
+                </div>
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 leading-tight">
+                    Einfache Satzanalyse: <span class="text-emerald-400">Verstehe die Struktur, meistere den Kasus!</span>
+                </h2>
+                <p class="text-indigo-100 text-base sm:text-lg leading-relaxed mb-8">
+                    Warum braucht man im Deutschen <em>Nominativ, Akkusativ</em> und <em>Dativ</em>? Ganz einfach: Weil jedes Satzglied eine bestimmte Aufgabe hat. Wenn du einen Satz in seine Teile zerlegst, weißt du sofort, welcher Fall (Kasus) richtig ist!
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="#spiele" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/25 transition flex items-center gap-2">
+                        <i class="fa-solid fa-gamepad"></i> Direkt zu den Spielen
+                    </a>
+                    <a href="#theorie" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm sm:text-base border border-white/20 transition">
+                        Zuerst die Regeln lesen
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-16">
+
+        <!-- SEKTION 1: ÜBERSICHT & THEORIE -->
+        <section id="theorie" class="space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+                <div>
+                    <span class="text-indigo-600 font-bold text-sm uppercase tracking-wider">Teil 1 • Grundlagen</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Die 5 wichtigsten Satzmuster</h2>
+                </div>
+                <p class="text-slate-600 text-sm max-w-md">
+                    Wir teilen einen Satz in <strong>Satzglieder</strong> (setningsledd) auf: Subjekt, Verbal, Prädikativ, direktes Objekt und indirektes Objekt.
+                </p>
+            </div>
+
+            <!-- Farblegende -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+                <span class="font-bold text-slate-700 mr-1"><i class="fa-solid fa-palette text-indigo-500 mr-1"></i> Farbcode:</span>
+                <span class="px-3 py-1 rounded-lg bg-blue-100 text-blue-800 font-semibold border border-blue-200">Subjekt (Nominativ)</span>
+                <span class="px-3 py-1 rounded-lg bg-rose-100 text-rose-800 font-semibold border border-rose-200">Verbal (Verb)</span>
+                <span class="px-3 py-1 rounded-lg bg-sky-100 text-sky-800 font-semibold border border-sky-200">Prädikativ (Nominativ)</span>
+                <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-semibold border border-emerald-200">Direktes Objekt (meist Akkusativ)</span>
+                <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-800 font-semibold border border-amber-200">Indirektes Objekt / Nutznießer (Dativ)</span>
+            </div>
+
+            <!-- 5 Karten Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- 1. Subjekt - Verbal -->
+                <div class="glass-card rounded-2xl p-6 shadow-sm hover:shadow-md transition border-t-4 border-t-blue-500">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 font-bold text-xs">Muster 1</span>
+                        <span class="text-xs font-medium text-slate-400">Die Basis</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Subjekt – Verbal</h3>
+                    <p class="text-slate-600 text-sm mb-4">
+                        Die einfachsten Sätze bestehen nur aus dem <strong>Subjekt</strong> (wer etwas tut → <em>Nominativ</em>) und dem <strong>Verbal</strong> (was getan wird).
+                    </p>
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+                        <div class="flex flex-wrap gap-2 items-center text-base sm:text-lg font-semibold">
+                            <span class="px-3 py-1 rounded-lg bg-blue-100 text-blue-900 border border-blue-300" title="Subjekt (Nominativ)">Der Mann</span>
+                            <span class="px-3 py-1 rounded-lg bg-rose-100 text-rose-900 border border-rose-300" title="Verbal">singt.</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2">🇳🇴 <em>Mannen syng.</em> — „Der Mann“ steht im Nominativ.</p>
+                    </div>
+                </div>
+
+                <!-- 2. Subjekt - Verbal - Prädikativ -->
+                <div class="glass-card rounded-2xl p-6 shadow-sm hover:shadow-md transition border-t-4 border-t-sky-500">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-sky-50 text-sky-700 font-bold text-xs">Muster 2</span>
+                        <span class="text-xs font-bold text-sky-600">Immer Nominativ!</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Subjekt – Verbal – Prädikativ</h3>
+                    <p class="text-slate-600 text-sm mb-4">
+                        Ein <strong>Prädikativ</strong> beschreibt, was das Subjekt <em>ist, wird</em> oder <em>bleibt</em>. Es steht immer nach den Verben <strong>sein</strong> (å være), <strong>werden</strong> (å bli) und <strong>bleiben</strong> (å forbli). Da Subjekt und Prädikativ dieselbe Person/Sache sind, stehen beide im <strong>Nominativ</strong>!
+                    </p>
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+                        <div class="flex flex-wrap gap-2 items-center text-base sm:text-lg font-semibold">
+                            <span class="px-3 py-1 rounded-lg bg-blue-100 text-blue-900 border border-blue-300">Er</span>
+                            <span class="px-3 py-1 rounded-lg bg-rose-100 text-rose-900 border border-rose-300">ist</span>
+                            <span class="px-3 py-1 rounded-lg bg-sky-100 text-sky-900 border border-sky-300">mein Freund.</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2">„Er“ = „mein Freund“ → Beide stehen im Nominativ!</p>
+                    </div>
+                </div>
+
+                <!-- 3. Subjekt - Verbal - Direktes Objekt (Akkusativ) -->
+                <div class="glass-card rounded-2xl p-6 shadow-sm hover:shadow-md transition border-t-4 border-t-emerald-500">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-bold text-xs">Muster 3</span>
+                        <span class="text-xs font-bold text-emerald-600">Standard: Akkusativ</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Subjekt – Verbal – Direktes Objekt</h3>
+                    <p class="text-slate-600 text-sm mb-4">
+                        Das direkte Objekt ist das, womit etwas getan wird. Der Normalfall im Deutschen ist: <strong>Direktes Objekt = Akkusativ</strong>.
+                    </p>
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-2.5">
+                        <div class="flex flex-wrap gap-1.5 items-center text-sm sm:text-base font-semibold">
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900">Ich</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900">frage</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300">den Lehrer.</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 items-center text-sm sm:text-base font-semibold">
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900">Der Lehrer</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900">fragt</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300">mich.</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 items-center text-sm sm:text-base font-semibold">
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900">Sie</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900">liest</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300">die Zeitung.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Subjekt - Verbal - Indirektes Objekt - Direktes Objekt -->
+                <div class="glass-card rounded-2xl p-6 shadow-sm hover:shadow-md transition border-t-4 border-t-amber-500">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 font-bold text-xs">Muster 4</span>
+                        <span class="text-xs font-bold text-amber-600">Dativ + Akkusativ</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Subjekt – Verbal – Indirektes Obj. – Direktes Obj.</h3>
+                    <p class="text-slate-600 text-sm mb-4">
+                        Wenn ein Satz zwei Objekte hat, ist das <strong>indirekte Objekt</strong> der Empfänger / Nutznießer (<em>„Nutznießer“</em>) und steht im <strong>Dativ</strong>. Die Sache selbst ist das direkte Objekt (<strong>Akkusativ</strong>).
+                    </p>
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-2.5">
+                        <div class="flex flex-wrap gap-1.5 items-center text-sm sm:text-base font-semibold">
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900">Du</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900">gibst</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">mir</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300">das Geld.</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 items-center text-sm sm:text-base font-semibold">
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900">Ich</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900">stelle</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">dem Mann</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300">eine Frage.</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 items-center text-sm sm:text-base font-semibold">
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900">Ich</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900">leihe</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">einer Frau</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300">das Auto.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPEZIALBOX: DATIV-VERBEN -->
+            <div class="bg-gradient-to-r from-amber-50 to-orange-50 rounded-2xl p-6 sm:p-8 border border-amber-200 shadow-sm">
+                <div class="flex flex-col lg:flex-row gap-6 items-start">
+                    <div class="flex-1">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-200/70 text-amber-900 font-bold text-xs mb-3">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Wichtige Ausnahme: Dativ-Verben!
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mb-2">
+                            Verben mit direktem Objekt im Dativ („Nutznießer“)
+                        </h3>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-4">
+                            Einige wenige deutsche Verben verlangen ein direktes Objekt im <strong>Dativ</strong> statt im Akkusativ! Warum? Weil das Objekt bei diesen Verben immer ein <strong>Nutznießer</strong> (<em>nyttemottakar</em> – jemand, dem etwas nützt, gefällt oder gehört) ist.
+                        </p>
+
+                        <!-- Liste der 9 Verben aus dem Dokument -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-4">
+                            <div class="bg-white px-3 py-2 rounded-xl border border-amber-200/80 text-sm">
+                                <span class="font-bold text-amber-900">begegnen</span>
+                                <span class="block text-xs text-slate-500">møte (tilfeldig)</span>
+                            </div>
+                            <div class="bg-white px-3 py-2 rounded-xl border border-amber-200/80 text-sm">
+                                <span class="font-bold text-amber-900">danken</span>
+                                <span class="block text-xs text-slate-500">takke</span>
+                            </div>
+                            <div class="bg-white px-3 py-2 rounded-xl border border-amber-200/80 text-sm">
+                                <span class="font-bold text-amber-900">gefallen</span>
+                                <span class="block text-xs text-slate-500">like / falle i smak</span>
+                            </div>
+                            <div class="bg-white px-3 py-2 rounded-xl border border-amber-200/80 text-sm">
+                                <span class="font-bold text-amber-900">gehören</span>
+                                <span class="block text-xs text-slate-500">tilhøre</span>
+                            </div>
+                            <div class="bg-white px-3 py-2 rounded-xl border border-amber-200/80 text-sm">
+                                <span class="font-bold text-amber-900">zuhören</span>
+                                <span class="block text-xs text-slate-500">høre på / lytte</span>
+                            </div>
+                            <div class="bg-white px-3 py-2 rounded-xl border border-amber-200/80 text-sm">
+                                <span class="font-bold text-amber-900">glauben</span>
+                                <span class="block text-xs text-slate-500">tro (på noen)</span>
+                            </div>
+                            <div class="bg-white px-3 py-2 rounded-xl border border-amber-200/80 text-sm">
+                                <span class="font-bold text-amber-900">gratulieren</span>
+                                <span class="block text-xs text-slate-500">gratulere</span>
+                            </div>
+                            <div class="bg-white px-3 py-2 rounded-xl border border-amber-200/80 text-sm">
+                                <span class="font-bold text-amber-900">helfen</span>
+                                <span class="block text-xs text-slate-500">hjelpe</span>
+                            </div>
+                            <div class="bg-white px-3 py-2 rounded-xl border border-amber-200/80 text-sm">
+                                <span class="font-bold text-amber-900">schmecken</span>
+                                <span class="block text-xs text-slate-500">smake</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Beispiele Dativ-Verben -->
+                    <div class="w-full lg:w-80 bg-white rounded-2xl p-5 border border-amber-200 shadow-sm space-y-3">
+                        <h4 class="font-bold text-slate-900 text-sm uppercase tracking-wider border-b border-slate-100 pb-2">Beispiele im Dativ:</h4>
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 font-semibold text-sm">
+                                <span class="px-2 py-1 rounded bg-blue-100 text-blue-900">Ich</span>
+                                <span class="px-2 py-1 rounded bg-rose-100 text-rose-900">helfe</span>
+                                <span class="px-2 py-1 rounded bg-amber-100 text-amber-900 border border-amber-300">dir.</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Nicht *dich*, sondern Dativ: <strong>dir</strong>!</p>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 font-semibold text-sm">
+                                <span class="px-2 py-1 rounded bg-blue-100 text-blue-900">Er</span>
+                                <span class="px-2 py-1 rounded bg-rose-100 text-rose-900">glaubt</span>
+                                <span class="px-2 py-1 rounded bg-amber-100 text-amber-900 border border-amber-300">dir.</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Han tror deg (du er mottakeren).</p>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 font-semibold text-sm">
+                                <span class="px-2 py-1 rounded bg-blue-100 text-blue-900">Das Auto</span>
+                                <span class="px-2 py-1 rounded bg-rose-100 text-rose-900">gehört</span>
+                                <span class="px-2 py-1 rounded bg-amber-100 text-amber-900 border border-amber-300">dem Mann.</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Bilen tilhører mannen (Dativ: <strong>dem Mann</strong>).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKTION 2: DIE 3 GOLDENEN FRAGEN & SPRACHVERGLEICH -->
+        <section id="fragen-und-nordisch" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Die 3 goldenen Fragen (7 Spalten) -->
+            <div class="lg:col-span-7 bg-indigo-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-indigo-500/20 rounded-full blur-2xl"></div>
+                <span class="text-emerald-400 font-bold text-xs uppercase tracking-wider">Dein Werkzeugkasten</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1 mb-6">Die 3 goldenen Fragen</h2>
+
+                <div class="space-y-4">
+                    <!-- Frage 1 -->
+                    <div class="bg-white/10 border border-white/15 rounded-2xl p-4 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-blue-500 text-white font-display font-extrabold flex items-center justify-center shrink-0 text-lg">1</div>
+                        <div>
+                            <h3 class="font-bold text-lg text-blue-200">Wer tut etwas? <span class="text-xs font-normal text-indigo-300">(Kven gjer noko?)</span></h3>
+                            <p class="text-sm text-indigo-100 mt-1">
+                                Die Person oder Sache, die die Handlung ausführt, ist das <strong>Subjekt</strong> und steht im <span class="px-2 py-0.5 rounded bg-blue-500/40 text-white font-bold">NOMINATIV</span>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Frage 2 -->
+                    <div class="bg-white/10 border border-white/15 rounded-2xl p-4 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500 text-slate-950 font-display font-extrabold flex items-center justify-center shrink-0 text-lg">2</div>
+                        <div>
+                            <h3 class="font-bold text-lg text-emerald-300">Mit wem oder was wird etwas getan? <span class="text-xs font-normal text-indigo-300">(Kva/kven blir gjort noko med?)</span></h3>
+                            <p class="text-sm text-indigo-100 mt-1">
+                                Das, womit direkt etwas gemacht wird, ist das <strong>direkte Objekt</strong> und steht im <span class="px-2 py-0.5 rounded bg-emerald-500/30 text-emerald-200 font-bold">AKKUSATIV</span>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Frage 3 -->
+                    <div class="bg-white/10 border border-white/15 rounded-2xl p-4 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 font-display font-extrabold flex items-center justify-center shrink-0 text-lg">3</div>
+                        <div>
+                            <h3 class="font-bold text-lg text-amber-300">Für wen oder was wird es getan? <span class="text-xs font-normal text-indigo-300">(Kven/kva er dette gjort for?)</span></h3>
+                            <p class="text-sm text-indigo-100 mt-1">
+                                Der Empfänger oder Nutznießer der Handlung steht im <span class="px-2 py-0.5 rounded bg-amber-400/30 text-amber-200 font-bold">DATIV</span>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sprachvergleich Norrøn / Deutsch / Norwegisch (5 Spalten) -->
+            <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 flex flex-col justify-between">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold text-xs mb-3">
+                        <i class="fa-solid fa-earth-europe"></i> Zeig, was in deiner Sprache steckt!
+                    </div>
+                    <h2 class="font-display text-2xl font-extrabold text-slate-900 mb-2">Deutsch ist wie Altnordisch (Norrønt)!</h2>
+                    <p class="text-slate-600 text-sm mb-5">
+                        Früher hatte auch das Norwegische genau dieselben Kasus-Endungen wie das heutige Deutsch. Schau dir denselben Satz durch die Geschichte an:
+                    </p>
+
+                    <div class="space-y-3">
+                        <div class="p-3.5 rounded-xl bg-slate-900 text-white">
+                            <div class="flex justify-between text-xs text-slate-400 mb-1">
+                                <span>⚔️ Gammalnorsk (ca. 1200)</span>
+                                <span class="text-amber-400 font-semibold">Dativ + Akkusativ</span>
+                            </div>
+                            <p class="font-semibold text-base">
+                                Èg gef <span class="text-amber-300 underline decoration-amber-400">bróður mínum</span> <span class="text-emerald-300 underline decoration-emerald-400">boltinn</span>.
+                            </p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-indigo-50 border-2 border-indigo-500">
+                            <div class="flex justify-between text-xs text-indigo-600 font-bold mb-1">
+                                <span>🇩🇪 Modernes Deutsch (Heute)</span>
+                                <span>Genau dasselbe System!</span>
+                            </div>
+                            <p class="font-bold text-slate-900 text-base">
+                                Ich gebe <span class="text-amber-700 bg-amber-100 px-1.5 rounded">meinem Bruder</span> <span class="text-emerald-700 bg-emerald-100 px-1.5 rounded">den Ball</span>.
+                            </p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-200">
+                            <div class="flex justify-between text-xs text-slate-500 mb-1">
+                                <span>📜 Dänisch (ca. 1600-talet)</span>
+                            </div>
+                            <p class="font-medium text-slate-700 text-sm">
+                                Jeg giver <span class="text-amber-700 font-semibold">minem broder</span> den ball.
+                            </p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-200">
+                            <div class="flex justify-between text-xs text-slate-500 mb-1">
+                                <span>🇳🇴 Modernes Norwegisch (Nynorsk)</span>
+                            </div>
+                            <p class="font-medium text-slate-700 text-sm">
+                                Eg gjev bror min ballen. <span class="text-xs text-slate-400">(Kasus verschwunden)</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-500 mt-4 italic">
+                    💡 Wenn du Deutsch lernst, reist du also grammatikalisch in die Wikingerzeit zurück!
+                </p>
+            </div>
+        </section>
+
+        <!-- SEKTION 3: INTERAKTIVE SPIELE & AUFGABEN -->
+        <section id="spiele" class="space-y-6 pt-4">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider">Teil 3 • Interaktives Training</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Teste dein Wissen!</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">
+                    Wähle eines der drei Spiele aus, sammle Punkte und werde zum Satzanalyse-Profi.
+                </p>
+            </div>
+
+            <!-- Spiel-Auswahl Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3">
+                <button onclick="switchGame(1)" id="tab-game-1" class="tab-active px-5 py-3 rounded-2xl font-bold text-sm sm:text-base transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-magnifying-glass"></i> Spiel 1: Satzglieder-Detektiv
+                </button>
+                <button onclick="switchGame(2)" id="tab-game-2" class="bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-5 py-3 rounded-2xl font-bold text-sm sm:text-base transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-bolt"></i> Spiel 2: Kasus-Challenge
+                </button>
+                <button onclick="switchGame(3)" id="tab-game-3" class="bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-5 py-3 rounded-2xl font-bold text-sm sm:text-base transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-puzzle-piece"></i> Spiel 3: Satzbau & Fragen-Speed
+                </button>
+            </div>
+
+            <!-- SPIEL 1: SATZGLIEDER-DETEKTIV -->
+            <div id="game-1-container" class="glass-card rounded-3xl p-6 sm:p-10 shadow-lg border border-slate-200 animate-pop">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Spiel 1 • Analyse-Training</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Satzglieder-Detektiv</h3>
+                        <p class="text-sm text-slate-600">Klicke auf jedes Satzglied und bestimme seine Funktion im Satz!</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">
+                            Satz <span id="g1-current">1</span> / <span id="g1-total">8</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Satz-Anzeige -->
+                <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200 text-center mb-6">
+                    <p class="text-xs text-slate-400 uppercase font-semibold tracking-wider mb-4">Klicke auf einen Baustein, um ihn zu bestimmen:</p>
+                    <div id="g1-chunks" class="flex flex-wrap justify-center gap-3 sm:gap-4">
+                        <!-- Dynamisch gefüllt -->
+                    </div>
+                </div>
+
+                <!-- Auswahl-Buttons für das aktuell ausgewählte Satzglied -->
+                <div id="g1-controls" class="hidden animate-pop bg-indigo-50/70 rounded-2xl p-5 border border-indigo-100 mb-6">
+                    <p class="text-center text-sm font-bold text-indigo-950 mb-3">
+                        Was ist <span id="g1-selected-text" class="px-2.5 py-0.5 rounded bg-indigo-600 text-white">...</span> in diesem Satz?
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                        <button onclick="checkChunkRole('Subjekt')" class="p-3 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-900 font-bold text-xs sm:text-sm border border-blue-300 transition cursor-pointer">
+                            Subjekt<span class="block text-[11px] font-normal opacity-80">(Nominativ)</span>
+                        </button>
+                        <button onclick="checkChunkRole('Verbal')" class="p-3 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 font-bold text-xs sm:text-sm border border-rose-300 transition cursor-pointer">
+                            Verbal<span class="block text-[11px] font-normal opacity-80">(Verb)</span>
+                        </button>
+                        <button onclick="checkChunkRole('Prädikativ')" class="p-3 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs sm:text-sm border border-sky-300 transition cursor-pointer">
+                            Prädikativ<span class="block text-[11px] font-normal opacity-80">(Nominativ)</span>
+                        </button>
+                        <button onclick="checkChunkRole('Direktes Objekt')" class="p-3 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs sm:text-sm border border-emerald-300 transition cursor-pointer">
+                            Direktes Objekt<span class="block text-[11px] font-normal opacity-80">(Akk. / Dativ-Verb)</span>
+                        </button>
+                        <button onclick="checkChunkRole('Indirektes Objekt')" class="p-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm border border-amber-300 transition cursor-pointer col-span-2 sm:col-span-1">
+                            Indirektes Objekt<span class="block text-[11px] font-normal opacity-80">(Dativ / Nutznießer)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feedback & Weiter -->
+                <div id="g1-feedback" class="hidden rounded-2xl p-4 mb-4 text-sm font-medium"></div>
+
+                <div class="flex justify-between items-center">
+                    <button onclick="resetGame1()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline cursor-pointer">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> Neu starten
+                    </button>
+                    <button id="g1-next-btn" onclick="nextSentenceG1()" class="hidden px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition cursor-pointer">
+                        Nächster Satz <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SPIEL 2: KASUS-CHALLENGE -->
+            <div id="game-2-container" class="hidden glass-card rounded-3xl p-6 sm:p-10 shadow-lg border border-slate-200 animate-pop">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Spiel 2 • Lückentext-Duell</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Kasus-Challenge: Nominativ, Akkusativ oder Dativ?</h3>
+                        <p class="text-sm text-slate-600">Analysiere den Satz im Kopf und wähle die richtige Form aus!</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">
+                            Frage <span id="g2-current">1</span> / <span id="g2-total">10</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Hinweis auf norwegische Übersetzung -->
+                <div class="max-w-2xl mx-auto">
+                    <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200 text-center mb-6">
+                        <span id="g2-norwegian" class="inline-block px-3 py-1 rounded-full bg-slate-200/80 text-slate-600 text-xs font-semibold mb-3">
+                            🇳🇴 ...
+                        </span>
+                        <p id="g2-sentence" class="font-display text-xl sm:text-3xl font-bold text-slate-900 leading-relaxed">
+                            ...
+                        </p>
+                    </div>
+
+                    <!-- Antwort-Optionen -->
+                    <div id="g2-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                        <!-- Dynamisch gefüllt -->
+                    </div>
+
+                    <!-- Erklärung -->
+                    <div id="g2-feedback" class="hidden rounded-2xl p-5 mb-6 text-sm leading-relaxed"></div>
+
+                    <div class="flex justify-between items-center">
+                        <button onclick="resetGame2()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline cursor-pointer">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Neu starten
+                        </button>
+                        <button id="g2-next-btn" onclick="nextQuestionG2()" class="hidden px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition cursor-pointer">
+                            Nächste Frage <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPIEL 3: SATZBAU & FRAGEN-SPEED -->
+            <div id="game-3-container" class="hidden glass-card rounded-3xl p-6 sm:p-10 shadow-lg border border-slate-200 animate-pop">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Spiel 3 • Struktur-Meister</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Satzbau-Puzzle</h3>
+                        <p class="text-sm text-slate-600">Bringe die Satzglieder in die richtige Reihenfolge (Muster: Subjekt – Verbal – Indirektes Obj. – Direktes Obj.).</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-bold text-sm">
+                            🔥 Streak: <span id="g3-streak">0</span>
+                        </span>
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">
+                            Runde <span id="g3-current">1</span> / <span id="g3-total">6</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="max-w-2xl mx-auto space-y-6">
+                    <div class="text-center">
+                        <span id="g3-hint" class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+                            Muster: ...
+                        </span>
+                    </div>
+
+                    <!-- Zielbereich (gebauter Satz) -->
+                    <div class="min-h-[76px] bg-indigo-50/60 border-2 border-dashed border-indigo-300 rounded-2xl p-4 flex flex-wrap items-center justify-center gap-2.5" id="g3-target-zone">
+                        <span class="text-slate-400 text-sm italic">Klicke unten auf die Bausteine, um den Satz zu bauen...</span>
+                    </div>
+
+                    <!-- Wort-Pool -->
+                    <div class="flex flex-wrap items-center justify-center gap-3" id="g3-word-pool">
+                        <!-- Dynamisch gefüllt -->
+                    </div>
+
+                    <div id="g3-feedback" class="hidden rounded-2xl p-4 text-sm font-medium text-center"></div>
+
+                    <div class="flex justify-center gap-3 pt-2">
+                        <button onclick="clearG3Attempt()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition cursor-pointer">
+                            <i class="fa-solid fa-eraser mr-1"></i> Zurücksetzen
+                        </button>
+                        <button id="g3-check-btn" onclick="checkG3Sentence()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition cursor-pointer">
+                            <i class="fa-solid fa-check mr-1"></i> Überprüfen
+                        </button>
+                        <button id="g3-next-btn" onclick="nextG3Round()" class="hidden px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition cursor-pointer">
+                            Nächstes Puzzle <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 mt-16 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-white">Satzanalyse Pro</span>
+                <span>•</span>
+                <span>Basierend auf „Enkel analyse“ (Tysk Grammatikk)</span>
+            </div>
+            <p class="text-slate-500">Tipp: Merke dir die 3 goldenen Fragen – dann klappt jeder Kasus!</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIK -->
+    <script>
+        // Globaler Punktestand
+        let globalScore = 0;
+        function addScore(points) {
+            globalScore += points;
+            const scoreEl = document.getElementById('global-score');
+            scoreEl.textContent = globalScore;
+            scoreEl.classList.add('scale-125', 'text-emerald-600');
+            setTimeout(() => scoreEl.classList.remove('scale-125', 'text-emerald-600'), 300);
+        }
+
+        // Tab-Navigation zwischen den Spielen
+        function switchGame(gameNum) {
+            [1, 2, 3].forEach(num => {
+                const container = document.getElementById(`game-${num}-container`);
+                const tab = document.getElementById(`tab-game-${num}`);
+                if (num === gameNum) {
+                    container.classList.remove('hidden');
+                    tab.classList.add('tab-active');
+                    tab.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                } else {
+                    container.classList.add('hidden');
+                    tab.classList.remove('tab-active');
+                    tab.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                }
+            });
+        }
+
+        // ==========================================
+        // SPIEL 1: SATZGLIEDER-DETEKTIV
+        // ==========================================
+        const game1Data = [
+            {
+                chunks: [
+                    { text: "Der Mann", role: "Subjekt", tip: "Wer singt? -> Der Mann (Nominativ)." },
+                    { text: "singt.", role: "Verbal", tip: "Das Verb beschreibt die Handlung." }
+                ]
+            },
+            {
+                chunks: [
+                    { text: "Er", role: "Subjekt", tip: "Wer ist mein Freund? -> Er (Nominativ)." },
+                    { text: "ist", role: "Verbal", tip: "Form von 'sein'." },
+                    { text: "mein Freund.", role: "Prädikativ", tip: "Nach 'sein/werden/bleiben' steht das Prädikativ im Nominativ!" }
+                ]
+            },
+            {
+                chunks: [
+                    { text: "Ich", role: "Subjekt", tip: "Wer fragt? -> Ich (Nominativ)." },
+                    { text: "frage", role: "Verbal", tip: "Das Verb." },
+                    { text: "den Lehrer.", role: "Direktes Objekt", tip: "Wen frage ich? -> Direktes Objekt im Akkusativ." }
+                ]
+            },
+            {
+                chunks: [
+                    { text: "Das Auto", role: "Subjekt", tip: "Was gehört dem Mann? -> Das Auto (Nominativ)." },
+                    { text: "gehört", role: "Verbal", tip: "'gehören' ist ein Dativ-Verb!" },
+                    { text: "dem Mann.", role: "Direktes Objekt", tip: "Direktes Objekt im Dativ (Nutznießer bei 'gehören')." }
+                ]
+            },
+            {
+                chunks: [
+                    { text: "Du", role: "Subjekt", tip: "Wer gibt? -> Du (Nominativ)." },
+                    { text: "gibst", role: "Verbal", tip: "Das Verb." },
+                    { text: "mir", role: "Indirektes Objekt", tip: "Für wen? Empfänger/Nutznießer -> Dativ." },
+                    { text: "das Geld.", role: "Direktes Objekt", tip: "Was wird gegeben? -> Direktes Objekt im Akkusativ." }
+                ]
+            },
+            {
+                chunks: [
+                    { text: "Ich", role: "Subjekt", tip: "Wer hilft? -> Ich (Nominativ)." },
+                    { text: "helfe", role: "Verbal", tip: "'helfen' verlangt immer Dativ!" },
+                    { text: "dir.", role: "Direktes Objekt", tip: "Direktes Objekt im Dativ (Nutznießer)." }
+                ]
+            },
+            {
+                chunks: [
+                    { text: "Sie", role: "Subjekt", tip: "Wer wird Ärztin? -> Sie (Nominativ)." },
+                    { text: "wird", role: "Verbal", tip: "Form von 'werden'." },
+                    { text: "eine gute Ärztin.", role: "Prädikativ", tip: "Nach 'werden' steht immer das Prädikativ im Nominativ!" }
+                ]
+            },
+            {
+                chunks: [
+                    { text: "Ich", role: "Subjekt", tip: "Wer leiht das Auto? -> Ich." },
+                    { text: "leihe", role: "Verbal", tip: "Das Verb." },
+                    { text: "einer Frau", role: "Indirektes Objekt", tip: "Empfängerin (Nutznießer) -> Dativ." },
+                    { text: "das Auto.", role: "Direktes Objekt", tip: "Sache, die verliehen wird -> Akkusativ." }
+                ]
+            }
+        ];
+
+        let g1Index = 0;
+        let g1SelectedChunkIdx = null;
+        let g1SolvedChunks = [];
+
+        const roleColors = {
+            "Subjekt": "bg-blue-100 text-blue-900 border-blue-400",
+            "Verbal": "bg-rose-100 text-rose-900 border-rose-400",
+            "Prädikativ": "bg-sky-100 text-sky-900 border-sky-400",
+            "Direktes Objekt": "bg-emerald-100 text-emerald-900 border-emerald-400",
+            "Indirektes Objekt": "bg-amber-100 text-amber-900 border-amber-400"
+        };
+
+        function renderGame1() {
+            const currentObj = game1Data[g1Index];
+            document.getElementById('g1-current').textContent = g1Index + 1;
+            document.getElementById('g1-total').textContent = game1Data.length;
+            g1SelectedChunkIdx = null;
+            g1SolvedChunks = new Array(currentObj.chunks.length).fill(false);
+
+            document.getElementById('g1-controls').classList.add('hidden');
+            document.getElementById('g1-feedback').classList.add('hidden');
+            document.getElementById('g1-next-btn').classList.add('hidden');
+
+            const chunksContainer = document.getElementById('g1-chunks');
+            chunksContainer.innerHTML = '';
+
+            currentObj.chunks.forEach((chunk, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `g1-chunk-${idx}`;
+                btn.className = "chunk-btn px-5 py-3 rounded-2xl bg-white border-2 border-slate-300 text-slate-900 font-display font-bold text-lg sm:text-xl shadow-sm hover:border-indigo-500 cursor-pointer flex flex-col items-center";
+                btn.innerHTML = `<span>${chunk.text}</span><span id="g1-badge-${idx}" class="text-[11px] font-semibold text-slate-400 mt-1">? Klicken</span>`;
+                btn.onclick = () => selectChunkG1(idx);
+                chunksContainer.appendChild(btn);
+            });
+        }
+
+        function selectChunkG1(idx) {
+            if (g1SolvedChunks[idx]) return;
+            g1SelectedChunkIdx = idx;
+
+            // Markierung aktualisieren
+            game1Data[g1Index].chunks.forEach((_, i) => {
+                const el = document.getElementById(`g1-chunk-${i}`);
+                if (!g1SolvedChunks[i]) {
+                    el.classList.remove('ring-4', 'ring-indigo-300', 'border-indigo-600');
+                }
+            });
+            const activeEl = document.getElementById(`g1-chunk-${idx}`);
+            activeEl.classList.add('ring-4', 'ring-indigo-300', 'border-indigo-600');
+
+            document.getElementById('g1-selected-text').textContent = game1Data[g1Index].chunks[idx].text;
+            document.getElementById('g1-controls').classList.remove('hidden');
+        }
+
+        function checkChunkRole(chosenRole) {
+            if (g1SelectedChunkIdx === null) return;
+            const chunk = game1Data[g1Index].chunks[g1SelectedChunkIdx];
+            const feedbackEl = document.getElementById('g1-feedback');
+            feedbackEl.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-rose-50', 'text-rose-900', 'border-rose-200');
+
+            if (chosenRole === chunk.role) {
+                g1SolvedChunks[g1SelectedChunkIdx] = true;
+                addScore(10);
+
+                const btn = document.getElementById(`g1-chunk-${g1SelectedChunkIdx}`);
+                btn.className = `px-5 py-3 rounded-2xl border-2 font-display font-bold text-lg sm:text-xl shadow-sm flex flex-col items-center ${roleColors[chunk.role]}`;
+                document.getElementById(`g1-badge-${g1SelectedChunkIdx}`).innerHTML = `<i class="fa-solid fa-check mr-1"></i>${chunk.role}`;
+                document.getElementById(`g1-badge-${g1SelectedChunkIdx}`).className = "text-[11px] font-bold mt-1 opacity-90";
+
+                feedbackEl.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+                feedbackEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i> <strong>Richtig! (+10 Punkte)</strong> ${chunk.tip}`;
+
+                document.getElementById('g1-controls').classList.add('hidden');
+                g1SelectedChunkIdx = null;
+
+                // Prüfen ob alle Teile gelöst sind
+                if (g1SolvedChunks.every(Boolean)) {
+                    document.getElementById('g1-next-btn').classList.remove('hidden');
+                }
+            } else {
+                feedbackEl.classList.add('bg-rose-50', 'text-rose-900', 'border', 'border-rose-200');
+                feedbackEl.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1.5"></i> Nicht ganz! „${chunk.text}“ ist kein <strong>${chosenRole}</strong>. Überlege: <em>${chunk.tip.split('->')[0]}</em>`;
+            }
+        }
+
+        function nextSentenceG1() {
+            g1Index = (g1Index + 1) % game1Data.length;
+            renderGame1();
+        }
+
+        function resetGame1() {
+            g1Index = 0;
+            renderGame1();
+        }
+
+        // ==========================================
+        // SPIEL 2: KASUS-CHALLENGE
+        // ==========================================
+        const game2Data = [
+            {
+                norwegian: "🇳🇴 Eg spør læraren.",
+                sentence: "Ich frage _______ (der Lehrer).",
+                options: ["der Lehrer", "den Lehrer", "dem Lehrer"],
+                correct: "den Lehrer",
+                explanation: "<strong>Akkusativ!</strong> ‚fragen‘ ist ein normales Verb mit direktem Objekt im Akkusativ (Wen frage ich? → den Lehrer)."
+            },
+            {
+                norwegian: "🇳🇴 Han er venen min.",
+                sentence: "Er ist _______ (mein Freund).",
+                options: ["mein Freund", "meinen Freund", "meinem Freund"],
+                correct: "mein Freund",
+                explanation: "<strong>Nominativ!</strong> Nach ‚sein‘ steht ein Prädikativ. Subjekt (Er) und Prädikativ (mein Freund) sind dieselbe Person → Nominativ!"
+            },
+            {
+                norwegian: "🇳🇴 Eg hjelper deg.",
+                sentence: "Ich helfe _______ (du).",
+                options: ["du", "dich", "dir"],
+                correct: "dir",
+                explanation: "<strong>Dativ!</strong> ‚helfen‘ ist eines der 9 wichtigen Dativ-Verben (Nutznießer). Deshalb heißt es ‚Ich helfe dir‘."
+            },
+            {
+                norwegian: "🇳🇴 Bilen tilhøyrer mannen.",
+                sentence: "Das Auto gehört _______ (der Mann).",
+                options: ["der Mann", "den Mann", "dem Mann"],
+                correct: "dem Mann",
+                explanation: "<strong>Dativ!</strong> ‚gehören‘ verlangt immer ein Objekt im Dativ (Nutznießer: dem Mann)."
+            },
+            {
+                norwegian: "🇳🇴 Du gjev meg pengane.",
+                sentence: "Du gibst _______ (ich) das Geld.",
+                options: ["ich", "mich", "mir"],
+                correct: "mir",
+                explanation: "<strong>Dativ!</strong> ‚mir‘ ist hier das indirekte Objekt (Empfänger / Nutznießer: Für wen wird es getan?)."
+            },
+            {
+                norwegian: "🇳🇴 Eg låner ei kvinne bilen.",
+                sentence: "Ich leihe _______ (eine Frau) das Auto.",
+                options: ["eine Frau", "einer Frau", "einen Frau"],
+                correct: "einer Frau",
+                explanation: "<strong>Dativ (feminin)!</strong> Die Frau ist die Empfängerin (indirektes Objekt). Feminin Dativ: ‚einer Frau‘."
+            },
+            {
+                norwegian: "🇳🇴 Han trur deg.",
+                sentence: "Er glaubt _______ (du).",
+                options: ["dir", "dich", "du"],
+                correct: "dir",
+                explanation: "<strong>Dativ!</strong> ‚glauben‘ (å tru nokon) gehört zu den Dativ-Verben!"
+            },
+            {
+                norwegian: "🇳🇴 Læraren spør meg.",
+                sentence: "Der Lehrer fragt _______ (ich).",
+                options: ["mir", "mich", "ich"],
+                correct: "mich",
+                explanation: "<strong>Akkusativ!</strong> ‚fragen‘ verlangt Akkusativ (Wen fragt der Lehrer? → mich)."
+            },
+            {
+                norwegian: "🇳🇴 Kaka smakar barnet godt.",
+                sentence: "Der Kuchen schmeckt _______ (das Kind).",
+                options: ["das Kind", "dem Kind", "den Kind"],
+                correct: "dem Kind",
+                explanation: "<strong>Dativ!</strong> ‚schmecken‘ ist ein Dativ-Verb (Nutznießer: dem Kind)."
+            },
+            {
+                norwegian: "🇳🇴 Ho blir ein god lege.",
+                sentence: "Sie wird _______ (ein guter Arzt / eine gute Ärztin).",
+                options: ["eine gute Ärztin", "einer guten Ärztin", "einen guten Arzt"],
+                correct: "eine gute Ärztin",
+                explanation: "<strong>Nominativ!</strong> Nach ‚werden‘ steht das Prädikativ immer im Nominativ!"
+            }
+        ];
+
+        let g2Index = 0;
+        let g2Answered = false;
+
+        function renderGame2() {
+            const q = game2Data[g2Index];
+            g2Answered = false;
+            document.getElementById('g2-current').textContent = g2Index + 1;
+            document.getElementById('g2-total').textContent = game2Data.length;
+            document.getElementById('g2-norwegian').textContent = q.norwegian;
+            document.getElementById('g2-sentence').innerHTML = q.sentence.replace('_______', '<span class="px-3 py-0.5 rounded-lg bg-indigo-100 text-indigo-700 border-b-2 border-indigo-500">_______</span>');
+
+            const fb = document.getElementById('g2-feedback');
+            fb.classList.add('hidden');
+            document.getElementById('g2-next-btn').classList.add('hidden');
+
+            const optContainer = document.getElementById('g2-options');
+            optContainer.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "p-4 rounded-2xl bg-white hover:bg-indigo-50 border-2 border-slate-200 hover:border-indigo-400 font-display font-bold text-base sm:text-lg text-slate-800 transition shadow-sm cursor-pointer";
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswerG2(opt, btn);
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswerG2(selectedOpt, btnEl) {
+            if (g2Answered) return;
+            g2Answered = true;
+
+            const q = game2Data[g2Index];
+            const fb = document.getElementById('g2-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-rose-50', 'text-rose-900', 'border-rose-200');
+
+            // Alle Buttons färben
+            const allBtns = document.getElementById('g2-options').querySelectorAll('button');
+            allBtns.forEach(b => {
+                b.disabled = true;
+                if (b.textContent === q.correct) {
+                    b.classList.remove('bg-white', 'border-slate-200');
+                    b.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-950');
+                }
+            });
+
+            if (selectedOpt === q.correct) {
+                addScore(15);
+                fb.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+                fb.innerHTML = `<div class="font-bold text-emerald-700 mb-1"><i class="fa-solid fa-circle-check mr-1"></i> Perfekt! (+15 Punkte)</div>${q.explanation}`;
+            } else {
+                btnEl.classList.remove('bg-white', 'border-slate-200');
+                btnEl.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-950');
+                fb.classList.add('bg-rose-50', 'text-rose-900', 'border', 'border-rose-200');
+                fb.innerHTML = `<div class="font-bold text-rose-700 mb-1"><i class="fa-solid fa-circle-xmark mr-1"></i> Leider falsch! Richtige Antwort: <u>${q.correct}</u></div>${q.explanation}`;
+            }
+
+            // Lücke im Satz füllen
+            document.getElementById('g2-sentence').innerHTML = q.sentence.replace('_______', `<span class="px-3 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold">${q.correct}</span>`);
+            document.getElementById('g2-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestionG2() {
+            g2Index = (g2Index + 1) % game2Data.length;
+            renderGame2();
+        }
+
+        function resetGame2() {
+            g2Index = 0;
+            renderGame2();
+        }
+
+        // ==========================================
+        // SPIEL 3: SATZBAU-PUZZLE
+        // ==========================================
+        const game3Data = [
+            {
+                hint: "Muster: Subjekt – Verbal – Indirektes Obj. (Dativ) – Direktes Obj. (Akkusativ)",
+                correctOrder: ["Ich", "gebe", "meinem Bruder", "den Ball."],
+                scrambled: ["den Ball.", "Ich", "meinem Bruder", "gebe"]
+            },
+            {
+                hint: "Muster: Subjekt – Verbal – Indirektes Obj. (Dativ) – Direktes Obj. (Akkusativ)",
+                correctOrder: ["Ich", "stelle", "dem Mann", "eine Frage."],
+                scrambled: ["eine Frage.", "stelle", "Ich", "dem Mann"]
+            },
+            {
+                hint: "Muster: Subjekt – Verbal – Prädikativ (Nominativ)",
+                correctOrder: ["Er", "bleibt", "mein bester Freund."],
+                scrambled: ["mein bester Freund.", "Er", "bleibt"]
+            },
+            {
+                hint: "Muster: Subjekt – Verbal (Dativ-Verb) – Direktes Obj. (Dativ)",
+                correctOrder: ["Das neue Auto", "gehört", "der Lehrerin."],
+                scrambled: ["gehört", "der Lehrerin.", "Das neue Auto"]
+            },
+            {
+                hint: "Muster: Subjekt – Verbal – Indirektes Obj. (Dativ) – Direktes Obj. (Akkusativ)",
+                correctOrder: ["Du", "leihst", "mir", "dein Fahrrad."],
+                scrambled: ["dein Fahrrad.", "mir", "Du", "leihst"]
+            },
+            {
+                hint: "Muster: Subjekt – Verbal (Dativ-Verb) – Direktes Obj. (Dativ)",
+                correctOrder: ["Wir", "gratulieren", "unserem Freund."],
+                scrambled: ["unserem Freund.", "Wir", "gratulieren"]
+            }
+        ];
+
+        let g3Index = 0;
+        let g3Streak = 0;
+        let g3SelectedWords = [];
+
+        function renderGame3() {
+            const round = game3Data[g3Index];
+            g3SelectedWords = [];
+            document.getElementById('g3-current').textContent = g3Index + 1;
+            document.getElementById('g3-total').textContent = game3Data.length;
+            document.getElementById('g3-hint').textContent = round.hint;
+
+            document.getElementById('g3-feedback').classList.add('hidden');
+            document.getElementById('g3-next-btn').classList.add('hidden');
+            document.getElementById('g3-check-btn').classList.remove('hidden');
+
+            updateG3UI();
+        }
+
+        function updateG3UI() {
+            const round = game3Data[g3Index];
+            const targetZone = document.getElementById('g3-target-zone');
+            const poolZone = document.getElementById('g3-word-pool');
+
+            // Zielbereich rendern
+            if (g3SelectedWords.length === 0) {
+                targetZone.innerHTML = `<span class="text-slate-400 text-sm italic">Klicke unten auf die Bausteine, um den Satz zu bauen...</span>`;
+            } else {
+                targetZone.innerHTML = '';
+                g3SelectedWords.forEach((wordObj, idx) => {
+                    const chip = document.createElement('button');
+                    chip.className = "px-4 py-2 rounded-xl bg-indigo-600 text-white font-display font-bold text-base shadow-sm hover:bg-indigo-700 transition cursor-pointer";
+                    chip.textContent = wordObj.text;
+                    chip.onclick = () => removeWordG3(idx);
+                    targetZone.appendChild(chip);
+                });
+            }
+
+            // Pool rendern
+            poolZone.innerHTML = '';
+            round.scrambled.forEach((word, origIdx) => {
+                const isUsed = g3SelectedWords.some(w => w.origIdx === origIdx);
+                const btn = document.createElement('button');
+                btn.disabled = isUsed;
+                btn.className = isUsed
+                    ? "px-4 py-2.5 rounded-xl bg-slate-100 text-slate-300 border border-slate-200 font-display font-bold text-base cursor-not-allowed"
+                    : "px-4 py-2.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-800 border-2 border-slate-300 hover:border-indigo-400 font-display font-bold text-base shadow-sm transition cursor-pointer";
+                btn.textContent = word;
+                btn.onclick = () => addWordG3(word, origIdx);
+                poolZone.appendChild(btn);
+            });
+        }
+
+        function addWordG3(text, origIdx) {
+            g3SelectedWords.push({ text, origIdx });
+            document.getElementById('g3-feedback').classList.add('hidden');
+            updateG3UI();
+        }
+
+        function removeWordG3(idx) {
+            g3SelectedWords.splice(idx, 1);
+            document.getElementById('g3-feedback').classList.add('hidden');
+            updateG3UI();
+        }
+
+        function clearG3Attempt() {
+            g3SelectedWords = [];
+            document.getElementById('g3-feedback').classList.add('hidden');
+            updateG3UI();
+        }
+
+        function checkG3Sentence() {
+            const round = game3Data[g3Index];
+            const fb = document.getElementById('g3-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-rose-50', 'text-rose-900', 'border-rose-200');
+
+            if (g3SelectedWords.length !== round.correctOrder.length) {
+                fb.classList.add('bg-rose-50', 'text-rose-900', 'border', 'border-rose-200');
+                fb.innerHTML = `<i class="fa-solid fa-circle-info mr-1"></i> Bitte verwende zuerst alle Satzbausteine!`;
+                return;
+            }
+
+            const userSentence = g3SelectedWords.map(w => w.text).join(' ');
+            const correctSentence = round.correctOrder.join(' ');
+
+            if (userSentence === correctSentence) {
+                g3Streak++;
+                document.getElementById('g3-streak').textContent = g3Streak;
+                addScore(20);
+                fb.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+                fb.innerHTML = `<i class="fa-solid fa-trophy text-amber-500 mr-1.5"></i> <strong>Ausgezeichnet! (+20 Punkte)</strong> Satzstruktur perfekt erkannt!`;
+                document.getElementById('g3-check-btn').classList.add('hidden');
+                document.getElementById('g3-next-btn').classList.remove('hidden');
+            } else {
+                g3Streak = 0;
+                document.getElementById('g3-streak').textContent = g3Streak;
+                fb.classList.add('bg-rose-50', 'text-rose-900', 'border', 'border-rose-200');
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1.5"></i> Noch nicht ganz richtig! Achte auf die Reihenfolge: <strong>${round.hint}</strong>`;
+            }
+        }
+
+        function nextG3Round() {
+            g3Index = (g3Index + 1) % game3Data.length;
+            renderGame3();
+        }
+
+        // Initialisierung beim Laden
+        window.onload = function() {
+            renderGame1();
+            renderGame2();
+            renderGame3();
+        };
+    </script>
+</body>
+</html>
