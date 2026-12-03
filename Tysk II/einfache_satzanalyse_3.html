@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satzanalyse Mega-Training (50 Aufgaben) – Deutsch</title>
+    <style>
+        :root {
+            --bg: #f4f7f6;
+            --card: #ffffff;
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent: #0d9488;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
+            --success: #16a34a;
+            --error: #dc2626;
+            
+            /* Satzglied-Farben */
+            --col-s: #dbeafe; --txt-s: #1e40af;
+            --col-v: #fee2e2; --txt-v: #991b1b;
+            --col-p: #f3e8ff; --txt-p: #6b21a8;
+            --col-do-akk: #dcfce7; --txt-do-akk: #166534;
+            --col-do-dat: #ffedd5; --txt-do-dat: #9a3412;
+            --col-io: #fef3c7; --txt-io: #92400e;
+            --col-po: #e0f2fe; --txt-po: #075985;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.6; }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.8rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        header h1 { margin: 0 0 0.4rem 0; font-size: 1.9rem; }
+        header p { margin: 0; opacity: 0.95; font-size: 1.05rem; }
+
+        .scoreboard {
+            background: var(--card);
+            border-bottom: 2px solid var(--border);
+            padding: 0.8rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .score-badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        .progress-container { flex-grow: 1; max-width: 350px; background: #e2e8f0; border-radius: 10px; height: 14px; overflow: hidden; }
+        .progress-bar { background: var(--success); height: 100%; width: 0%; transition: width 0.3s ease; }
+
+        .container { max-width: 1050px; margin: 1.5rem auto; padding: 0 1rem; }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            background: var(--card);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text);
+            transition: all 0.2s;
+            flex: 1;
+            min-width: 165px;
+            text-align: center;
+            font-size: 0.92rem;
+        }
+        .tab-btn:hover { border-color: var(--secondary); }
+        .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .section { display: none; }
+        .section.active { display: block; animation: fadeIn 0.25s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+        }
+        .card h2 { margin-top: 0; color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+
+        /* Spickzettel */
+        .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
+        .cheat-box { padding: 1rem; border-radius: 8px; border-left: 5px solid var(--primary); background: #f8fafc; }
+        .tag { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 4px; font-weight: bold; font-size: 0.85rem; margin-bottom: 0.3rem; }
+        .tag-s { background: var(--col-s); color: var(--txt-s); }
+        .tag-p { background: var(--col-p); color: var(--txt-p); }
+        .tag-do-akk { background: var(--col-do-akk); color: var(--txt-do-akk); }
+        .tag-do-dat { background: var(--col-do-dat); color: var(--txt-do-dat); }
+        .tag-io { background: var(--col-io); color: var(--txt-io); }
+
+        /* Spiel 1: Detektiv */
+        .sentence-display {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 1.2rem 0;
+            padding: 1.2rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px dashed var(--border);
+        }
+        .chunk-btn {
+            padding: 0.6rem 1rem;
+            font-size: 1.1rem;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .chunk-btn:hover { border-color: var(--secondary); }
+        .chunk-btn.selected { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3); }
+        .chunk-label { display: block; font-size: 0.72rem; font-weight: bold; text-transform: uppercase; margin-top: 3px; }
+
+        .role-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+        .role-btn {
+            padding: 0.55rem 0.9rem;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .role-btn:hover { opacity: 0.88; }
+
+        /* Spiel 2: Satzmuster-Matcher */
+        .pattern-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.5rem; margin-top: 0.7rem; }
+
+        /* Spiel 3: Kasus Training */
+        .quiz-item { margin-bottom: 1.1rem; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 8px; background: #fafafa; }
+        .quiz-options { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }
+        .opt-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .opt-btn:hover:not(:disabled) { background: #eff6ff; border-color: var(--secondary); }
+        .opt-btn.correct { background: var(--success); color: white; border-color: var(--success); }
+        .opt-btn.wrong { background: var(--error); color: white; border-color: var(--error); }
+
+        /* Spiel 4: Satzbau */
+        .puzzle-pool, .puzzle-target {
+            min-height: 52px;
+            padding: 0.6rem;
+            border-radius: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.7rem 0;
+        }
+        .puzzle-pool { background: #f1f5f9; border: 1px solid var(--border); }
+        .puzzle-target { background: #eff6ff; border: 2px dashed var(--secondary); }
+        .puzzle-tile {
+            padding: 0.5rem 0.9rem;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .action-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .action-btn:hover { background: #1e40af; }
+        .action-btn.secondary { background: var(--muted); }
+        .action-btn.export { background: var(--accent); }
+
+        .feedback-box {
+            margin-top: 0.7rem;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            display: none;
+        }
+        .feedback-box.show { display: block; }
+        .fb-ok { background: #dcfce7; color: #166534; border-left: 4px solid var(--success); }
+        .fb-err { background: #fee2e2; color: #991b1b; border-left: 4px solid var(--error); }
+
+        .hint-text { font-size: 0.88rem; color: var(--muted); font-style: italic; }
+        .dot-nav { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; }
+        .dot-btn {
+            width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
+            background: white; cursor: pointer; font-weight: bold; font-size: 0.8rem;
+        }
+        .dot-btn.active { border: 2px solid var(--primary); background: #dbeafe; }
+        .dot-btn.done { background: var(--success); color: white; border-color: var(--success); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🎯 Satzanalyse Mega-Training (50 Aufgaben)</h1>
+    <p>Schritt für Schritt sicher werden: Viele abwechslungsreiche Übungen & Spiele</p>
+</header>
+
+<div class="scoreboard">
+    <div>
+        <span class="score-badge">Punkte: <span id="score-val">0</span> / <span id="max-score-val">50</span></span>
+    </div>
+    <div class="progress-container" title="Gesamtfortschritt">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <div>
+        <button class="action-btn export" onclick="exportResults()">📥 Ergebnisse speichern</button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('tab-theory', this)">📖 Spickzettel</button>
+        <button class="tab-btn" onclick="switchTab('tab-detective', this)">1. Satzglieder-Detektiv (15)</button>
+        <button class="tab-btn" onclick="switchTab('tab-pattern', this)">2. Satzmuster-Quiz (12)</button>
+        <button class="tab-btn" onclick="switchTab('tab-kasus', this)">3. Kasus-Training (15)</button>
+        <button class="tab-btn" onclick="switchTab('tab-puzzle', this)">4. Satzbau-Puzzle (8)</button>
+    </div>
+
+    <!-- TAB 0: SPICKZETTEL -->
+    <div id="tab-theory" class="section active">
+        <div class="card">
+            <h2>Kurzübersicht: Die Satzglieder auf einen Blick</h2>
+            <div class="cheat-grid">
+                <div class="cheat-box" style="border-color: var(--txt-s);">
+                    <span class="tag tag-s">Subjekt (Nominativ)</span>
+                    <p><strong>Frage:</strong> Wer oder was tut etwas? (<em>Kven gjer noko?</em>)<br>
+                    <strong>Beispiel:</strong> <u>Der Mann</u> singt.</p>
+                </div>
+                <div class="cheat-box" style="border-color: var(--txt-p);">
+                    <span class="tag tag-p">Prädikativ (Nominativ!)</span>
+                    <p><strong>Wann?</strong> Nach <em>sein, werden, bleiben</em>.<br>
+                    <strong>Beispiel:</strong> Er ist <u>mein Freund</u>. (Immer Nominativ!)</p>
+                </div>
+                <div class="cheat-box" style="border-color: var(--txt-do-akk);">
+                    <span class="tag tag-do-akk">Direktes Objekt (Akkusativ)</span>
+                    <p><strong>Normalfall:</strong> Das einzige Objekt im Satz.<br>
+                    <strong>Beispiel:</strong> Ich frage <u>den Lehrer</u>. / Sie liest <u>die Zeitung</u>.</p>
+                </div>
+                <div class="cheat-box" style="border-color: var(--txt-do-dat);">
+                    <span class="tag tag-do-dat">Direktes Objekt (Dativ)</span>
+                    <p><strong>Ausnahme bei Dativ-Verben:</strong> Nur ein Objekt im Satz, steht aber im Dativ („Nutznießer“ / <em>nyttemottakar</em>).<br>
+                    <strong>Beispiel:</strong> Ich helfe <u>dir</u>. / Das Auto gehört <u>dem Mann</u>.</p>
+                </div>
+                <div class="cheat-box" style="border-color: var(--txt-io);">
+                    <span class="tag tag-io">Indirektes Objekt (Dativ)</span>
+                    <p><strong>Bei zwei Objekten:</strong> Empfänger / Nutznießer neben einem direkten Objekt (Akk).<br>
+                    <strong>Beispiel:</strong> Du gibst <u>mir</u> (Ind. Obj.) das Geld (Dir. Obj.).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>⚠️ Die 9 wichtigen Verben mit direktem Objekt im Dativ</h2>
+            <p>Wenn ein Satz nur <strong>ein Objekt</strong> hat, aber eines dieser Verben benutzt wird, ist es ein <strong>Direktes Objekt im Dativ</strong>:</p>
+            <p style="font-size: 1.05rem; background: #ffedd5; padding: 1rem; border-radius: 8px; border-left: 4px solid var(--txt-do-dat);">
+                <strong>begegnen</strong> (møte) • <strong>danken</strong> (takke) • <strong>gefallen</strong> (like) • <strong>gehören</strong> (tilhøyre) • <strong>glauben</strong> (tru) • <strong>gratulieren</strong> (gratulere) • <strong>helfen</strong> (hjelpe) • <strong>schmecken</strong> (smake) • <strong>zuhören</strong> (høyre på)
+            </p>
+        </div>
+    </div>
+
+    <!-- TAB 1: SATZGLIEDER-DETEKTIV (15 Sätze) -->
+    <div id="tab-detective" class="section">
+        <div class="card">
+            <h2>1. Satzglieder-Detektiv (15 übersichtliche Sätze)</h2>
+            <p>Klicke auf einen Satzbaustein und wähle unten die passende Funktion. Du kannst über die Zahlen direkt zwischen allen 15 Sätzen wechseln!</p>
+            
+            <div class="dot-nav" id="det-dots"></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong id="det-counter">Satz 1 von 15</strong>
+                <span class="hint-text" id="det-hint"></span>
+            </div>
+
+            <div class="sentence-display" id="det-sentence"></div>
+
+            <div class="role-controls">
+                <button class="role-btn" style="background:var(--col-s); color:var(--txt-s);" onclick="assignRole('S')">Subjekt (Nom)</button>
+                <button class="role-btn" style="background:var(--col-v); color:var(--txt-v);" onclick="assignRole('V')">Verbal</button>
+                <button class="role-btn" style="background:var(--col-p); color:var(--txt-p);" onclick="assignRole('P')">Prädikativ (Nom)</button>
+                <button class="role-btn" style="background:var(--col-do-akk); color:var(--txt-do-akk);" onclick="assignRole('DO_AKK')">Direktes Obj. (Akk)</button>
+                <button class="role-btn" style="background:var(--col-do-dat); color:var(--txt-do-dat);" onclick="assignRole('DO_DAT')">Direktes Obj. (Dat)</button>
+                <button class="role-btn" style="background:var(--col-io); color:var(--txt-io);" onclick="assignRole('IO')">Indirektes Obj. (Dat)</button>
+                <button class="role-btn" style="background:var(--col-po); color:var(--txt-po);" onclick="assignRole('PO')">Präpositionalausdruck</button>
+            </div>
+
+            <div style="display:flex; gap:0.5rem; margin-top:1rem;">
+                <button class="action-btn" onclick="checkDetective()">Überprüfen</button>
+                <button class="action-btn secondary" onclick="nextDetective()">Nächster Satz ➔</button>
+            </div>
+            <div class="feedback-box" id="det-feedback"></div>
+        </div>
+    </div>
+
+    <!-- TAB 2: SATZMUSTER-QUIZ (12 Sätze) -->
+    <div id="tab-pattern" class="section">
+        <div class="card">
+            <h2>2. Satzmuster-Quiz: Welcher Bauplan passt? (12 Aufgaben)</h2>
+            <p>Lies den Satz und wähle den richtigen Bauplan (das Satzmuster) aus.</p>
+            <div id="pattern-list"></div>
+        </div>
+    </div>
+
+    <!-- TAB 3: KASUS TRAINING (15 Aufgaben) -->
+    <div id="tab-kasus" class="section">
+        <div class="card">
+            <h2>3. Kasus-Training: Artikel & Pronomen einsetzen (15 Aufgaben)</h2>
+            <p>Wähle die richtige Form für die Lücke. Die norwegische Übersetzung hilft dir beim Verstehen.</p>
+            <div id="kasus-list"></div>
+        </div>
+    </div>
+
+    <!-- TAB 4: SATZBAU PUZZLE (8 Aufgaben) -->
+    <div id="tab-puzzle" class="section">
+        <div class="card">
+            <h2>4. Satzbau-Puzzle: Sätze richtig zusammenbauen (8 Aufgaben)</h2>
+            <p>Klicke auf die Bausteine, um den deutschen Satz in der richtigen Reihenfolge zu bauen.</p>
+            <div id="puzzle-list"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- 1. DETEKTIV-SÄTZE (15 klare, gut machbare Sätze) ---
+    const detectiveData = [
+        {
+            hint: "Ganz einfacher Satz: Wer tut etwas?",
+            chunks: [
+                { text: "Der Hund", role: "S" },
+                { text: "schläft.", role: "V" }
+            ],
+            explanation: "Ein klassischer Zweiteiler: Subjekt ('Der Hund') + Verbal ('schläft')."
+        },
+        {
+            hint: "Verb 'sein' -> Prädikativ!",
+            chunks: [
+                { text: "Mein Bruder", role: "S" },
+                { text: "ist", role: "V" },
+                { text: "ein guter Schüler.", role: "P" }
+            ],
+            explanation: "Nach 'sein' steht ein Prädikativ im Nominativ ('ein guter Schüler')."
+        },
+        {
+            hint: "Normales direktes Objekt (Wen oder was?)",
+            chunks: [
+                { text: "Die Schülerin", role: "S" },
+                { text: "liest", role: "V" },
+                { text: "ein spannendes Buch.", role: "DO_AKK" }
+            ],
+            explanation: "'ein spannendes Buch' ist das direkte Objekt im Akkusativ."
+        },
+        {
+            hint: "Dativ-Verb 'helfen' (nur ein Objekt im Satz)!",
+            chunks: [
+                { text: "Ich", role: "S" },
+                { text: "helfe", role: "V" },
+                { text: "meinem Freund.", role: "DO_DAT" }
+            ],
+            explanation: "'Helfen' hat nur ein Objekt und verlangt Dativ (Nutznießer) -> Direktes Objekt (Dat)."
+        },
+        {
+            hint: "Zwei Objekte: Wem gibt sie was?",
+            chunks: [
+                { text: "Sie", role: "S" },
+                { text: "gibt", role: "V" },
+                { text: "dem Kind", role: "IO" },
+                { text: "einen Apfel.", role: "DO_AKK" }
+            ],
+            explanation: "Zwei Objekte: 'dem Kind' ist Indirektes Objekt (Dativ), 'einen Apfel' ist Direktes Objekt (Akkusativ)."
+        },
+        {
+            hint: "Verb 'werden' -> Prädikativ!",
+            chunks: [
+                { text: "Meine Schwester", role: "S" },
+                { text: "wird", role: "V" },
+                { text: "Ärztin.", role: "P" }
+            ],
+            explanation: "Nach 'werden' steht ein Prädikativ im Nominativ ('Ärztin')."
+        },
+        {
+            hint: "Dativ-Verb 'gehören'!",
+            chunks: [
+                { text: "Das neue Fahrrad", role: "S" },
+                { text: "gehört", role: "V" },
+                { text: "dem Jungen.", role: "DO_DAT" }
+            ],
+            explanation: "'Gehören' hat nur ein Objekt im Dativ (Nutznießer) -> Direktes Objekt (Dat)."
+        },
+        {
+            hint: "Satz mit Präpositionalausdruck am Ende:",
+            chunks: [
+                { text: "Wir", role: "S" },
+                { text: "wohnen", role: "V" },
+                { text: "in Norwegen.", role: "PO" }
+            ],
+            explanation: "'in Norwegen' beginnt mit der Präposition 'in' -> Präpositionalausdruck."
+        },
+        {
+            hint: "Zwei Objekte: Wem leiht er das Auto?",
+            chunks: [
+                { text: "Der Vater", role: "S" },
+                { text: "leiht", role: "V" },
+                { text: "seiner Tochter", role: "IO" },
+                { text: "das Auto.", role: "DO_AKK" }
+            ],
+            explanation: "'seiner Tochter' ist der Empfänger (Indirektes Objekt / Dativ), 'das Auto' ist Direktes Objekt (Akkusativ)."
+        },
+        {
+            hint: "Dativ-Verb 'schmecken'!",
+            chunks: [
+                { text: "Die Pizza", role: "S" },
+                { text: "schmeckt", role: "V" },
+                { text: "den Kindern.", role: "DO_DAT" }
+            ],
+            explanation: "'Schmecken' verlangt ein Direktes Objekt im Dativ ('den Kindern')."
+        },
+        {
+            hint: "Verb 'bleiben' -> Prädikativ!",
+            chunks: [
+                { text: "Er", role: "S" },
+                { text: "bleibt", role: "V" },
+                { text: "mein bester Freund.", role: "P" }
+            ],
+            explanation: "Nach 'bleiben' steht ein Prädikativ im Nominativ ('mein bester Freund')."
+        },
+        {
+            hint: "Normales direktes Objekt + Präpositionalausdruck:",
+            chunks: [
+                { text: "Der Lehrer", role: "S" },
+                { text: "fragt", role: "V" },
+                { text: "den Schüler", role: "DO_AKK" },
+                { text: "im Klassenzimmer.", role: "PO" }
+            ],
+            explanation: "'den Schüler' ist Direktes Objekt (Akk), 'im Klassenzimmer' ist ein Präpositionalausdruck."
+        },
+        {
+            hint: "Dativ-Verb 'danken'!",
+            chunks: [
+                { text: "Wir", role: "S" },
+                { text: "danken", role: "V" },
+                { text: "der Lehrerin.", role: "DO_DAT" }
+            ],
+            explanation: "'Danken' verlangt ein Direktes Objekt im Dativ ('der Lehrerin')."
+        },
+        {
+            hint: "Zwei Objekte: Wem stellt sie eine Frage?",
+            chunks: [
+                { text: "Anna", role: "S" },
+                { text: "stellt", role: "V" },
+                { text: "dem Polizisten", role: "IO" },
+                { text: "eine Frage.", role: "DO_AKK" }
+            ],
+            explanation: "'dem Polizisten' ist Indirektes Objekt (Dat), 'eine Frage' ist Direktes Objekt (Akk)."
+        },
+        {
+            hint: "Dativ-Verb 'gefallen'!",
+            chunks: [
+                { text: "Der Film", role: "S" },
+                { text: "gefällt", role: "V" },
+                { text: "mir.", role: "DO_DAT" }
+            ],
+            explanation: "'Gefallen' hat nur ein Objekt im Dativ -> 'mir' ist Direktes Objekt (Dat)."
+        }
+    ];
+
+    // --- 2. SATZMUSTER-QUIZ (12 Aufgaben) ---
+    const patternData = [
+        {
+            sentence: "„Der Mann singt.“",
+            options: [
+                "Subjekt – Verbal",
+                "Subjekt – Verbal – Prädikativ",
+                "Subjekt – Verbal – Direktes Objekt (Akk)"
+            ],
+            correct: 0,
+            exp: "Es gibt nur den Handelnden ('Der Mann') und das Verb ('singt')."
+        },
+        {
+            sentence: "„Er ist mein Freund.“",
+            options: [
+                "Subjekt – Verbal – Direktes Objekt (Akk)",
+                "Subjekt – Verbal – Prädikativ",
+                "Subjekt – Verbal – Direktes Objekt (Dat)"
+            ],
+            correct: 1,
+            exp: "Nach 'sein' folgt ein Prädikativ im Nominativ ('mein Freund')."
+        },
+        {
+            sentence: "„Ich frage den Lehrer.“",
+            options: [
+                "Subjekt – Verbal – Prädikativ",
+                "Subjekt – Verbal – Direktes Objekt (Akk)",
+                "Subjekt – Verbal – Indirektes Objekt – Direktes Objekt"
+            ],
+            correct: 1,
+            exp: "'den Lehrer' ist ein normales Direktes Objekt im Akkusativ."
+        },
+        {
+            sentence: "„Ich helfe dir.“",
+            options: [
+                "Subjekt – Verbal – Direktes Objekt (Akk)",
+                "Subjekt – Verbal – Direktes Objekt (Dat)",
+                "Subjekt – Verbal – Prädikativ"
+            ],
+            correct: 1,
+            exp: "'helfen' ist ein Dativ-Verb mit nur einem Objekt -> Direktes Objekt (Dat)."
+        },
+        {
+            sentence: "„Du gibst mir das Geld.“",
+            options: [
+                "Subjekt – Verbal – Indirektes Objekt (Dat) – Direktes Objekt (Akk)",
+                "Subjekt – Verbal – Direktes Objekt (Akk) – Prädikativ",
+                "Subjekt – Verbal – Direktes Objekt (Dat)"
+            ],
+            correct: 0,
+            exp: "Zwei Objekte: 'mir' (Indirektes Objekt / Dativ) und 'das Geld' (Direktes Objekt / Akkusativ)."
+        },
+        {
+            sentence: "„Sie wird eine gute Ärztin.“",
+            options: [
+                "Subjekt – Verbal – Direktes Objekt (Akk)",
+                "Subjekt – Verbal – Prädikativ",
+                "Subjekt – Verbal – Direktes Objekt (Dat)"
+            ],
+            correct: 1,
+            exp: "Nach 'werden' steht ein Prädikativ im Nominativ."
+        },
+        {
+            sentence: "„Das Auto gehört dem Mann.“",
+            options: [
+                "Subjekt – Verbal – Direktes Objekt (Dat)",
+                "Subjekt – Verbal – Direktes Objekt (Akk)",
+                "Subjekt – Verbal – Prädikativ"
+            ],
+            correct: 0,
+            exp: "'gehören' verlangt ein Direktes Objekt im Dativ ('dem Mann')."
+        },
+        {
+            sentence: "„Ich leihe einer Frau das Auto.“",
+            options: [
+                "Subjekt – Verbal – Direktes Objekt (Dat)",
+                "Subjekt – Verbal – Indirektes Objekt (Dat) – Direktes Objekt (Akk)",
+                "Subjekt – Verbal – Prädikativ – Direktes Objekt (Akk)"
+            ],
+            correct: 1,
+            exp: "Zwei Objekte: 'einer Frau' (Ind. Obj. / Dat) + 'das Auto' (Dir. Obj. / Akk)."
+        },
+        {
+            sentence: "„Sie liest die Zeitung.“",
+            options: [
+                "Subjekt – Verbal – Direktes Objekt (Akk)",
+                "Subjekt – Verbal – Prädikativ",
+                "Subjekt – Verbal – Direktes Objekt (Dat)"
+            ],
+            correct: 0,
+            exp: "'die Zeitung' ist ein Direktes Objekt im Akkusativ."
+        },
+        {
+            sentence: "„Er glaubt dir.“",
+            options: [
+                "Subjekt – Verbal – Direktes Objekt (Akk)",
+                "Subjekt – Verbal – Direktes Objekt (Dat)",
+                "Subjekt – Verbal – Prädikativ"
+            ],
+            correct: 1,
+            exp: "'glauben' verlangt ein Direktes Objekt im Dativ ('dir')."
+        },
+        {
+            sentence: "„Wir bleiben gute Freunde.“",
+            options: [
+                "Subjekt – Verbal – Prädikativ",
+                "Subjekt – Verbal – Direktes Objekt (Akk)",
+                "Subjekt – Verbal – Direktes Objekt (Dat)"
+            ],
+            correct: 0,
+            exp: "Nach 'bleiben' folgt ein Prädikativ im Nominativ."
+        },
+        {
+            sentence: "„Die Kinder lachen.“",
+            options: [
+                "Subjekt – Verbal",
+                "Subjekt – Verbal – Prädikativ",
+                "Subjekt – Verbal – Direktes Objekt (Akk)"
+            ],
+            correct: 0,
+            exp: "Nur Subjekt ('Die Kinder') und Verbal ('lachen')."
+        }
+    ];
+
+    // --- 3. KASUS TRAINING (15 Aufgaben) ---
+    const kasusData = [
+        {
+            q: "1. Ich frage ___ (der Lehrer).",
+            no: "Eg spør læraren.",
+            options: ["der Lehrer", "den Lehrer", "dem Lehrer"],
+            correct: 1,
+            exp: "Direktes Objekt im Akkusativ -> den Lehrer."
+        },
+        {
+            q: "2. Er ist ___ (mein bester Freund).",
+            no: "Han er min beste venn.",
+            options: ["mein bester Freund", "meinen besten Freund", "meinem besten Freund"],
+            correct: 0,
+            exp: "Nach 'sein' steht das Prädikativ im Nominativ -> mein bester Freund."
+        },
+        {
+            q: "3. Ich helfe ___ (du) gerne.",
+            no: "Eg hjelper deg gjerne.",
+            options: ["du", "dich", "dir"],
+            correct: 2,
+            exp: "'helfen' verlangt ein direktes Objekt im Dativ -> dir."
+        },
+        {
+            q: "4. Du gibst ___ (ich) das Buch.",
+            no: "Du gir meg boka.",
+            options: ["ich", "mich", "mir"],
+            correct: 2,
+            exp: "Indirektes Objekt (Empfänger / Dativ) -> mir."
+        },
+        {
+            q: "5. Das Auto gehört ___ (der Mann).",
+            no: "Bilen tilhøyrer mannen.",
+            options: ["der Mann", "den Mann", "dem Mann"],
+            correct: 2,
+            exp: "'gehören' verlangt ein direktes Objekt im Dativ -> dem Mann."
+        },
+        {
+            q: "6. Sie liest ___ (die Zeitung).",
+            no: "Ho les avisa.",
+            options: ["die Zeitung", "der Zeitung", "den Zeitung"],
+            correct: 0,
+            exp: "Femininum Akkusativ -> die Zeitung."
+        },
+        {
+            q: "7. Mein Bruder wird ___ (ein guter Arzt).",
+            no: "Bror min blir ein god lege.",
+            options: ["ein guter Arzt", "einen guten Arzt", "einem guten Arzt"],
+            correct: 0,
+            exp: "Nach 'werden' steht das Prädikativ im Nominativ -> ein guter Arzt."
+        },
+        {
+            q: "8. Wir danken ___ (die Lehrerin).",
+            no: "Vi takkar læraren (ho).",
+            options: ["die Lehrerin", "der Lehrerin", "den Lehrerin"],
+            correct: 1,
+            exp: "'danken' verlangt Dativ. Femininum Dativ = der Lehrerin."
+        },
+        {
+            q: "9. Ich stelle ___ (der Mann) eine Frage.",
+            no: "Eg stiller mannen eit spørsmål.",
+            options: ["der Mann", "den Mann", "dem Mann"],
+            correct: 2,
+            exp: "Zwei Objekte: 'dem Mann' ist Indirektes Objekt (Dativ)."
+        },
+        {
+            q: "10. Der Kuchen schmeckt ___ (das Kind) sehr gut.",
+            no: "Kaka smakar barnet svært godt.",
+            options: ["das Kind", "dem Kind", "den Kind"],
+            correct: 1,
+            exp: "'schmecken' verlangt ein direktes Objekt im Dativ -> dem Kind."
+        },
+        {
+            q: "11. Er bleibt ___ (ein netter Kollege).",
+            no: "Han blir verande ein hyggeleg kollega.",
+            options: ["ein netter Kollege", "einen netten Kollegen", "einem netten Kollegen"],
+            correct: 0,
+            exp: "Nach 'bleiben' steht das Prädikativ im Nominativ -> ein netter Kollege."
+        },
+        {
+            q: "12. Ich leihe ___ (eine Frau) das Fahrrad.",
+            no: "Eg låner ei kvinne sykkelen.",
+            options: ["eine Frau", "einer Frau", "einen Frau"],
+            correct: 1,
+            exp: "Indirektes Objekt (Dativ Femininum) -> einer Frau."
+        },
+        {
+            q: "13. Glaubst du ___ (er)?",
+            no: "Trur du han?",
+            options: ["er", "ihn", "ihm"],
+            correct: 2,
+            exp: "'glauben' verlangt ein direktes Objekt im Dativ -> ihm."
+        },
+        {
+            q: "14. Wir gratulieren ___ (unser Freund) zum Geburtstag.",
+            no: "Vi gratulerer vennen vår med dagen.",
+            options: ["unser Freund", "unseren Freund", "unserem Freund"],
+            correct: 2,
+            exp: "'gratulieren' verlangt ein direktes Objekt im Dativ -> unserem Freund."
+        },
+        {
+            q: "15. Der Lehrer fragt ___ (ich).",
+            no: "Læraren spør meg.",
+            options: ["ich", "mich", "mir"],
+            correct: 1,
+            exp: "'fragen' ist ein normales Verb mit direktem Objekt im Akkusativ -> mich."
+        }
+    ];
+
+    // --- 4. SATZBAU PUZZLE (8 Aufgaben) ---
+    const puzzleData = [
+        {
+            hint: "Subjekt – Verbal – Direktes Objekt (Akk)",
+            parts: ["Ich", "frage", "den Lehrer."]
+        },
+        {
+            hint: "Subjekt – Verbal – Prädikativ (Nom)",
+            parts: ["Er", "ist", "mein bester Freund."]
+        },
+        {
+            hint: "Subjekt – Verbal – Direktes Objekt (Dat)",
+            parts: ["Das Auto", "gehört", "dem Mann."]
+        },
+        {
+            hint: "Subjekt – Verbal – Indirektes Objekt (Dat) – Direktes Objekt (Akk)",
+            parts: ["Du", "gibst", "mir", "das Geld."]
+        },
+        {
+            hint: "Subjekt – Verbal – Indirektes Objekt (Dat) – Direktes Objekt (Akk)",
+            parts: ["Ich", "stelle", "dem Mann", "eine Frage."]
+        },
+        {
+            hint: "Subjekt – Verbal – Prädikativ (Nom)",
+            parts: ["Meine Schwester", "wird", "eine gute Ärztin."]
+        },
+        {
+            hint: "Subjekt – Verbal – Direktes Objekt (Dat) – Präpositionalausdruck",
+            parts: ["Die Tochter", "hilft", "ihrem Vater", "im Garten."]
+        },
+        {
+            hint: "Subjekt – Verbal – Indirektes Objekt (Dat) – Direktes Objekt (Akk)",
+            parts: ["Ich", "leihe", "einer Frau", "das Auto."]
+        }
+    ];
+
+    // --- LOGIK ---
+    let totalScore = 0;
+    const maxScore = detectiveData.length + patternData.length + kasusData.length + puzzleData.length;
+    document.getElementById('max-score-val').innerText = maxScore;
+
+    let completedTasks = new Set();
+
+    function addPoint(taskId) {
+        if (!completedTasks.has(taskId)) {
+            completedTasks.add(taskId);
+            totalScore++;
+            document.getElementById('score-val').innerText = totalScore;
+            const pct = Math.round((totalScore / maxScore) * 100);
+            document.getElementById('progress-bar').style.width = pct + '%';
+            updateDetDots();
+        }
+    }
+
+    function switchTab(tabId, btnEl) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btnEl.classList.add('active');
+    }
+
+    // --- SPIEL 1: DETEKTIV ---
+    let currentDetIdx = 0;
+    let selectedChunkIdx = null;
+    let userRoles = [];
+
+    const roleNames = {
+        'S': 'Subjekt', 'V': 'Verbal', 'P': 'Prädikativ',
+        'DO_AKK': 'Dir. Obj. (Akk)', 'DO_DAT': 'Dir. Obj. (Dat)',
+        'IO': 'Ind. Obj. (Dat)', 'PO': 'Präp.-Ausdruck'
+    };
+    const roleColors = {
+        'S': 'var(--col-s)', 'V': 'var(--col-v)', 'P': 'var(--col-p)',
+        'DO_AKK': 'var(--col-do-akk)', 'DO_DAT': 'var(--col-do-dat)',
+        'IO': 'var(--col-io)', 'PO': 'var(--col-po)'
+    };
+
+    function updateDetDots() {
+        const dotsDiv = document.getElementById('det-dots');
+        dotsDiv.innerHTML = '';
+        detectiveData.forEach((_, i) => {
+            const b = document.createElement('button');
+            b.className = 'dot-btn';
+            if (i === currentDetIdx) b.classList.add('active');
+            if (completedTasks.has(`det-${i}`)) b.classList.add('done');
+            b.innerText = i + 1;
+            b.onclick = () => loadDetective(i);
+            dotsDiv.appendChild(b);
+        });
+    }
+
+    function loadDetective(idx) {
+        currentDetIdx = idx;
+        selectedChunkIdx = null;
+        const item = detectiveData[idx];
+        userRoles = new Array(item.chunks.length).fill(null);
+
+        document.getElementById('det-counter').innerText = `Satz ${idx + 1} von ${detectiveData.length}`;
+        document.getElementById('det-hint').innerText = `Tipp: ${item.hint}`;
+        document.getElementById('det-feedback').className = 'feedback-box';
+        updateDetDots();
+
+        const container = document.getElementById('det-sentence');
+        container.innerHTML = '';
+        item.chunks.forEach((chunk, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'chunk-btn';
+            btn.id = `chunk-${i}`;
+            btn.innerHTML = `${chunk.text} <span class="chunk-label" id="lbl-${i}">?</span>`;
+            btn.onclick = () => selectChunk(i);
+            container.appendChild(btn);
+        });
+        selectChunk(0); // Ersten Baustein direkt vorauswählen
+    }
+
+    function selectChunk(i) {
+        document.querySelectorAll('.chunk-btn').forEach(b => b.classList.remove('selected'));
+        selectedChunkIdx = i;
+        const el = document.getElementById(`chunk-${i}`);
+        if (el) el.classList.add('selected');
+    }
+
+    function assignRole(role) {
+        if (selectedChunkIdx === null) return;
+        userRoles[selectedChunkIdx] = role;
+        const btn = document.getElementById(`chunk-${selectedChunkIdx}`);
+        btn.style.backgroundColor = roleColors[role];
+        document.getElementById(`lbl-${selectedChunkIdx}`).innerText = roleNames[role];
+        
+        const nextEmpty = userRoles.findIndex(r => r === null);
+        if (nextEmpty !== -1) selectChunk(nextEmpty);
+    }
+
+    function checkDetective() {
+        const item = detectiveData[currentDetIdx];
+        const fb = document.getElementById('det-feedback');
+        
+        if (userRoles.includes(null)) {
+            fb.className = 'feedback-box show fb-err';
+            fb.innerText = "Bitte ordne zuerst allen Satzgliedern eine Funktion zu!";
+            return;
+        }
+
+        let allCorrect = true;
+        item.chunks.forEach((chunk, i) => {
+            if (userRoles[i] !== chunk.role) allCorrect = false;
+        });
+
+        if (allCorrect) {
+            fb.className = 'feedback-box show fb-ok';
+            fb.innerHTML = `<strong>Super!</strong> ${item.explanation}`;
+            addPoint(`det-${currentDetIdx}`);
+        } else {
+            fb.className = 'feedback-box show fb-err';
+            let solution = item.chunks.map(c => `${c.text} [${roleNames[c.role]}]`).join(' • ');
+            fb.innerHTML = `<strong>Noch nicht ganz richtig.</strong><br>Lösung: ${solution}<br><em>${item.explanation}</em>`;
+        }
+    }
+
+    function nextDetective() {
+        const next = (currentDetIdx + 1) % detectiveData.length;
+        loadDetective(next);
+    }
+
+    // --- SPIEL 2: SATZMUSTER-QUIZ ---
+    function initPatterns() {
+        const list = document.getElementById('pattern-list');
+        patternData.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'quiz-item';
+            div.innerHTML = `
+                <div><strong>${idx + 1}. ${item.sentence}</strong></div>
+                <div class="pattern-grid" id="pat-opts-${idx}"></div>
+                <div class="feedback-box" id="pat-fb-${idx}"></div>
+            `;
+            list.appendChild(div);
+
+            const optContainer = document.getElementById(`pat-opts-${idx}`);
+            item.options.forEach((optText, oIdx) => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerText = optText;
+                btn.onclick = () => checkPattern(idx, oIdx, btn);
+                optContainer.appendChild(btn);
+            });
+        });
+    }
+
+    function checkPattern(qIdx, oIdx, btn) {
+        const item = patternData[qIdx];
+        const fb = document.getElementById(`pat-fb-${qIdx}`);
+        const buttons = document.querySelectorAll(`#pat-opts-${qIdx} .opt-btn`);
+        
+        buttons.forEach(b => b.disabled = true);
+        if (oIdx === item.correct) {
+            btn.classList.add('correct');
+            fb.className = 'feedback-box show fb-ok';
+            fb.innerHTML = `<strong>Richtig!</strong> ${item.exp}`;
+            addPoint(`pat-${qIdx}`);
+        } else {
+            btn.classList.add('wrong');
+            buttons[item.correct].classList.add('correct');
+            fb.className = 'feedback-box show fb-err';
+            fb.innerHTML = `<strong>Nicht ganz.</strong> ${item.exp}`;
+        }
+    }
+
+    // --- SPIEL 3: KASUS TRAINING ---
+    function initKasus() {
+        const list = document.getElementById('kasus-list');
+        kasusData.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'quiz-item';
+            div.innerHTML = `
+                <div><strong>${item.q}</strong></div>
+                <div class="hint-text">Norsk: ${item.no}</div>
+                <div class="quiz-options" id="k-opts-${idx}"></div>
+                <div class="feedback-box" id="k-fb-${idx}"></div>
+            `;
+            list.appendChild(div);
+
+            const optContainer = document.getElementById(`k-opts-${idx}`);
+            item.options.forEach((optText, oIdx) => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerText = optText;
+                btn.onclick = () => checkKasus(idx, oIdx, btn);
+                optContainer.appendChild(btn);
+            });
+        });
+    }
+
+    function checkKasus(qIdx, oIdx, btn) {
+        const item = kasusData[qIdx];
+        const fb = document.getElementById(`k-fb-${qIdx}`);
+        const buttons = document.querySelectorAll(`#k-opts-${qIdx} .opt-btn`);
+        
+        buttons.forEach(b => b.disabled = true);
+        if (oIdx === item.correct) {
+            btn.classList.add('correct');
+            fb.className = 'feedback-box show fb-ok';
+            fb.innerHTML = `<strong>Richtig!</strong> ${item.exp}`;
+            addPoint(`kasus-${qIdx}`);
+        } else {
+            btn.classList.add('wrong');
+            buttons[item.correct].classList.add('correct');
+            fb.className = 'feedback-box show fb-err';
+            fb.innerHTML = `<strong>Falsch.</strong> ${item.exp}`;
+        }
+    }
+
+    // --- SPIEL 4: SATZBAU PUZZLE ---
+    function initPuzzles() {
+        const list = document.getElementById('puzzle-list');
+        puzzleData.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'quiz-item';
+            div.innerHTML = `
+                <div><strong>Aufgabe ${idx + 1}:</strong> <span class="hint-text">${item.hint}</span></div>
+                <div class="puzzle-target" id="puz-target-${idx}"></div>
+                <div class="puzzle-pool" id="puz-pool-${idx}"></div>
+                <button class="action-btn" onclick="checkPuzzle(${idx})">Satz prüfen</button>
+                <div class="feedback-box" id="puz-fb-${idx}"></div>
+            `;
+            list.appendChild(div);
+
+            const shuffled = [...item.parts].sort(() => Math.random() - 0.5);
+            const pool = document.getElementById(`puz-pool-${idx}`);
+            const target = document.getElementById(`puz-target-${idx}`);
+
+            shuffled.forEach(part => {
+                const tile = document.createElement('div');
+                tile.className = 'puzzle-tile';
+                tile.innerText = part;
+                tile.onclick = () => {
+                    if (tile.parentElement === pool) target.appendChild(tile);
+                    else pool.appendChild(tile);
+                };
+                pool.appendChild(tile);
+            });
+        });
+    }
+
+    function checkPuzzle(idx) {
+        const item = puzzleData[idx];
+        const target = document.getElementById(`puz-target-${idx}`);
+        const fb = document.getElementById(`puz-fb-${idx}`);
+        const userParts = Array.from(target.children).map(el => el.innerText);
+
+        if (userParts.length !== item.parts.length) {
+            fb.className = 'feedback-box show fb-err';
+            fb.innerText = "Bitte verwende alle Bausteine!";
+            return;
+        }
+
+        if (userParts.join(' ') === item.parts.join(' ')) {
+            fb.className = 'feedback-box show fb-ok';
+            fb.innerHTML = `<strong>Sehr gut!</strong> ${item.parts.join(' ')}`;
+            addPoint(`puz-${idx}`);
+        } else {
+            fb.className = 'feedback-box show fb-err';
+            fb.innerHTML = `<strong>Noch nicht ganz richtig.</strong> Denke an die Reihenfolge: Subjekt – Verb – (Indirektes Objekt) – Direktes Objekt.`;
+        }
+    }
+
+    // --- EXPORT ---
+    function exportResults() {
+        const name = prompt("Bitte gib deinen Namen ein:", "Schüler/in");
+        if (!name) return;
+
+        const now = new Date().toLocaleString('de-DE');
+        const pct = Math.round((totalScore / maxScore) * 100);
+        const text = `ERGEBNISBERICHT – SATZANALYSE MEGA-TRAINING (50 AUFGABEN)\n` +
+                     `==========================================================\n` +
+                     `Name: ${name}\n` +
+                     `Datum: ${now}\n` +
+                     `Punkte: ${totalScore} von ${maxScore} (${pct}%)\n`;
+
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `Satzanalyse_50_Ergebnis_${name.replace(/\s+/g, '_')}.txt`;
+        link.click();
+    }
+
+    // Start
+    loadDetective(0);
+    initPatterns();
+    initKasus();
+    initPuzzles();
+</script>
+
+</body>
+</html>

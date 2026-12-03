@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artikel-Training: Bestimmter & Unbestimmter Artikel – Deutsch</title>
+    <style>
+        :root {
+            --bg: #f4f7f6;
+            --card: #ffffff;
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent: #0d9488;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
+            --success: #16a34a;
+            --error: #dc2626;
+            --warning: #d97706;
+
+            /* Genus-Farben (Hilfe für Schüler) */
+            --col-m: #dbeafe; --txt-m: #1e40af;   /* Maskulinum - Blau */
+            --col-f: #fce7f3; --txt-f: #9d174d;   /* Femininum - Rosa/Rot */
+            --col-n: #dcfce7; --txt-n: #166534;   /* Neutrum - Grün */
+            --col-pl: #fef3c7; --txt-pl: #92400e; /* Plural - Gelb/Orange */
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.6; }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.8rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        header h1 { margin: 0 0 0.4rem 0; font-size: 1.9rem; }
+        header p { margin: 0; opacity: 0.95; font-size: 1.05rem; }
+
+        .scoreboard {
+            background: var(--card);
+            border-bottom: 2px solid var(--border);
+            padding: 0.8rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .score-badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        .progress-container { flex-grow: 1; max-width: 350px; background: #e2e8f0; border-radius: 10px; height: 14px; overflow: hidden; }
+        .progress-bar { background: var(--success); height: 100%; width: 0%; transition: width 0.3s ease; }
+
+        .container { max-width: 1050px; margin: 1.5rem auto; padding: 0 1rem; }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            background: var(--card);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text);
+            transition: all 0.2s;
+            flex: 1;
+            min-width: 165px;
+            text-align: center;
+            font-size: 0.92rem;
+        }
+        .tab-btn:hover { border-color: var(--secondary); }
+        .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .section { display: none; }
+        .section.active { display: block; animation: fadeIn 0.25s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+        }
+        .card h2 { margin-top: 0; color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+
+        /* Tabellen für Übersicht */
+        .table-wrap { overflow-x: auto; margin: 1rem 0; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.98rem; }
+        th, td { padding: 0.75rem 1rem; border: 1px solid var(--border); }
+        th { background: #f1f5f9; font-weight: 700; }
+        .th-m { background: var(--col-m); color: var(--txt-m); }
+        .th-f { background: var(--col-f); color: var(--txt-f); }
+        .th-n { background: var(--col-n); color: var(--txt-n); }
+        .th-pl { background: var(--col-pl); color: var(--txt-pl); }
+        .highlight-change { font-weight: bold; color: #b91c1c; background: #fef2f2; padding: 0.1rem 0.35rem; border-radius: 4px; }
+
+        .tip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .tip-box { background: #f8fafc; padding: 1rem; border-radius: 8px; border-left: 4px solid var(--secondary); }
+
+        /* Genus-Badges */
+        .g-badge {
+            display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px;
+            font-size: 0.8rem; font-weight: bold; margin-left: 0.4rem;
+        }
+        .g-m { background: var(--col-m); color: var(--txt-m); }
+        .g-f { background: var(--col-f); color: var(--txt-f); }
+        .g-n { background: var(--col-n); color: var(--txt-n); }
+        .g-pl { background: var(--col-pl); color: var(--txt-pl); }
+
+        /* Quiz & Aufgaben */
+        .quiz-item { margin-bottom: 1.1rem; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 8px; background: #fafafa; }
+        .quiz-options { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }
+        .opt-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.15s;
+        }
+        .opt-btn:hover:not(:disabled) { background: #eff6ff; border-color: var(--secondary); }
+        .opt-btn.correct { background: var(--success); color: white; border-color: var(--success); }
+        .opt-btn.wrong { background: var(--error); color: white; border-color: var(--error); }
+
+        /* Spiel 2: Tabellen-Trainer */
+        .drill-box {
+            background: #f8fafc;
+            border: 2px dashed var(--secondary);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        .drill-prompt { font-size: 1.35rem; font-weight: bold; margin-bottom: 0.5rem; color: var(--primary); }
+        .drill-sub { color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem; }
+        .drill-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; }
+
+        /* Spiel 4: Transformation */
+        .trans-sentence { font-size: 1.1rem; margin-bottom: 0.4rem; }
+        .trans-arrow { color: var(--primary); font-weight: bold; }
+
+        .action-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .action-btn:hover { background: #1e40af; }
+        .action-btn.secondary { background: var(--muted); }
+        .action-btn.export { background: var(--accent); }
+
+        .feedback-box {
+            margin-top: 0.7rem;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            display: none;
+        }
+        .feedback-box.show { display: block; }
+        .fb-ok { background: #dcfce7; color: #166534; border-left: 4px solid var(--success); }
+        .fb-err { background: #fee2e2; color: #991b1b; border-left: 4px solid var(--error); }
+
+        .hint-text { font-size: 0.88rem; color: var(--muted); font-style: italic; }
+        .filter-bar { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+        .filter-chip {
+            padding: 0.35rem 0.8rem; border-radius: 20px; border: 1px solid var(--border);
+            background: white; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+        }
+        .filter-chip.active { background: var(--secondary); color: white; border-color: var(--secondary); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📚 Artikel-Training: Bestimmt & Unbestimmt</h1>
+    <p>Die perfekte Grundlage für die Satzanalyse: der/die/das & ein/eine/ein sicher beherrschen</p>
+</header>
+
+<div class="scoreboard">
+    <div>
+        <span class="score-badge">Punkte: <span id="score-val">0</span> / <span id="max-score-val">45</span></span>
+    </div>
+    <div class="progress-container" title="Gesamtfortschritt">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <div>
+        <button class="action-btn export" onclick="exportResults()">📥 Ergebnisse speichern</button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('tab-theory', this)">📖 Übersicht & Tabellen</button>
+        <button class="tab-btn" onclick="switchTab('tab-drill', this)">1. Schnell-Trainer (12)</button>
+        <button class="tab-btn" onclick="switchTab('tab-def', this)">2. Bestimmter Artikel (12)</button>
+        <button class="tab-btn" onclick="switchTab('tab-indef', this)">3. Unbestimmter Artikel (12)</button>
+        <button class="tab-btn" onclick="switchTab('tab-switch', this)">4. Artikel-Umwandlung (9)</button>
+    </div>
+
+    <!-- TAB 0: ÜBERSICHT -->
+    <div id="tab-theory" class="section active">
+        <div class="card">
+            <h2>1. Der bestimmte Artikel (<em>den bestemte artikkelen</em>: der, die, das)</h2>
+            <p>Im Norwegischen hängt man den Artikel hinten an das Nomen an (<em>mann<strong>en</strong>, avis<strong>a</strong>, barn<strong>et</strong></em>). Im Deutschen steht der Artikel <strong>vor</strong> dem Nomen und ändert sich je nach <strong>Kasus (Satzglied)</strong> und <strong>Genus (Geschlecht)</strong>:</p>
+            
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kasus & Satzglied</th>
+                            <th class="th-m">Maskulinum (m)<br><small>der Mann</small></th>
+                            <th class="th-f">Femininum (f)<br><small>die Frau</small></th>
+                            <th class="th-n">Neutrum (n)<br><small>das Kind</small></th>
+                            <th class="th-pl">Plural (pl)<br><small>die Kinder</small></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Nominativ</strong><br><small>Subjekt / Prädikativ</small></td>
+                            <td><strong>der</strong> Mann</td>
+                            <td><strong>die</strong> Frau</td>
+                            <td><strong>das</strong> Kind</td>
+                            <td><strong>die</strong> Kinder</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Akkusativ</strong><br><small>Direktes Objekt (normal)</small></td>
+                            <td><span class="highlight-change">den</span> Mann</td>
+                            <td><strong>die</strong> Frau</td>
+                            <td><strong>das</strong> Kind</td>
+                            <td><strong>die</strong> Kinder</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dativ</strong><br><small>Ind. Objekt / Dativ-Verben</small></td>
+                            <td><span class="highlight-change">dem</span> Mann</td>
+                            <td><span class="highlight-change">der</span> Frau</td>
+                            <td><span class="highlight-change">dem</span> Kind</td>
+                            <td><span class="highlight-change">den</span> Kinder<strong>n</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>2. Der unbestimmte Artikel (<em>den ubestemte artikkelen</em>: ein, eine, ein)</h2>
+            <p>Auf Norwegisch: <em><strong>ein</strong> mann, <strong>ei</strong> kvinne, <strong>eit</strong> barn</em>. Im Plural gibt es keinen unbestimmten Artikel (oder man benutzt <strong>keine</strong> für die Verneinung):</p>
+            
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kasus & Satzglied</th>
+                            <th class="th-m">Maskulinum (m)<br><small>ein Mann</small></th>
+                            <th class="th-f">Femininum (f)<br><small>eine Frau</small></th>
+                            <th class="th-n">Neutrum (n)<br><small>ein Kind</small></th>
+                            <th class="th-pl">Plural (Verneinung)<br><small>keine Kinder</small></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Nominativ</strong><br><small>Subjekt / Prädikativ</small></td>
+                            <td><strong>ein</strong> Mann</td>
+                            <td><strong>eine</strong> Frau</td>
+                            <td><strong>ein</strong> Kind</td>
+                            <td>– (<strong>keine</strong> Kinder)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Akkusativ</strong><br><small>Direktes Objekt (normal)</small></td>
+                            <td><span class="highlight-change">einen</span> Mann</td>
+                            <td><strong>eine</strong> Frau</td>
+                            <td><strong>ein</strong> Kind</td>
+                            <td>– (<strong>keine</strong> Kinder)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dativ</strong><br><small>Ind. Objekt / Dativ-Verben</small></td>
+                            <td><span class="highlight-change">einem</span> Mann</td>
+                            <td><span class="highlight-change">einer</span> Frau</td>
+                            <td><span class="highlight-change">einem</span> Kind</td>
+                            <td>– (<span class="highlight-change">keinen</span> Kinder<strong>n</strong>)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tip-grid">
+                <div class="tip-box">
+                    <strong>💡 Merkregel 1: Die „NESE“-Regel für Akkusativ</strong><br>
+                    Im Akkusativ ändert sich <strong>nur Maskulinum</strong> (<em>der → den</em> / <em>ein → einen</em>)! Alle anderen Formen (Femininum, Neutrum, Plural) bleiben genau wie im Nominativ.
+                </div>
+                <div class="tip-box" style="border-color: var(--accent);">
+                    <strong>💡 Merkregel 2: Die Dativ-Endungen (-m, -r, -m, -n)</strong><br>
+                    Die Endungen sind beim bestimmten und unbestimmten Artikel identisch:<br>
+                    de<strong>m</strong> / eine<strong>m</strong> (m/n) • de<strong>r</strong> / eine<strong>r</strong> (f) • de<strong>n</strong> / keine<strong>n</strong> + <strong>-n</strong> am Nomen (pl).
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 1: SCHNELL-TRAINER (12 Runden) -->
+    <div id="tab-drill" class="section">
+        <div class="card">
+            <h2>1. Tabellen-Schnelltrainer: Artikel-Formen automatisch abrufen (12 Aufgaben)</h2>
+            <p>Trainiere die Tabellenformen direkt! Du siehst das Nomen (mit Geschlecht) und den gesuchten Kasus – klicke so schnell wie möglich auf die richtige Artikelform.</p>
+            
+            <div class="drill-box">
+                <div style="font-size:0.9rem; color:var(--muted); margin-bottom:0.4rem;" id="drill-counter">Aufgabe 1 von 12</div>
+                <div class="drill-prompt" id="drill-prompt">Lädt...</div>
+                <div class="drill-sub" id="drill-sub"></div>
+                <div class="drill-grid" id="drill-options"></div>
+                <div class="feedback-box" id="drill-fb" style="max-width:550px; margin: 1rem auto 0 auto; text-align:left;"></div>
+                <div style="margin-top:1rem;">
+                    <button class="action-btn secondary" id="drill-next-btn" onclick="nextDrill()">Nächste Form ➔</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: BESTIMMTER ARTIKEL IM SATZ (12 Aufgaben) -->
+    <div id="tab-def" class="section">
+        <div class="card">
+            <h2>2. Bestimmter Artikel im Satz (12 Aufgaben)</h2>
+            <p>Setze <strong>der, die, das, den, dem</strong> richtig ein. Achte auf das Geschlecht (steht hinter der Lücke) und auf das Satzglied!</p>
+            <div id="def-list"></div>
+        </div>
+    </div>
+
+    <!-- TAB 3: UNBESTIMMTER ARTIKEL IM SATZ (12 Aufgaben) -->
+    <div id="tab-indef" class="section">
+        <div class="card">
+            <h2>3. Unbestimmter Artikel im Satz (12 Aufgaben)</h2>
+            <p>Setze <strong>ein, eine, einen, einem, einer</strong> (oder <strong>keine/keinen</strong> im Plural) richtig ein.</p>
+            <div id="indef-list"></div>
+        </div>
+    </div>
+
+    <!-- TAB 4: ARTIKEL-UMWANDLUNG (9 Aufgaben) -->
+    <div id="tab-switch" class="section">
+        <div class="card">
+            <h2>4. Artikel-Umwandlung: Bestimmt ↔ Unbestimmt (9 Aufgaben)</h2>
+            <p>Wandle den markierten Artikel im Satz um (von <em>bestimmt</em> zu <em>unbestimmt</em> oder umgekehrt). Der Kasus und das Geschlecht bleiben gleich!</p>
+            <div id="switch-list"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- 1. SCHNELL-TRAINER DATEN (12 Aufgaben) ---
+    const drillData = [
+        {
+            prompt: "Maskulinum (m): der Lehrer → Akkusativ (Direktes Objekt)",
+            sub: "Wie heißt der bestimmte Artikel?",
+            options: ["der Lehrer", "den Lehrer", "dem Lehrer"],
+            correct: 1,
+            exp: "Maskulinum Akkusativ: der → den Lehrer."
+        },
+        {
+            prompt: "Maskulinum (m): ein Hund → Akkusativ (Direktes Objekt)",
+            sub: "Wie heißt der unbestimmte Artikel?",
+            options: ["ein Hund", "einen Hund", "einem Hund"],
+            correct: 1,
+            exp: "Maskulinum Akkusativ: ein → einen Hund."
+        },
+        {
+            prompt: "Femininum (f): die Frau → Dativ (Indirektes Objekt / Nutznießer)",
+            sub: "Wie heißt der bestimmte Artikel?",
+            options: ["die Frau", "der Frau", "dem Frau"],
+            correct: 1,
+            exp: "Femininum Dativ: die → der Frau."
+        },
+        {
+            prompt: "Femininum (f): eine Freundin → Dativ (Indirektes Objekt / Nutznießer)",
+            sub: "Wie heißt der unbestimmte Artikel?",
+            options: ["eine Freundin", "einer Freundin", "einem Freundin"],
+            correct: 1,
+            exp: "Femininum Dativ: eine → einer Freundin."
+        },
+        {
+            prompt: "Neutrum (n): das Kind → Dativ (z. B. nach 'helfen' oder 'schmecken')",
+            sub: "Wie heißt der bestimmte Artikel?",
+            options: ["das Kind", "den Kind", "dem Kind"],
+            correct: 2,
+            exp: "Neutrum Dativ: das → dem Kind."
+        },
+        {
+            prompt: "Neutrum (n): ein Auto → Akkusativ (Direktes Objekt)",
+            sub: "Wie heißt der unbestimmte Artikel?",
+            options: ["ein Auto", "einen Auto", "einem Auto"],
+            correct: 0,
+            exp: "Neutrum Akkusativ bleibt unverändert: ein Auto."
+        },
+        {
+            prompt: "Maskulinum (m): der Mann → Nominativ (Prädikativ nach 'sein')",
+            sub: "Wie heißt der bestimmte Artikel?",
+            options: ["der Mann", "den Mann", "dem Mann"],
+            correct: 0,
+            exp: "Nominativ Maskulinum: der Mann."
+        },
+        {
+            prompt: "Maskulinum (m): ein Freund → Dativ (z. B. 'Ich helfe ___')",
+            sub: "Wie heißt der unbestimmte Artikel?",
+            options: ["ein Freund", "einen Freund", "einem Freund"],
+            correct: 2,
+            exp: "Maskulinum Dativ: ein → einem Freund."
+        },
+        {
+            prompt: "Femininum (f): die Zeitung → Akkusativ (Direktes Objekt)",
+            sub: "Wie heißt der bestimmte Artikel?",
+            options: ["die Zeitung", "der Zeitung", "dem Zeitung"],
+            correct: 0,
+            exp: "Femininum Akkusativ bleibt unverändert: die Zeitung."
+        },
+        {
+            prompt: "Plural (pl): die Kinder → Dativ (z. B. 'Die Pizza schmeckt ___')",
+            sub: "Wie heißt der bestimmte Artikel?",
+            options: ["die Kinder", "der Kinder", "den Kindern"],
+            correct: 2,
+            exp: "Plural Dativ: die → den + -n am Nomen (den Kindern)."
+        },
+        {
+            prompt: "Neutrum (n): ein Buch → Dativ",
+            sub: "Wie heißt der unbestimmte Artikel?",
+            options: ["ein Buch", "einen Buch", "einem Buch"],
+            correct: 2,
+            exp: "Neutrum Dativ: ein → einem Buch."
+        },
+        {
+            prompt: "Maskulinum (m): ein Arzt → Nominativ (Prädikativ nach 'werden')",
+            sub: "Wie heißt der unbestimmte Artikel?",
+            options: ["ein Arzt", "einen Arzt", "einem Arzt"],
+            correct: 0,
+            exp: "Nach 'werden' steht Nominativ: ein Arzt."
+        }
+    ];
+
+    // --- 2. BESTIMMTER ARTIKEL IM SATZ (12 Aufgaben) ---
+    const defData = [
+        {
+            q: "1. ___ Mann (m) singt ein Lied.",
+            no: "Mannen syng ein song.",
+            badge: "m",
+            options: ["Der", "Den", "Dem"],
+            correct: 0,
+            exp: "Subjekt (Wer singt?) = Nominativ Maskulinum -> Der Mann."
+        },
+        {
+            q: "2. Ich frage ___ Lehrer (m).",
+            no: "Eg spør læraren.",
+            badge: "m",
+            options: ["der", "den", "dem"],
+            correct: 1,
+            exp: "Direktes Objekt (Wen frage ich?) = Akkusativ Maskulinum -> den Lehrer."
+        },
+        {
+            q: "3. Das Auto gehört ___ Mann (m).",
+            no: "Bilen tilhøyrer mannen.",
+            badge: "m",
+            options: ["der", "den", "dem"],
+            correct: 2,
+            exp: "'gehören' verlangt Dativ (Nutznießer) -> dem Mann."
+        },
+        {
+            q: "4. Sie liest ___ Zeitung (f).",
+            no: "Ho les avisa.",
+            badge: "f",
+            options: ["die", "der", "dem"],
+            correct: 0,
+            exp: "Direktes Objekt = Akkusativ Femininum -> die Zeitung."
+        },
+        {
+            q: "5. Wir danken ___ Lehrerin (f) für die Hilfe.",
+            no: "Vi takkar læraren (ho) for hjelpa.",
+            badge: "f",
+            options: ["die", "der", "dem"],
+            correct: 1,
+            exp: "'danken' verlangt Dativ -> Femininum Dativ ist der Lehrerin."
+        },
+        {
+            q: "6. ___ Kind (n) spielt im Garten.",
+            no: "Barnet leikar i hagen.",
+            badge: "n",
+            options: ["Das", "Den", "Dem"],
+            correct: 0,
+            exp: "Subjekt = Nominativ Neutrum -> Das Kind."
+        },
+        {
+            q: "7. Der Kuchen schmeckt ___ Kind (n) sehr gut.",
+            no: "Kaka smakar barnet svært godt.",
+            badge: "n",
+            options: ["das", "den", "dem"],
+            correct: 2,
+            exp: "'schmecken' verlangt Dativ -> Neutrum Dativ ist dem Kind."
+        },
+        {
+            q: "8. Ich stelle ___ Polizisten (m) eine Frage.",
+            no: "Eg stiller politibetjenten eit spørsmål.",
+            badge: "m",
+            options: ["der", "den", "dem"],
+            correct: 2,
+            exp: "Indirektes Objekt (Empfänger / Dativ) -> dem Polizisten."
+        },
+        {
+            q: "9. Er kauft ___ Buch (n).",
+            no: "Han kjøper boka.",
+            badge: "n",
+            options: ["das", "den", "dem"],
+            correct: 0,
+            exp: "Direktes Objekt = Akkusativ Neutrum -> das Buch."
+        },
+        {
+            q: "10. Die Schüler hören ___ Lehrer (m) aufmerksam zu.",
+            no: "Elevane høyrer merksamt på læraren.",
+            badge: "m",
+            options: ["der", "den", "dem"],
+            correct: 2,
+            exp: "'zuhören' verlangt Dativ -> dem Lehrer."
+        },
+        {
+            q: "11. ___ Schüler (pl) machen die Hausaufgaben.",
+            no: "Elevane gjer leksene.",
+            badge: "pl",
+            options: ["Die", "Der", "Den"],
+            correct: 0,
+            exp: "Subjekt = Nominativ Plural -> Die Schüler."
+        },
+        {
+            q: "12. Der Film gefällt ___ Freunden (pl) sehr.",
+            no: "Filmen fell i smak hos vennene (vennene likar filmen).",
+            badge: "pl",
+            options: ["die", "der", "den"],
+            correct: 2,
+            exp: "'gefallen' verlangt Dativ -> Plural Dativ ist den Freunden."
+        }
+    ];
+
+    // --- 3. UNBESTIMMTER ARTIKEL IM SATZ (12 Aufgaben) ---
+    const indefData = [
+        {
+            q: "1. Er ist ___ Freund (m) von mir.",
+            no: "Han er ein venn av meg.",
+            badge: "m",
+            options: ["ein", "einen", "einem"],
+            correct: 0,
+            exp: "Prädikativ nach 'sein' = Nominativ Maskulinum -> ein Freund."
+        },
+        {
+            q: "2. Ich kaufe heute ___ Computer (m).",
+            no: "Eg kjøper ein datamaskin i dag.",
+            badge: "m",
+            options: ["ein", "einen", "einem"],
+            correct: 1,
+            exp: "Direktes Objekt = Akkusativ Maskulinum -> einen Computer."
+        },
+        {
+            q: "3. Ich leihe ___ Frau (f) das Auto.",
+            no: "Eg låner ei kvinne bilen.",
+            badge: "f",
+            options: ["eine", "einer", "einem"],
+            correct: 1,
+            exp: "Indirektes Objekt (Dativ Femininum) -> einer Frau."
+        },
+        {
+            q: "4. Meine Schwester wird ___ Ärztin (f).",
+            no: "Syster mi blir ein lege (kvinneleg).",
+            badge: "f",
+            options: ["eine", "einer", "ein"],
+            correct: 0,
+            exp: "Prädikativ nach 'werden' = Nominativ Femininum -> eine Ärztin."
+        },
+        {
+            q: "5. Wir helfen ___ Mann (m) auf der Straße.",
+            no: "Vi hjelper ein mann på gata.",
+            badge: "m",
+            options: ["ein", "einen", "einem"],
+            correct: 2,
+            exp: "'helfen' verlangt Dativ -> Maskulinum Dativ ist einem Mann."
+        },
+        {
+            q: "6. Sie hat ___ Fahrrad (n).",
+            no: "Ho har ein sykkel.",
+            badge: "n",
+            options: ["ein", "einen", "einem"],
+            correct: 0,
+            exp: "Direktes Objekt = Akkusativ Neutrum -> ein Fahrrad."
+        },
+        {
+            q: "7. Das Spielzeug gehört ___ Kind (n).",
+            no: "Leika tilhøyrer eit barn.",
+            badge: "n",
+            options: ["ein", "einen", "einem"],
+            correct: 2,
+            exp: "'gehören' verlangt Dativ -> Neutrum Dativ ist einem Kind."
+        },
+        {
+            q: "8. Er stellt ___ Frage (f).",
+            no: "Han stiller eit spørsmål.",
+            badge: "f",
+            options: ["eine", "einer", "ein"],
+            correct: 0,
+            exp: "Direktes Objekt = Akkusativ Femininum -> eine Frage."
+        },
+        {
+            q: "9. Gestern bin ich ___ Kollegen (m) begegnet.",
+            no: "I går møtte eg ein kollega.",
+            badge: "m",
+            options: ["ein", "einen", "einem"],
+            correct: 2,
+            exp: "'begegnen' verlangt Dativ -> einem Kollegen."
+        },
+        {
+            q: "10. Er bleibt ___ Kollege (m) in unserer Firma.",
+            no: "Han blir verande ein kollega i firmaet vårt.",
+            badge: "m",
+            options: ["ein", "einen", "einem"],
+            correct: 0,
+            exp: "Prädikativ nach 'bleiben' = Nominativ Maskulinum -> ein Kollege."
+        },
+        {
+            q: "11. Wir gratulieren ___ Freundin (f) zum Geburtstag.",
+            no: "Vi gratulerer ei venninne med dagen.",
+            badge: "f",
+            options: ["eine", "einer", "einem"],
+            correct: 1,
+            exp: "'gratulieren' verlangt Dativ -> einer Freundin."
+        },
+        {
+            q: "12. Ich habe heute ___ Hausaufgaben (pl).",
+            no: "Eg har ingen lekser i dag.",
+            badge: "pl",
+            options: ["keine", "keiner", "keinen"],
+            correct: 0,
+            exp: "Akkusativ Plural (Negationsartikel) -> keine Hausaufgaben."
+        }
+    ];
+
+    // --- 4. ARTIKEL-UMWANDLUNG (9 Aufgaben) ---
+    const switchData = [
+        {
+            from: "Ich sehe <u>den</u> Hund (m).",
+            to: "Ich sehe ___ Hund.",
+            options: ["ein", "einen", "einem"],
+            correct: 1,
+            exp: "'den' ist Akkusativ Maskulinum -> unbestimmt: 'einen'."
+        },
+        {
+            from: "Sie hilft <u>dem</u> Mann (m).",
+            to: "Sie hilft ___ Mann.",
+            options: ["ein", "einen", "einem"],
+            correct: 2,
+            exp: "'dem' ist Dativ Maskulinum -> unbestimmt: 'einem'."
+        },
+        {
+            from: "Er gibt <u>einer</u> Frau (f) das Buch.",
+            to: "Er gibt ___ Frau das Buch.",
+            options: ["die", "der", "dem"],
+            correct: 1,
+            exp: "'einer' ist Dativ Femininum -> bestimmt: 'der'."
+        },
+        {
+            from: "Das ist <u>ein</u> guter Lehrer (m).",
+            to: "Das ist ___ gute Lehrer.",
+            options: ["der", "den", "dem"],
+            correct: 0,
+            exp: "'ein' ist Nominativ Maskulinum -> bestimmt: 'der'."
+        },
+        {
+            from: "Wir kaufen <u>das</u> Haus (n).",
+            to: "Wir kaufen ___ Haus.",
+            options: ["ein", "einen", "einem"],
+            correct: 0,
+            exp: "'das' ist Akkusativ Neutrum -> unbestimmt: 'ein'."
+        },
+        {
+            from: "Das Buch gehört <u>einem</u> Kind (n).",
+            to: "Das Buch gehört ___ Kind.",
+            options: ["das", "den", "dem"],
+            correct: 2,
+            exp: "'einem' ist Dativ Neutrum -> bestimmt: 'dem'."
+        },
+        {
+            from: "Ich frage <u>eine</u> Schülerin (f).",
+            to: "Ich frage ___ Schülerin.",
+            options: ["die", "der", "dem"],
+            correct: 0,
+            exp: "'eine' ist Akkusativ Femininum -> bestimmt: 'die'."
+        },
+        {
+            from: "Er wird <u>ein</u> Polizist (m).",
+            to: "Er wird ___ Polizist.",
+            options: ["der", "den", "dem"],
+            correct: 0,
+            exp: "Prädikativ = Nominativ Maskulinum -> bestimmt: 'der'."
+        },
+        {
+            from: "Sie dankt <u>der</u> Ärztin (f).",
+            to: "Sie dankt ___ Ärztin.",
+            options: ["eine", "einer", "einem"],
+            correct: 1,
+            exp: "'der' ist hier Dativ Femininum -> unbestimmt: 'einer'."
+        }
+    ];
+
+    // --- LOGIK ---
+    let totalScore = 0;
+    const maxScore = drillData.length + defData.length + indefData.length + switchData.length;
+    document.getElementById('max-score-val').innerText = maxScore;
+
+    let completedTasks = new Set();
+
+    function addPoint(taskId) {
+        if (!completedTasks.has(taskId)) {
+            completedTasks.add(taskId);
+            totalScore++;
+            document.getElementById('score-val').innerText = totalScore;
+            const pct = Math.round((totalScore / maxScore) * 100);
+            document.getElementById('progress-bar').style.width = pct + '%';
+        }
+    }
+
+    function switchTab(tabId, btnEl) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btnEl.classList.add('active');
+    }
+
+    // --- SPIEL 1: SCHNELL-TRAINER ---
+    let currentDrillIdx = 0;
+
+    function loadDrill(idx) {
+        currentDrillIdx = idx;
+        const item = drillData[idx];
+        document.getElementById('drill-counter').innerText = `Aufgabe ${idx + 1} von ${drillData.length}`;
+        document.getElementById('drill-prompt').innerText = item.prompt;
+        document.getElementById('drill-sub').innerText = item.sub;
+        document.getElementById('drill-fb').className = 'feedback-box';
+
+        const optsDiv = document.getElementById('drill-options');
+        optsDiv.innerHTML = '';
+        item.options.forEach((opt, oIdx) => {
+            const btn = document.createElement('button');
+            btn.className = 'opt-btn';
+            btn.style.fontSize = '1.1rem';
+            btn.style.padding = '0.7rem 1.4rem';
+            btn.innerText = opt;
+            btn.onclick = () => checkDrill(oIdx, btn);
+            optsDiv.appendChild(btn);
+        });
+    }
+
+    function checkDrill(oIdx, btn) {
+        const item = drillData[currentDrillIdx];
+        const fb = document.getElementById('drill-fb');
+        const buttons = document.querySelectorAll('#drill-options .opt-btn');
+        
+        buttons.forEach(b => b.disabled = true);
+        if (oIdx === item.correct) {
+            btn.classList.add('correct');
+            fb.className = 'feedback-box show fb-ok';
+            fb.innerHTML = `<strong>Richtig!</strong> ${item.exp}`;
+            addPoint(`drill-${currentDrillIdx}`);
+        } else {
+            btn.classList.add('wrong');
+            buttons[item.correct].classList.add('correct');
+            fb.className = 'feedback-box show fb-err';
+            fb.innerHTML = `<strong>Nicht ganz.</strong> ${item.exp}`;
+        }
+    }
+
+    function nextDrill() {
+        const next = (currentDrillIdx + 1) % drillData.length;
+        loadDrill(next);
+    }
+
+    // --- HELFER FÜR QUIZ-LISTEN (SPIEL 2 & 3) ---
+    function getBadgeHTML(type) {
+        const labels = { m: 'Maskulinum', f: 'Femininum', n: 'Neutrum', pl: 'Plural' };
+        return `<span class="g-badge g-${type}">${labels[type]}</span>`;
+    }
+
+    function renderQuizList(dataArray, containerId, prefix) {
+        const list = document.getElementById(containerId);
+        dataArray.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'quiz-item';
+            div.innerHTML = `
+                <div><strong>${item.q}</strong> ${getBadgeHTML(item.badge)}</div>
+                <div class="hint-text">Norsk: ${item.no}</div>
+                <div class="quiz-options" id="${prefix}-opts-${idx}"></div>
+                <div class="feedback-box" id="${prefix}-fb-${idx}"></div>
+            `;
+            list.appendChild(div);
+
+            const optContainer = document.getElementById(`${prefix}-opts-${idx}`);
+            item.options.forEach((optText, oIdx) => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerText = optText;
+                btn.onclick = () => checkListQuiz(dataArray, prefix, idx, oIdx, btn);
+                optContainer.appendChild(btn);
+            });
+        });
+    }
+
+    function checkListQuiz(dataArray, prefix, qIdx, oIdx, btn) {
+        const item = dataArray[qIdx];
+        const fb = document.getElementById(`${prefix}-fb-${qIdx}`);
+        const buttons = document.querySelectorAll(`#${prefix}-opts-${qIdx} .opt-btn`);
+        
+        buttons.forEach(b => b.disabled = true);
+        if (oIdx === item.correct) {
+            btn.classList.add('correct');
+            fb.className = 'feedback-box show fb-ok';
+            fb.innerHTML = `<strong>Richtig!</strong> ${item.exp}`;
+            addPoint(`${prefix}-${qIdx}`);
+        } else {
+            btn.classList.add('wrong');
+            buttons[item.correct].classList.add('correct');
+            fb.className = 'feedback-box show fb-err';
+            fb.innerHTML = `<strong>Falsch.</strong> ${item.exp}`;
+        }
+    }
+
+    // --- SPIEL 4: UMWANDLUNG ---
+    function initSwitch() {
+        const list = document.getElementById('switch-list');
+        switchData.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'quiz-item';
+            div.innerHTML = `
+                <div class="trans-sentence">${idx + 1}. ${item.from} <span class="trans-arrow">➔</span> <strong>${item.to}</strong></div>
+                <div class="quiz-options" id="sw-opts-${idx}"></div>
+                <div class="feedback-box" id="sw-fb-${idx}"></div>
+            `;
+            list.appendChild(div);
+
+            const optContainer = document.getElementById(`sw-opts-${idx}`);
+            item.options.forEach((optText, oIdx) => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerText = optText;
+                btn.onclick = () => checkListQuiz(switchData, 'sw', idx, oIdx, btn);
+                optContainer.appendChild(btn);
+            });
+        });
+    }
+
+    // --- EXPORT ---
+    function exportResults() {
+        const name = prompt("Bitte gib deinen Namen ein:", "Schüler/in");
+        if (!name) return;
+
+        const now = new Date().toLocaleString('de-DE');
+        const pct = Math.round((totalScore / maxScore) * 100);
+        const text = `ERGEBNISBERICHT – ARTIKEL-TRAINING (BESTIMMT & UNBESTIMMT)\n` +
+                     `============================================================\n` +
+                     `Name: ${name}\n` +
+                     `Datum: ${now}\n` +
+                     `Erreichte Punktzahl: ${totalScore} von ${maxScore} Punkten (${pct}%)\n`;
+
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `Artikel_Training_${name.replace(/\s+/g, '_')}.txt`;
+        link.click();
+    }
+
+    // Start
+    loadDrill(0);
+    renderQuizList(defData, 'def-list', 'def');
+    renderQuizList(indefData, 'indef-list', 'indef');
+    initSwitch();
+</script>
+
+</body>
+</html>
