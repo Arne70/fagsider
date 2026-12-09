@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS-Arena | Deutsche Chat- & SMS-Ausdrücke</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #090d16;
+            color: #f8fafc;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .flashcard-inner {
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+        .animate-shake { animation: shake 0.4s ease-in-out; }
+
+        @keyframes pop {
+            0% { transform: scale(0.95); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop { animation: pop 0.25s ease-out; }
+
+        @keyframes msgIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-msg { animation: msgIn 0.28s ease-out forwards; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950/40">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 backdrop-blur-xl bg-slate-950/85 border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/25 font-extrabold text-slate-950 text-lg">
+                    💬
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-white flex items-center gap-2">
+                        SMS-Arena
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Chat-Deutsch (20 Ausdrücke)</span>
+                    </h1>
+                    <p class="text-xs text-slate-400 hidden sm:block">Deutsche SMS-Abkürzungen verstehen & anwenden</p>
+                </div>
+            </div>
+
+            <!-- Live Stats -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="flex items-center gap-1.5 bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-xl" title="Gelernte SMS-Ausdrücke">
+                    <span class="text-emerald-400 text-sm">★</span>
+                    <span class="text-xs sm:text-sm font-bold text-slate-200"><span id="stat-mastered">0</span>/20</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-xl" title="Serie">
+                    <span class="text-amber-400 text-sm">🔥</span>
+                    <span id="stat-streak" class="text-xs sm:text-sm font-bold text-amber-300">0</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-xl" title="Punkte">
+                    <span class="text-cyan-400 text-sm">⚡</span>
+                    <span id="stat-xp" class="text-xs sm:text-sm font-mono font-bold text-cyan-300">0 XP</span>
+                </div>
+                <button onclick="toggleSound()" class="p-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition" title="Ton ein/aus">
+                    <span id="sound-icon">🔊</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mode Navigation -->
+        <nav class="max-w-6xl mx-auto px-4 pb-3 overflow-x-auto">
+            <div class="flex gap-2 min-w-max">
+                <button onclick="switchMode('cards')" id="tab-cards" class="mode-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-emerald-600 text-white shadow-lg shadow-emerald-600/25">
+                    <span>🗂️</span> Lernkarten
+                </button>
+                <button onclick="switchMode('chat')" id="tab-chat" class="mode-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-slate-900/80 text-slate-300 hover:bg-slate-800 border border-slate-800">
+                    <span>📱</span> Chat-Simulator
+                </button>
+                <button onclick="switchMode('quiz')" id="tab-quiz" class="mode-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-slate-900/80 text-slate-300 hover:bg-slate-800 border border-slate-800">
+                    <span>⚡</span> Blitz-Quiz
+                </button>
+                <button onclick="switchMode('memory')" id="tab-memory" class="mode-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-slate-900/80 text-slate-300 hover:bg-slate-800 border border-slate-800">
+                    <span>🧩</span> Memory-Spiel
+                </button>
+                <button onclick="switchMode('type')" id="tab-type" class="mode-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-slate-900/80 text-slate-300 hover:bg-slate-800 border border-slate-800">
+                    <span>⌨️</span> SMS-Übersetzer
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-slate-800 border border-slate-700 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium">
+        <span id="toast-icon">✨</span>
+        <span id="toast-msg">Nachricht</span>
+    </div>
+
+    <!-- Main Area -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+        <!-- =========================================================
+             MODE 1: LERNKARTEN & ÜBERSICHT
+             ========================================================= -->
+        <section id="view-cards" class="mode-view space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/75 border border-slate-800 p-3.5 rounded-2xl">
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleCardSubView('flash')" id="sub-flash" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                        Kartenansicht
+                    </button>
+                    <button onclick="toggleCardSubView('list')" id="sub-list" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white">
+                        Alle 20 Ausdrücke
+                    </button>
+                </div>
+
+                <div id="flash-controls" class="flex flex-wrap items-center gap-2">
+                    <button onclick="toggleDirection()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                        Richtung: <span id="card-dir-label" class="text-emerald-400 font-bold">SMS-Code → Deutsch</span>
+                    </button>
+                    <button onclick="filterUnmasteredCards()" id="btn-filter-unmastered" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                        Nur ungelernte
+                    </button>
+                </div>
+            </div>
+
+            <!-- Flashcard Player -->
+            <div id="flashcard-area" class="max-w-xl mx-auto space-y-5">
+                <div class="flex justify-between items-center text-xs text-slate-400 px-1">
+                    <span>Karte <strong id="card-index" class="text-white">1</strong> von <strong id="card-total" class="text-white">20</strong></span>
+                    <span id="card-status-badge" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">Noch nicht gelernt</span>
+                </div>
+
+                <div class="perspective-1000 h-72 sm:h-80 cursor-pointer" onclick="flipCard()">
+                    <div id="flashcard-inner" class="flashcard-inner relative w-full h-full transform-style-3d">
+                        <!-- Front -->
+                        <div class="backface-hidden absolute inset-0 rounded-3xl bg-gradient-to-br from-slate-800/95 to-slate-900 border-2 border-slate-700/80 p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-2xl">
+                            <span id="card-front-lang" class="text-xs uppercase tracking-widest font-bold text-emerald-400 mb-4 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25">SMS-ABKÜRZUNG</span>
+                            <h2 id="card-front-text" class="text-3xl sm:text-5xl font-mono font-extrabold text-white tracking-tight">akla</h2>
+                            <p id="card-front-hint" class="text-xs text-slate-400 mt-3"></p>
+                            <span class="absolute bottom-5 text-xs text-slate-500 flex items-center gap-1.5">
+                                <span>👆</span> Klicken oder Leertaste drücken zum Umdrehen
+                            </span>
+                        </div>
+
+                        <!-- Back -->
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-gradient-to-br from-emerald-950/90 to-slate-900 border-2 border-emerald-500/50 p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-2xl">
+                            <span id="card-back-lang" class="text-xs uppercase tracking-widest font-bold text-emerald-300 mb-3 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/30">BEDEUTUNG AUF DEUTSCH</span>
+                            <h2 id="card-back-text" class="text-2xl sm:text-4xl font-extrabold text-white leading-snug">Alles klar?</h2>
+                            <p id="card-back-no" class="text-sm font-semibold text-cyan-300 mt-2">Norwegisch: Alt klart? / Greit?</p>
+                            <p id="card-back-tip" class="text-xs text-slate-300/80 mt-3 bg-slate-950/50 px-3 py-1.5 rounded-xl border border-slate-800"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="grid grid-cols-4 gap-2 sm:gap-3">
+                    <button onclick="prevCard()" class="py-3 px-3 rounded-2xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700 text-slate-300 font-bold text-sm transition">
+                        ← Zurück
+                    </button>
+                    <button onclick="markCard(false)" class="py-3 px-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+                        <span>🔄</span> Weiter üben
+                    </button>
+                    <button onclick="markCard(true)" class="py-3 px-3 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+                        <span>✅</span> Kann ich!
+                    </button>
+                    <button onclick="nextCard()" class="py-3 px-3 rounded-2xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700 text-slate-300 font-bold text-sm transition">
+                        Weiter →
+                    </button>
+                </div>
+            </div>
+
+            <!-- List View -->
+            <div id="vocab-list-area" class="hidden space-y-4">
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="list-search" oninput="renderVocabList()" placeholder="SMS-Code, Deutsch oder Norwegisch suchen..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                    <button onclick="resetProgress()" class="px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-bold transition">
+                        Fortschritt zurücksetzen
+                    </button>
+                </div>
+                <div id="vocab-list-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             MODE 2: SMARTPHONE CHAT-SIMULATOR
+             ========================================================= -->
+        <section id="view-chat" class="mode-view hidden max-w-lg mx-auto space-y-4">
+            <div class="bg-slate-900/90 border-2 border-slate-800 rounded-[2rem] overflow-hidden shadow-2xl">
+                <!-- Phone Top Bar -->
+                <div class="bg-slate-950 px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div id="chat-avatar" class="w-10 h-10 rounded-full bg-gradient-to-tr from-cyan-500 to-indigo-500 flex items-center justify-center font-extrabold text-white text-sm">
+                            L
+                        </div>
+                        <div>
+                            <h3 id="chat-contact" class="font-bold text-white text-sm">Lukas (Berlin)</h3>
+                            <p class="text-[11px] text-emerald-400 flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span> Online
+                            </p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-mono text-slate-400 bg-slate-900 px-2.5 py-1 rounded-full border border-slate-800">
+                        Chat <span id="chat-num" class="text-white font-bold">1</span>/<span id="chat-total" class="text-white font-bold">16</span>
+                    </span>
+                </div>
+
+                <!-- Chat Messages Area -->
+                <div id="chat-messages" class="p-4 sm:p-5 space-y-3 min-h-[250px] bg-gradient-to-b from-slate-900/60 to-slate-950/90">
+                    <!-- Bubbles injected via JS -->
+                </div>
+
+                <!-- Helper Translation Box -->
+                <div class="px-5 py-2.5 bg-slate-950/90 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-400">Aufgabe: Wähle die passende SMS-Antwort!</span>
+                    <button onclick="toggleChatHint()" class="text-xs font-bold text-cyan-400 hover:text-cyan-300">
+                        💡 Norwegische Hilfe
+                    </button>
+                </div>
+                <div id="chat-hint-box" class="hidden px-5 py-2 bg-cyan-950/40 border-t border-cyan-500/20 text-xs text-cyan-200"></div>
+
+                <!-- Reply Choices -->
+                <div id="chat-options" class="p-4 bg-slate-950 border-t border-slate-800 grid grid-cols-1 gap-2">
+                    <!-- Option buttons injected via JS -->
+                </div>
+
+                <!-- Next Chat Bar -->
+                <div id="chat-next-bar" class="hidden px-4 py-3 bg-emerald-950/50 border-t border-emerald-500/30 flex items-center justify-between gap-3">
+                    <span id="chat-feedback-text" class="text-xs sm:text-sm font-semibold text-emerald-200"></span>
+                    <button onclick="nextChatScenario()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shrink-0">
+                        Nächster Chat →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             MODE 3: BLITZ-QUIZ
+             ========================================================= -->
+        <section id="view-quiz" class="mode-view hidden max-w-2xl mx-auto space-y-5">
+            <div class="bg-slate-900/85 border border-slate-800 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-6">
+                <div class="flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" id="quiz-direction-badge">SMS → DE</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30" id="quiz-combo">Kombo x1</span>
+                    </div>
+                    <div class="text-xs font-mono text-slate-400">
+                        Runde: <span id="quiz-round" class="text-white font-bold">1</span>
+                    </div>
+                </div>
+
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="quiz-timer-bar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-500 transition-all duration-100" style="width: 100%;"></div>
+                </div>
+
+                <div class="text-center py-4 space-y-2">
+                    <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold" id="quiz-prompt-label">Was bedeutet diese SMS-Abkürzung?</p>
+                    <h2 id="quiz-question" class="text-3xl sm:text-4xl font-mono font-extrabold text-white">bidunowa</h2>
+                </div>
+
+                <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+                <div id="quiz-feedback" class="hidden rounded-2xl p-4 text-sm font-medium flex items-center justify-between gap-3">
+                    <span id="quiz-feedback-text"></span>
+                    <button onclick="nextQuizQuestion()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs shrink-0">
+                        Weiter →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             MODE 4: MEMORY-SPIEL
+             ========================================================= -->
+        <section id="view-memory" class="mode-view hidden space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/85 border border-slate-800 p-4 rounded-2xl">
+                <div>
+                    <h2 class="font-bold text-white text-base">SMS-Memory (8 Paare pro Runde)</h2>
+                    <p class="text-xs text-slate-400">Finde jeweils das passende Paar aus SMS-Abkürzung und ausgeschriebenem Satz.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="text-xs font-mono bg-slate-950 px-3 py-2 rounded-xl border border-slate-800">
+                        Zeit: <span id="mem-timer" class="text-cyan-400 font-bold">0.0s</span>
+                    </div>
+                    <div class="text-xs font-mono bg-slate-950 px-3 py-2 rounded-xl border border-slate-800">
+                        Züge: <span id="mem-moves" class="text-emerald-400 font-bold">0</span>
+                    </div>
+                    <button onclick="initMemoryGame()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-lg shadow-emerald-600/20">
+                        Neues Spielfeld 🔄
+                    </button>
+                </div>
+            </div>
+
+            <div id="memory-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </section>
+
+        <!-- =========================================================
+             MODE 5: SMS-ÜBERSETZER (SCHREIB-TRAINER)
+             ========================================================= -->
+        <section id="view-type" class="mode-view hidden max-w-2xl mx-auto space-y-5">
+            <div class="bg-slate-900/85 border border-slate-800 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <button onclick="setTypeDirection('code-to-full')" id="type-dir-1" class="px-3 py-1 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                            SMS-Code ausschreiben
+                        </button>
+                        <button onclick="setTypeDirection('full-to-code')" id="type-dir-2" class="px-3 py-1 rounded-xl text-xs font-bold text-slate-400 hover:text-white">
+                            Satz abkürzen
+                        </button>
+                    </div>
+                    <button onclick="giveTypeHint()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold border border-slate-700 transition">
+                        💡 Hinweis
+                    </button>
+                </div>
+
+                <div class="text-center py-3 space-y-2">
+                    <p id="type-instruction" class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Schreibe die SMS-Abkürzung auf Deutsch aus:</p>
+                    <h2 id="type-prompt" class="text-3xl sm:text-4xl font-mono font-extrabold text-white">luauki</h2>
+                    <p id="type-no-sub" class="text-xs text-cyan-300/90"></p>
+                    <p id="type-hint-display" class="text-sm font-mono text-amber-300 h-5"></p>
+                </div>
+
+                <form onsubmit="checkTypedAnswer(event)" class="space-y-3">
+                    <input type="text" id="type-input" autocomplete="off" autocapitalize="off" spellcheck="false"
+                        placeholder="Deine Lösung hier eingeben..."
+                        class="w-full bg-slate-950 border-2 border-slate-700 focus:border-emerald-500 rounded-2xl px-4 py-3.5 text-base sm:text-lg font-semibold text-white placeholder-slate-600 focus:outline-none transition">
+
+                    <!-- German Umlaut Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/60 p-2.5 rounded-2xl border border-slate-800">
+                        <span class="text-xs text-slate-400 pl-1">Deutsche Sonderzeichen:</span>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="insertChar('ä')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-emerald-600 text-white font-mono font-bold text-sm transition">ä</button>
+                            <button type="button" onclick="insertChar('ö')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-emerald-600 text-white font-mono font-bold text-sm transition">ö</button>
+                            <button type="button" onclick="insertChar('ü')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-emerald-600 text-white font-mono font-bold text-sm transition">ü</button>
+                            <button type="button" onclick="insertChar('ß')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-emerald-600 text-white font-mono font-bold text-sm transition">ß</button>
+                            <button type="button" onclick="insertChar('Ä')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-emerald-600 text-white font-mono font-bold text-sm transition">Ä</button>
+                            <button type="button" onclick="insertChar('Ö')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-emerald-600 text-white font-mono font-bold text-sm transition">Ö</button>
+                            <button type="button" onclick="insertChar('Ü')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-emerald-600 text-white font-mono font-bold text-sm transition">Ü</button>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 pt-1">
+                        <button type="button" onclick="skipTypeWord()" class="px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm transition">
+                            Überspringen
+                        </button>
+                        <button type="submit" id="type-submit-btn" class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition">
+                            Antwort prüfen ✓
+                        </button>
+                    </div>
+                </form>
+
+                <div id="type-feedback" class="hidden rounded-2xl p-4 text-sm space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <p id="type-feedback-title" class="font-bold text-base"></p>
+                        <button onclick="nextTypeWord()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs">
+                            Weiter →
+                        </button>
+                    </div>
+                    <p id="type-feedback-detail" class="text-xs opacity-90"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-4 text-xs text-slate-500 border-t border-slate-900">
+        SMS-Arena • Deutsche Chat- & SMS-Ausdrücke für den Deutschunterricht
+    </footer>
+
+    <script>
+        /* ============================================================================
+           1. ALLE 20 SMS-AUSDRÜCKE AUS DER VORLAGE
+           ============================================================================ */
+        const SMS_DATA = [
+            { id: 1, code: "akla", full: "Alles klar?", no: "Alt klart? / Greit?", tip: "Erste Silben von «Alles klar?»" },
+            { id: 2, code: "bb", full: "Bis bald!", no: "Vi snakkes snart! / På gjensyn!", tip: "Anfangsbuchstaben von «Bis bald!»" },
+            { id: 3, code: "bm", full: "Bis morgen!", no: "Vi snakkes i morgon!", tip: "Anfangsbuchstaben von «Bis morgen!»" },
+            { id: 4, code: "bidunowa", full: "Bist du noch wach?", no: "Er du vaken enno?", tip: "Bi-du-no-wa = Bist du noch wach?" },
+            { id: 5, code: "braduhi", full: "Brauchst du Hilfe?", no: "Treng du hjelp?", tip: "Bra-du-hi = Brauchst du Hilfe?" },
+            { id: 6, code: "gg", full: "Geht's gut?", no: "Går det bra?", tip: "Anfangsbuchstaben von «Geht's gut?»" },
+            { id: 7, code: "glg", full: "Ganz liebe Grüße", no: "Kjempekjære helsingar", tip: "Steigerung von «lg» (Liebe Grüße)" },
+            { id: 8, code: "gn", full: "Geht's noch!", no: "Er det mogleg! / Skjerp deg!", tip: "Ausruf der Empörung: «Geht's noch!»" },
+            { id: 9, code: "gn8", full: "Gute Nacht!", no: "God natt!", tip: "g + n + 8 («acht» wie in Nacht)" },
+            { id: 10, code: "guk", full: "Gruß und Kuss", no: "Helsing og kyss", tip: "Anfangsbuchstaben von «Gruß und Kuss»" },
+            { id: 11, code: "hdl", full: "Hab dich lieb.", no: "Glad i deg.", tip: "Für gute Freunde und Familie" },
+            { id: 12, code: "ild", full: "Ich liebe dich.", no: "Eg elskar deg.", tip: "Stärker als «hdl»!" },
+            { id: 13, code: "ka", full: "keine Ahnung", no: "ingen aning", tip: "Sehr häufig im Alltag: «ka»" },
+            { id: 14, code: "kp", full: "keinen Plan", no: "ingen peiling / ingen plan", tip: "Bedeutet dasselbe wie «ka»" },
+            { id: 15, code: "lg", full: "Liebe Grüße", no: "Kjære helsingar / Beste helsing", tip: "Standard-Gruß unter Freunden" },
+            { id: 16, code: "luauki", full: "Lust auf Kino?", no: "Lyst til å gå på kino?", tip: "Lu-au-ki = Lust auf Kino?" },
+            { id: 17, code: "lw", full: "langweilig", no: "kjedeleg", tip: "Erster und vierter Buchstabe von «langweilig»" },
+            { id: 18, code: "mfg", full: "Mit freundlichen Grüßen", no: "Med vennleg helsing", tip: "Eher formell (oder ironisch unter Freunden)" },
+            { id: 19, code: "vlt", full: "vielleicht", no: "kanskje", tip: "Konsonanten von «vielleicht»" },
+            { id: 20, code: "wm", full: "Was machst du?", no: "Kva gjer du?", tip: "Anfangsbuchstaben von «Was machst»" }
+        ];
+
+        /* ============================================================================
+           2. SMARTPHONE CHAT-SZENARIEN (MODE 2)
+           ============================================================================ */
+        const CHAT_SCENARIOS = [
+            {
+                contact: "Lukas (Berlin)",
+                avatar: "L",
+                incoming: [
+                    { text: "Hey! Hast du heute Abend schon was vor?", time: "16:12" },
+                    { text: "luauki 🍿", time: "16:12" }
+                ],
+                noHint: "Lukas spør: «Har du planar i kveld? Lyst til å gå på kino?»",
+                correct: "akla! Wann fängt der Film an?",
+                wrong: [
+                    "gn8! Schlaf gut!",
+                    "mfg, dein Freund",
+                    "gn! Das ist ja unmöglich!"
+                ],
+                explanation: "«luauki» = Lust auf Kino? → «akla» = Alles klar!"
+            },
+            {
+                contact: "Mia (Hamburg)",
+                avatar: "M",
+                incoming: [
+                    { text: "Es ist schon 00:45 Uhr... 👀", time: "00:45" },
+                    { text: "bidunowa", time: "00:45" }
+                ],
+                noHint: "Mia skriv klokka 00:45: «Er du vaken enno?»",
+                correct: "Ja, ich kann nicht schlafen. Und du?",
+                wrong: [
+                    "Mit freundlichen Grüßen!",
+                    "Kein Problem, bis morgen!",
+                    "Lust auf Kino?"
+                ],
+                explanation: "«bidunowa» = Bist du noch wach?"
+            },
+            {
+                contact: "Jonas (München)",
+                avatar: "J",
+                incoming: [
+                    { text: "Hey, Mathe-Hausaufgabe ist echt schwer 😭", time: "18:20" },
+                    { text: "Wann müssen wir die abgeben?", time: "18:21" }
+                ],
+                noHint: "Jonas spør når matte-leksa skal leverast. Du veit ikkje!",
+                correct: "ka, ich habe noch nicht ins Heft geschaut.",
+                wrong: [
+                    "ild! Bis bald!",
+                    "gn8! Viel Spaß!",
+                    "luauki! Super!"
+                ],
+                explanation: "«ka» = keine Ahnung (ingen aning)."
+            },
+            {
+                contact: "Sophie (Köln)",
+                avatar: "S",
+                incoming: [
+                    { text: "Ich sitze im Zug und habe mein Buch vergessen...", time: "14:10" },
+                    { text: "Mir ist so lw 😩", time: "14:10" }
+                ],
+                noHint: "Sophie sit på toget utan bok og skriv: «Det er så kjedeleg».",
+                correct: "Oh nein! wm gerade? Wollen wir schreiben?",
+                wrong: [
+                    "gn8! Träum süß!",
+                    "mfg, Sophie!",
+                    "braduhi? Ich bin schon im Bett."
+                ],
+                explanation: "«lw» = langweilig / «wm» = Was machst du?"
+            },
+            {
+                contact: "Tim (Wien)",
+                avatar: "T",
+                incoming: [
+                    { text: "Ich muss jetzt los zum Training! ⚽", time: "17:05" },
+                    { text: "Wir sehen uns morgen in der Schule. bm!", time: "17:05" }
+                ],
+                noHint: "Tim må gå på trening og skriv: «Vi sjåast i morgon!»",
+                correct: "akla, viel Spaß beim Training! bb!",
+                wrong: [
+                    "bidunowa? Es ist erst 17 Uhr!",
+                    "gn! Wie kannst du nur!",
+                    "kp, wer bist du?"
+                ],
+                explanation: "«bm» = Bis morgen! / «bb» = Bis bald!"
+            },
+            {
+                contact: "Elena (Zürich)",
+                avatar: "E",
+                incoming: [
+                    { text: "Du klingst heute ein bisschen gestresst...", time: "19:30" },
+                    { text: "braduhi für den Deutschtest?", time: "19:30" }
+                ],
+                noHint: "Elena spør: «Treng du hjelp til tyskprøven?»",
+                correct: "Ja gerne! Das wäre super lieb, glg!",
+                wrong: [
+                    "gn! Das geht gar nicht!",
+                    "luauki? Nein, ich esse gerade.",
+                    "gn8! Bis gestern!"
+                ],
+                explanation: "«braduhi» = Brauchst du Hilfe? / «glg» = Ganz liebe Grüße"
+            },
+            {
+                contact: "Leon (Frankfurt)",
+                avatar: "L",
+                incoming: [
+                    { text: "Dein Fahrrad wurde schon wieder geklaut?!", time: "15:40" },
+                    { text: "gn! Wer macht denn sowas?! 😡", time: "15:40" }
+                ],
+                noHint: "Leon blir sint på dine vegner og skriv: «Er det mogleg!»",
+                correct: "Echt so! Ich habe kp, wer das war.",
+                wrong: [
+                    "guk! Alles super!",
+                    "gn8! Bis gleich!",
+                    "hdl! Schönes Fahrrad!"
+                ],
+                explanation: "«gn» = Geht's noch! / «kp» = keinen Plan"
+            },
+            {
+                contact: "Mama ❤️",
+                avatar: "M",
+                incoming: [
+                    { text: "Ich gehe jetzt schlafen, mein Schatz.", time: "22:50" },
+                    { text: "gn8 und hdl! ❤️", time: "22:50" }
+                ],
+                noHint: "Mamma skriv: «God natt og glad i deg!»",
+                correct: "Danke Mama, dir auch gn8! hdl!",
+                wrong: [
+                    "mfg, dein Kind.",
+                    "gn! Warum gehst du schlafen?",
+                    "luauki jetzt sofort?"
+                ],
+                explanation: "«gn8» = Gute Nacht! / «hdl» = Hab dich lieb."
+            },
+            {
+                contact: "Noah (Oslo-Austausch)",
+                avatar: "N",
+                incoming: [
+                    { text: "Kommst du am Samstag auch auf die Party?", time: "13:15" }
+                ],
+                noHint: "Noah spør om du kjem på festen på laurdag. Du er ikkje heilt sikker enno.",
+                correct: "vlt, ich muss erst meine Eltern fragen.",
+                wrong: [
+                    "gn8, bis Samstag!",
+                    "mfg, ich komme.",
+                    "gg! Gute Nacht!"
+                ],
+                explanation: "«vlt» = vielleicht (kanskje)."
+            },
+            {
+                contact: "Hannah (Leipzig)",
+                avatar: "H",
+                incoming: [
+                    { text: "Hey! Lange nichts gehört!", time: "11:20" },
+                    { text: "gg bei dir?", time: "11:20" }
+                ],
+                noHint: "Hannah spør: «Går det bra med deg?»",
+                correct: "Ja, alles super! Und wie läuft's bei dir? lg!",
+                wrong: [
+                    "gn! Lass mich in Ruhe!",
+                    "bidunowa? Es ist Mittag!",
+                    "gn8! Schlaf gut!"
+                ],
+                explanation: "«gg» = Geht's gut? / «lg» = Liebe Grüße"
+            },
+            {
+                contact: "Max (Stuttgart)",
+                avatar: "M",
+                incoming: [
+                    { text: "Wie funktioniert die neue App eigentlich?", time: "16:55" }
+                ],
+                noHint: "Max spør korleis den nye appen fungerer. Du anar ikkje!",
+                correct: "kp, ich habe sie gerade erst installiert.",
+                wrong: [
+                    "guk! Alles klar!",
+                    "gn8! Bis morgen!",
+                    "ild! Super App!"
+                ],
+                explanation: "«kp» = keinen Plan (ingen peiling)."
+            },
+            {
+                contact: "Clara (Dresden)",
+                avatar: "C",
+                incoming: [
+                    { text: "Danke für die tolle Überraschung heute! 🥰", time: "20:10" },
+                    { text: "guk! 💋", time: "20:10" }
+                ],
+                noHint: "Clara takkar for overraskinga og sender «Helsing og kyss».",
+                correct: "Sehr gerne! Bis bald, glg!",
+                wrong: [
+                    "mfg, hochachtungsvoll.",
+                    "gn! Das war nicht nett.",
+                    "ka, wer du bist."
+                ],
+                explanation: "«guk» = Gruß und Kuss / «glg» = Ganz liebe Grüße"
+            }
+        ];
+
+        /* ============================================================================
+           3. STATE & STORAGE
+           ============================================================================ */
+        let state = {
+            xp: 0,
+            streak: 0,
+            masteredIds: [],
+            soundEnabled: true,
+            currentMode: 'cards',
+            cardDirection: 'code-full',
+            filterUnmastered: false
+        };
+
+        try {
+            const saved = localStorage.getItem('sms_arena_de_v1');
+            if (saved) state = { ...state, ...JSON.parse(saved) };
+        } catch (e) {}
+
+        function saveState() {
+            try {
+                localStorage.setItem('sms_arena_de_v1', JSON.stringify(state));
+            } catch (e) {}
+            updateHeaderStats();
+        }
+
+        function updateHeaderStats() {
+            document.getElementById('stat-mastered').textContent = state.masteredIds.length;
+            document.getElementById('stat-streak').textContent = state.streak;
+            document.getElementById('stat-xp').textContent = `${state.xp} XP`;
+            document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+        }
+
+        function addXP(pts) {
+            state.xp += pts;
+            state.streak += 1;
+            saveState();
+        }
+
+        function resetStreak() {
+            state.streak = 0;
+            saveState();
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        /* ============================================================================
+           4. WEB AUDIO SOUND EFFECTS
+           ============================================================================ */
+        let audioCtx = null;
+
+        function playTone(type) {
+            if (!state.soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+                if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(195, now);
+                    osc.frequency.linearRampToValueAtTime(135, now + 0.2);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    osc.start(now);
+                    osc.stop(now + 0.22);
+                } else if (type === 'flip') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(360, now);
+                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+                    osc.start(now);
+                    osc.stop(now + 0.07);
+                } else if (type === 'win') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.1);
+                    osc.frequency.setValueAtTime(783.99, now + 0.2);
+                    osc.frequency.setValueAtTime(1046.5, now + 0.3);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            saveState();
+            showToast(state.soundEnabled ? 'Ton aktiviert' : 'Ton stummgeschaltet', state.soundEnabled ? '🔊' : '🔇');
+        }
+
+        let toastTimeout = null;
+        function showToast(msg, icon = '✨') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2500);
+        }
+
+        /* ============================================================================
+           5. MODE SWITCHING
+           ============================================================================ */
+        function switchMode(mode) {
+            state.currentMode = mode;
+            if (quizTimerInterval) clearInterval(quizTimerInterval);
+            if (memTimerInterval) clearInterval(memTimerInterval);
+
+            document.querySelectorAll('.mode-view').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`view-${mode}`).classList.remove('hidden');
+
+            document.querySelectorAll('.mode-tab').forEach(btn => {
+                btn.className = 'mode-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-slate-900/80 text-slate-300 hover:bg-slate-800 border border-slate-800';
+            });
+            document.getElementById(`tab-${mode}`).className =
+                'mode-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-emerald-600 text-white shadow-lg shadow-emerald-600/25';
+
+            if (mode === 'cards') renderFlashcard();
+            if (mode === 'chat') startChatSimulator();
+            if (mode === 'quiz') startQuiz();
+            if (mode === 'memory') initMemoryGame();
+            if (mode === 'type') nextTypeWord();
+        }
+
+        /* ============================================================================
+           6. MODE 1: LERNKARTEN & LISTE
+           ============================================================================ */
+        let cardDeck = [...SMS_DATA];
+        let cardIndex = 0;
+        let isFlipped = false;
+
+        function toggleCardSubView(sub) {
+            const flashArea = document.getElementById('flashcard-area');
+            const listArea = document.getElementById('vocab-list-area');
+            const flashControls = document.getElementById('flash-controls');
+            const btnFlash = document.getElementById('sub-flash');
+            const btnList = document.getElementById('sub-list');
+
+            if (sub === 'flash') {
+                flashArea.classList.remove('hidden');
+                flashControls.classList.remove('hidden');
+                listArea.classList.add('hidden');
+                btnFlash.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                btnList.className = 'px-3 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white';
+                renderFlashcard();
+            } else {
+                flashArea.classList.add('hidden');
+                flashControls.classList.add('hidden');
+                listArea.classList.remove('hidden');
+                btnList.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                btnFlash.className = 'px-3 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white';
+                renderVocabList();
+            }
+        }
+
+        function toggleDirection() {
+            state.cardDirection = state.cardDirection === 'code-full' ? 'full-code' : 'code-full';
+            document.getElementById('card-dir-label').textContent =
+                state.cardDirection === 'code-full' ? 'SMS-Code → Deutsch' : 'Deutsch → SMS-Code';
+            renderFlashcard();
+        }
+
+        function filterUnmasteredCards() {
+            state.filterUnmastered = !state.filterUnmastered;
+            const btn = document.getElementById('btn-filter-unmastered');
+            if (state.filterUnmastered) {
+                const unmastered = SMS_DATA.filter(v => !state.masteredIds.includes(v.id));
+                if (unmastered.length === 0) {
+                    state.filterUnmastered = false;
+                    showToast('Du hast schon alle 20 SMS-Ausdrücke gelernt!', '🏆');
+                    return;
+                }
+                cardDeck = unmastered;
+                btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition';
+            } else {
+                cardDeck = [...SMS_DATA];
+                btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition';
+            }
+            cardIndex = 0;
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            if (cardDeck.length === 0) cardDeck = [...SMS_DATA];
+            if (cardIndex >= cardDeck.length) cardIndex = 0;
+
+            isFlipped = false;
+            document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
+
+            const item = cardDeck[cardIndex];
+            const isCodeFront = state.cardDirection === 'code-full';
+            const mastered = state.masteredIds.includes(item.id);
+
+            document.getElementById('card-index').textContent = cardIndex + 1;
+            document.getElementById('card-total').textContent = cardDeck.length;
+
+            const badge = document.getElementById('card-status-badge');
+            if (mastered) {
+                badge.textContent = '★ Gelernt';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold';
+            } else {
+                badge.textContent = 'Noch nicht gelernt';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300';
+            }
+
+            const frontText = document.getElementById('card-front-text');
+            const backText = document.getElementById('card-back-text');
+
+            if (isCodeFront) {
+                document.getElementById('card-front-lang').textContent = 'SMS-ABKÜRZUNG';
+                frontText.textContent = item.code;
+                frontText.className = 'text-4xl sm:text-5xl font-mono font-extrabold text-white tracking-tight';
+                document.getElementById('card-front-hint').textContent = '';
+
+                document.getElementById('card-back-lang').textContent = 'BEDEUTUNG AUF DEUTSCH';
+                backText.textContent = item.full;
+                backText.className = 'text-2xl sm:text-4xl font-extrabold text-white leading-snug';
+            } else {
+                document.getElementById('card-front-lang').textContent = 'DEUTSCHER SATZ';
+                frontText.textContent = item.full;
+                frontText.className = 'text-2xl sm:text-4xl font-extrabold text-white leading-snug';
+                document.getElementById('card-front-hint').textContent = `Norwegisch: ${item.no}`;
+
+                document.getElementById('card-back-lang').textContent = 'SMS-ABKÜRZUNG';
+                backText.textContent = item.code;
+                backText.className = 'text-4xl sm:text-5xl font-mono font-extrabold text-emerald-300 tracking-tight';
+            }
+
+            document.getElementById('card-back-no').textContent = `Norwegisch: ${item.no}`;
+            document.getElementById('card-back-tip').textContent = `💡 Eselsbrücke: ${item.tip}`;
+        }
+
+        function flipCard() {
+            isFlipped = !isFlipped;
+            playTone('flip');
+            document.getElementById('flashcard-inner').classList.toggle('rotate-y-180', isFlipped);
+        }
+
+        function nextCard() {
+            cardIndex = (cardIndex + 1) % cardDeck.length;
+            renderFlashcard();
+        }
+
+        function prevCard() {
+            cardIndex = (cardIndex - 1 + cardDeck.length) % cardDeck.length;
+            renderFlashcard();
+        }
+
+        function markCard(learned) {
+            const item = cardDeck[cardIndex];
+            if (learned) {
+                if (!state.masteredIds.includes(item.id)) {
+                    state.masteredIds.push(item.id);
+                    addXP(10);
+                }
+                playTone('correct');
+                showToast(`«${item.code}» = ${item.full} gelernt!`, '✅');
+            } else {
+                state.masteredIds = state.masteredIds.filter(id => id !== item.id);
+                saveState();
+                showToast('Bleibt in deiner Übungsliste', '🔄');
+            }
+
+            if (state.filterUnmastered) {
+                cardDeck = SMS_DATA.filter(v => !state.masteredIds.includes(v.id));
+                if (cardDeck.length === 0) {
+                    state.filterUnmastered = false;
+                    cardDeck = [...SMS_DATA];
+                    document.getElementById('btn-filter-unmastered').className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition';
+                    showToast('Alle 20 SMS-Ausdrücke geschafft!', '🎉');
+                }
+                cardIndex = cardIndex % cardDeck.length;
+                renderFlashcard();
+            } else {
+                nextCard();
+            }
+        }
+
+        function renderVocabList() {
+            const query = document.getElementById('list-search').value.toLowerCase().trim();
+            const grid = document.getElementById('vocab-list-grid');
+            const filtered = SMS_DATA.filter(v =>
+                v.code.toLowerCase().includes(query) ||
+                v.full.toLowerCase().includes(query) ||
+                v.no.toLowerCase().includes(query)
+            );
+
+            grid.innerHTML = filtered.map(v => {
+                const isDone = state.masteredIds.includes(v.id);
+                return `
+                    <div class="p-4 rounded-2xl bg-slate-900/90 border ${isDone ? 'border-emerald-500/40' : 'border-slate-800'} flex items-start justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2.5">
+                                <span class="font-mono font-extrabold text-emerald-400 text-base sm:text-lg bg-emerald-500/10 px-2.5 py-0.5 rounded-lg border border-emerald-500/20">${v.code}</span>
+                                <span class="font-bold text-white text-sm sm:text-base">${v.full}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-cyan-300 font-medium pt-0.5">🇳🇴 ${v.no}</p>
+                            <p class="text-xs text-slate-500">${v.tip}</p>
+                        </div>
+                        <button onclick="toggleMasteredFromList(${v.id})" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${isDone ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 text-slate-400 hover:text-white'}">
+                            ${isDone ? '★ Gelernt' : '☆ Offen'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleMasteredFromList(id) {
+            if (state.masteredIds.includes(id)) {
+                state.masteredIds = state.masteredIds.filter(x => x !== id);
+            } else {
+                state.masteredIds.push(id);
+                addXP(5);
+                playTone('correct');
+            }
+            saveState();
+            renderVocabList();
+        }
+
+        function resetProgress() {
+            state.masteredIds = [];
+            state.xp = 0;
+            state.streak = 0;
+            saveState();
+            renderVocabList();
+            showToast('Fortschritt zurückgesetzt.', '🔄');
+        }
+
+        /* ============================================================================
+           7. MODE 2: SMARTPHONE CHAT-SIMULATOR
+           ============================================================================ */
+        let chatDeck = [];
+        let chatIndex = 0;
+        let chatAnswered = false;
+
+        function startChatSimulator() {
+            chatDeck = shuffleArray(CHAT_SCENARIOS);
+            chatIndex = 0;
+            document.getElementById('chat-total').textContent = chatDeck.length;
+            renderChatScenario();
+        }
+
+        function renderChatScenario() {
+            chatAnswered = false;
+            const sc = chatDeck[chatIndex];
+            document.getElementById('chat-num').textContent = chatIndex + 1;
+            document.getElementById('chat-contact').textContent = sc.contact;
+            document.getElementById('chat-avatar').textContent = sc.avatar;
+            document.getElementById('chat-hint-box').classList.add('hidden');
+            document.getElementById('chat-hint-box').textContent = `🇳🇴 ${sc.noHint}`;
+            document.getElementById('chat-next-bar').classList.add('hidden');
+
+            const msgBox = document.getElementById('chat-messages');
+            msgBox.innerHTML = sc.incoming.map((m, idx) => `
+                <div class="flex flex-col items-start max-w-[82%] animate-msg" style="animation-delay: ${idx * 0.1}s">
+                    <div class="bg-slate-800 border border-slate-700/80 text-white px-4 py-2.5 rounded-2xl rounded-tl-sm text-sm sm:text-base shadow">
+                        ${m.text}
+                    </div>
+                    <span class="text-[10px] text-slate-500 mt-1 pl-1">${m.time}</span>
+                </div>
+            `).join('');
+
+            const choices = shuffleArray([
+                { text: sc.correct, isCorrect: true },
+                ...sc.wrong.map(w => ({ text: w, isCorrect: false }))
+            ]);
+
+            const optsBox = document.getElementById('chat-options');
+            optsBox.innerHTML = choices.map((c, idx) => `
+                <button onclick="selectChatReply(${idx}, ${c.isCorrect}, this)"
+                    class="chat-reply-btn w-full text-left px-4 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500 text-xs sm:text-sm font-semibold text-white transition">
+                    ${c.text}
+                </button>
+            `).join('');
+        }
+
+        function toggleChatHint() {
+            document.getElementById('chat-hint-box').classList.toggle('hidden');
+        }
+
+        function selectChatReply(idx, isCorrect, btnEl) {
+            if (chatAnswered) return;
+            chatAnswered = true;
+            const sc = chatDeck[chatIndex];
+
+            document.querySelectorAll('.chat-reply-btn').forEach(b => b.disabled = true);
+
+            // Append user bubble to chat
+            const msgBox = document.getElementById('chat-messages');
+            const bubble = document.createElement('div');
+            bubble.className = 'flex flex-col items-end ml-auto max-w-[82%] animate-msg';
+            bubble.innerHTML = `
+                <div class="${isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600/80 text-white'} px-4 py-2.5 rounded-2xl rounded-tr-sm text-sm sm:text-base shadow font-medium">
+                    ${btnEl.textContent.trim()}
+                </div>
+                <span class="text-[10px] text-slate-400 mt-1 pr-1">Jetzt ✓✓</span>
+            `;
+            msgBox.appendChild(bubble);
+
+            const nextBar = document.getElementById('chat-next-bar');
+            const fbText = document.getElementById('chat-feedback-text');
+
+            if (isCorrect) {
+                addXP(20);
+                playTone('correct');
+                btnEl.className = 'w-full text-left px-4 py-3 rounded-2xl bg-emerald-500/25 border border-emerald-400 text-xs sm:text-sm font-bold text-emerald-200';
+                nextBar.className = 'px-4 py-3 bg-emerald-950/60 border-t border-emerald-500/30 flex items-center justify-between gap-3';
+                fbText.textContent = `Perfekt! ${sc.explanation} (+20 XP)`;
+            } else {
+                resetStreak();
+                playTone('wrong');
+                btnEl.className = 'w-full text-left px-4 py-3 rounded-2xl bg-rose-500/25 border border-rose-500 text-xs sm:text-sm font-bold text-rose-200 animate-shake';
+                nextBar.className = 'px-4 py-3 bg-rose-950/60 border-t border-rose-500/30 flex items-center justify-between gap-3';
+                fbText.textContent = `Passender wäre: «${sc.correct}» (${sc.explanation})`;
+            }
+            nextBar.classList.remove('hidden');
+        }
+
+        function nextChatScenario() {
+            chatIndex = (chatIndex + 1) % chatDeck.length;
+            renderChatScenario();
+        }
+
+        /* ============================================================================
+           8. MODE 3: BLITZ-QUIZ
+           ============================================================================ */
+        let quizRound = 1;
+        let quizCombo = 1;
+        let quizCurrent = null;
+        let quizAnswered = false;
+        let quizTimerInterval = null;
+        let quizTimeLeft = 100;
+
+        function startQuiz() {
+            quizRound = 1;
+            quizCombo = 1;
+            nextQuizQuestion();
+        }
+
+        function nextQuizQuestion() {
+            if (quizTimerInterval) clearInterval(quizTimerInterval);
+            quizAnswered = false;
+            quizTimeLeft = 100;
+
+            const isCodeToFull = Math.random() > 0.45;
+            quizCurrent = {
+                item: SMS_DATA[Math.floor(Math.random() * SMS_DATA.length)],
+                isCodeToFull
+            };
+
+            document.getElementById('quiz-round').textContent = quizRound;
+            document.getElementById('quiz-combo').textContent = `Kombo x${quizCombo}`;
+            document.getElementById('quiz-direction-badge').textContent = isCodeToFull ? 'SMS → DE' : 'DE → SMS';
+            document.getElementById('quiz-prompt-label').textContent = isCodeToFull
+                ? 'Was bedeutet diese SMS-Abkürzung?'
+                : 'Welche SMS-Abkürzung passt zu diesem Ausdruck?';
+
+            const qEl = document.getElementById('quiz-question');
+            if (isCodeToFull) {
+                qEl.textContent = quizCurrent.item.code;
+                qEl.className = 'text-3xl sm:text-5xl font-mono font-extrabold text-emerald-300';
+            } else {
+                qEl.textContent = quizCurrent.item.full;
+                qEl.className = 'text-2xl sm:text-3xl font-extrabold text-white';
+            }
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+
+            const others = shuffleArray(SMS_DATA.filter(v => v.id !== quizCurrent.item.id)).slice(0, 3);
+            const options = shuffleArray([quizCurrent.item, ...others]);
+
+            const optionsEl = document.getElementById('quiz-options');
+            optionsEl.innerHTML = options.map(opt => {
+                const label = isCodeToFull ? opt.full : opt.code;
+                return `
+                    <button onclick="selectQuizOption(${opt.id}, this)"
+                        class="quiz-opt-btn p-4 rounded-2xl bg-slate-800/90 hover:bg-slate-800 border-2 border-slate-700 hover:border-emerald-500 text-left font-bold ${isCodeToFull ? 'text-sm sm:text-base' : 'text-lg font-mono'} text-white transition">
+                        ${label}
+                    </button>
+                `;
+            }).join('');
+
+            const bar = document.getElementById('quiz-timer-bar');
+            bar.style.width = '100%';
+            quizTimerInterval = setInterval(() => {
+                quizTimeLeft -= 1.3;
+                bar.style.width = `${Math.max(0, quizTimeLeft)}%`;
+                if (quizTimeLeft <= 0) {
+                    clearInterval(quizTimerInterval);
+                    handleQuizTimeout();
+                }
+            }, 100);
+        }
+
+        function selectQuizOption(selectedId, btnEl) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            clearInterval(quizTimerInterval);
+
+            const isCorrect = selectedId === quizCurrent.item.id;
+            const correctAnswer = quizCurrent.isCodeToFull ? quizCurrent.item.full : quizCurrent.item.code;
+            const fb = document.getElementById('quiz-feedback');
+            const fbText = document.getElementById('quiz-feedback-text');
+
+            document.querySelectorAll('.quiz-opt-btn').forEach(b => b.disabled = true);
+
+            if (isCorrect) {
+                const gained = 10 * quizCombo;
+                addXP(gained);
+                quizCombo = Math.min(4, quizCombo + 1);
+                playTone('correct');
+                btnEl.className = 'p-4 rounded-2xl bg-emerald-500/25 border-2 border-emerald-400 text-left font-bold text-sm sm:text-base text-emerald-200 animate-pop';
+                fb.className = 'rounded-2xl p-4 text-sm font-medium flex items-center justify-between gap-3 bg-emerald-950/60 border border-emerald-500/40 text-emerald-200';
+                fbText.textContent = `Richtig! +${gained} XP`;
+            } else {
+                quizCombo = 1;
+                resetStreak();
+                playTone('wrong');
+                btnEl.className = 'p-4 rounded-2xl bg-rose-500/25 border-2 border-rose-500 text-left font-bold text-sm sm:text-base text-rose-200 animate-shake';
+                fb.className = 'rounded-2xl p-4 text-sm font-medium flex items-center justify-between gap-3 bg-rose-950/60 border border-rose-500/40 text-rose-200';
+                fbText.textContent = `Leider falsch! Richtig wäre: «${correctAnswer}»`;
+            }
+
+            quizRound++;
+            fb.classList.remove('hidden');
+        }
+
+        function handleQuizTimeout() {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            quizCombo = 1;
+            resetStreak();
+            playTone('wrong');
+            document.querySelectorAll('.quiz-opt-btn').forEach(b => b.disabled = true);
+
+            const correctAnswer = quizCurrent.isCodeToFull ? quizCurrent.item.full : quizCurrent.item.code;
+            const fb = document.getElementById('quiz-feedback');
+            fb.className = 'rounded-2xl p-4 text-sm font-medium flex items-center justify-between gap-3 bg-amber-950/60 border border-amber-500/40 text-amber-200';
+            document.getElementById('quiz-feedback-text').textContent = `Zeit abgelaufen! Lösung: «${correctAnswer}»`;
+            quizRound++;
+            fb.classList.remove('hidden');
+        }
+
+        /* ============================================================================
+           9. MODE 4: MEMORY-SPIEL
+           ============================================================================ */
+        let memCards = [];
+        let memSelected = [];
+        let memMatchedCount = 0;
+        let memMoves = 0;
+        let memSeconds = 0;
+        let memTimerInterval = null;
+        let memLocked = false;
+
+        function initMemoryGame() {
+            if (memTimerInterval) clearInterval(memTimerInterval);
+            memSelected = [];
+            memMatchedCount = 0;
+            memMoves = 0;
+            memSeconds = 0;
+            memLocked = false;
+
+            document.getElementById('mem-moves').textContent = '0';
+            document.getElementById('mem-timer').textContent = '0.0s';
+
+            const sample = shuffleArray(SMS_DATA).slice(0, 8);
+            const deck = [];
+            sample.forEach(item => {
+                deck.push({ pairId: item.id, kind: 'SMS', text: item.code });
+                deck.push({ pairId: item.id, kind: 'DE', text: item.full });
+            });
+            memCards = shuffleArray(deck);
+
+            const grid = document.getElementById('memory-grid');
+            grid.innerHTML = memCards.map((c, idx) => `
+                <button onclick="selectMemoryCard(${idx}, this)" id="mem-card-${idx}"
+                    class="min-h-[96px] sm:min-h-[110px] p-3 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border-2 border-slate-800 hover:border-emerald-500/60 flex flex-col items-center justify-center text-center transition">
+                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1.5 ${c.kind === 'SMS' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-cyan-500/15 text-cyan-300'}">${c.kind}</span>
+                    <span class="${c.kind === 'SMS' ? 'text-base sm:text-lg font-mono' : 'text-xs sm:text-sm'} font-bold text-white leading-snug">${c.text}</span>
+                </button>
+            `).join('');
+
+            memTimerInterval = setInterval(() => {
+                memSeconds += 0.1;
+                document.getElementById('mem-timer').textContent = `${memSeconds.toFixed(1)}s`;
+            }, 100);
+        }
+
+        function selectMemoryCard(idx, btnEl) {
+            if (memLocked || btnEl.dataset.matched === 'true') return;
+            if (memSelected.some(s => s.idx === idx)) return;
+
+            playTone('flip');
+            btnEl.className = 'min-h-[96px] sm:min-h-[110px] p-3 rounded-2xl bg-emerald-600/25 border-2 border-emerald-400 flex flex-col items-center justify-center text-center transition scale-[1.02]';
+            memSelected.push({ idx, card: memCards[idx], el: btnEl });
+
+            if (memSelected.length === 2) {
+                memMoves++;
+                document.getElementById('mem-moves').textContent = memMoves;
+                const [first, second] = memSelected;
+
+                if (first.card.pairId === second.card.pairId && first.card.kind !== second.card.kind) {
+                    playTone('correct');
+                    addXP(15);
+                    [first.el, second.el].forEach(el => {
+                        el.dataset.matched = 'true';
+                        el.className = 'min-h-[96px] sm:min-h-[110px] p-3 rounded-2xl bg-emerald-500/20 border-2 border-emerald-500/50 flex flex-col items-center justify-center text-center opacity-75 cursor-default';
+                    });
+                    memSelected = [];
+                    memMatchedCount++;
+
+                    if (memMatchedCount === 8) {
+                        clearInterval(memTimerInterval);
+                        playTone('win');
+                        addXP(40);
+                        showToast(`Alle 8 Paare in ${memSeconds.toFixed(1)}s gefunden! +40 Bonus-XP`, '🏆');
+                    }
+                } else {
+                    memLocked = true;
+                    playTone('wrong');
+                    [first.el, second.el].forEach(el => {
+                        el.className = 'min-h-[96px] sm:min-h-[110px] p-3 rounded-2xl bg-rose-500/25 border-2 border-rose-500 flex flex-col items-center justify-center text-center animate-shake';
+                    });
+                    setTimeout(() => {
+                        [first.el, second.el].forEach(el => {
+                            el.className = 'min-h-[96px] sm:min-h-[110px] p-3 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border-2 border-slate-800 hover:border-emerald-500/60 flex flex-col items-center justify-center text-center transition';
+                        });
+                        memSelected = [];
+                        memLocked = false;
+                    }, 650);
+                }
+            }
+        }
+
+        /* ============================================================================
+           10. MODE 5: SMS-ÜBERSETZER (SCHREIB-TRAINER)
+           ============================================================================ */
+        let typeDirection = 'code-to-full'; // 'code-to-full' or 'full-to-code'
+        let typeCurrent = null;
+        let typeHintLevel = 0;
+        let typeChecked = false;
+
+        function setTypeDirection(dir) {
+            typeDirection = dir;
+            const b1 = document.getElementById('type-dir-1');
+            const b2 = document.getElementById('type-dir-2');
+            if (dir === 'code-to-full') {
+                b1.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                b2.className = 'px-3 py-1 rounded-xl text-xs font-bold text-slate-400 hover:text-white';
+            } else {
+                b2.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                b1.className = 'px-3 py-1 rounded-xl text-xs font-bold text-slate-400 hover:text-white';
+            }
+            nextTypeWord();
+        }
+
+        function nextTypeWord() {
+            typeChecked = false;
+            typeHintLevel = 0;
+            typeCurrent = SMS_DATA[Math.floor(Math.random() * SMS_DATA.length)];
+
+            const promptEl = document.getElementById('type-prompt');
+            const instEl = document.getElementById('type-instruction');
+            const noSub = document.getElementById('type-no-sub');
+
+            if (typeDirection === 'code-to-full') {
+                instEl.textContent = 'Schreibe die SMS-Abkürzung auf Deutsch aus:';
+                promptEl.textContent = typeCurrent.code;
+                promptEl.className = 'text-3xl sm:text-4xl font-mono font-extrabold text-emerald-300';
+                noSub.textContent = `Norwegische Bedeutung: ${typeCurrent.no}`;
+            } else {
+                instEl.textContent = 'Wie lautet die passende SMS-Abkürzung?';
+                promptEl.textContent = typeCurrent.full;
+                promptEl.className = 'text-2xl sm:text-3xl font-extrabold text-white';
+                noSub.textContent = `Norwegisch: ${typeCurrent.no}`;
+            }
+
+            document.getElementById('type-hint-display').textContent = '';
+            const input = document.getElementById('type-input');
+            input.value = '';
+            input.disabled = false;
+            input.focus();
+
+            document.getElementById('type-submit-btn').classList.remove('hidden');
+            document.getElementById('type-feedback').classList.add('hidden');
+        }
+
+        function insertChar(char) {
+            const input = document.getElementById('type-input');
+            if (input.disabled) return;
+            const start = input.selectionStart;
+            const end = input.selectionEnd;
+            const val = input.value;
+            input.value = val.substring(0, start) + char + val.substring(end);
+            input.selectionStart = input.selectionEnd = start + 1;
+            input.focus();
+        }
+
+        function giveTypeHint() {
+            if (!typeCurrent) return;
+            typeHintLevel++;
+            const target = typeDirection === 'code-to-full' ? typeCurrent.full : typeCurrent.code;
+            const revealLen = Math.min(target.length, typeHintLevel * 2);
+            const masked = target.split('').map((ch, i) => (i < revealLen || ch === ' ') ? ch : '_').join('');
+            document.getElementById('type-hint-display').textContent = `Hinweis: ${masked}`;
+        }
+
+        function checkTypedAnswer(e) {
+            e.preventDefault();
+            if (typeChecked) {
+                nextTypeWord();
+                return;
+            }
+            const input = document.getElementById('type-input');
+            const userVal = input.value.trim();
+            if (!userVal) return;
+
+            typeChecked = true;
+            input.disabled = true;
+            document.getElementById('type-submit-btn').classList.add('hidden');
+
+            const target = typeDirection === 'code-to-full' ? typeCurrent.full : typeCurrent.code;
+            const cleanUser = userVal.replace(/[!?.']/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+            const cleanTarget = target.replace(/[!?.']/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+
+            const fb = document.getElementById('type-feedback');
+            const title = document.getElementById('type-feedback-title');
+            const detail = document.getElementById('type-feedback-detail');
+
+            if (cleanUser === cleanTarget) {
+                addXP(25);
+                playTone('correct');
+                fb.className = 'rounded-2xl p-4 text-sm space-y-1 bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 animate-pop';
+                title.textContent = '🌟 Perfekt! Richtig geschrieben!';
+                detail.textContent = `«${typeCurrent.code}» = «${typeCurrent.full}» (+25 XP)`;
+            } else {
+                resetStreak();
+                playTone('wrong');
+                fb.className = 'rounded-2xl p-4 text-sm space-y-1 bg-rose-950/60 border border-rose-500/40 text-rose-200 animate-shake';
+                title.textContent = '❌ Nicht ganz richtig.';
+                detail.textContent = `Deine Eingabe: «${userVal}» → Richtig ist: «${target}»`;
+            }
+            fb.classList.remove('hidden');
+        }
+
+        function skipTypeWord() {
+            resetStreak();
+            const target = typeDirection === 'code-to-full' ? typeCurrent.full : typeCurrent.code;
+            showToast(`Die Lösung war: ${target}`, '⏭️');
+            nextTypeWord();
+        }
+
+        /* ============================================================================
+           11. KEYBOARD SHORTCUTS & INIT
+           ============================================================================ */
+        document.addEventListener('keydown', (e) => {
+            if (state.currentMode === 'cards' && !document.getElementById('flashcard-area').classList.contains('hidden')) {
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    flipCard();
+                } else if (e.code === 'ArrowRight') {
+                    nextCard();
+                } else if (e.code === 'ArrowLeft') {
+                    prevCard();
+                }
+            }
+        });
+
+        window.onload = function () {
+            updateHeaderStats();
+            renderFlashcard();
+        };
+    </script>
+</body>
+</html>
