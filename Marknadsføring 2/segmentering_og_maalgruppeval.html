@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="nn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marknadsføring 2 – Segmentering og målgruppeval</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans for clean Scandinavian educational look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for crisp UI icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        fjord: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        gran: {
+                            50: '#f2fbf5',
+                            100: '#e1f6e8',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle animations and transitions */
+        .tab-active {
+            border-bottom: 3px solid #0284c7;
+            color: #0369a1;
+            font-weight: 700;
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-fjord-200 selection:text-fjord-900">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row justify-between items-center py-3 sm:h-18 gap-3">
+                <!-- Brand / Subject Title -->
+                <div class="flex items-center gap-3">
+                    <div class="bg-fjord-700 text-white p-2.5 rounded-xl shadow-sm">
+                        <i data-lucide="compass" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-fjord-600 block">Marknadsføring og leiing 2</span>
+                        <h1 class="font-display font-extrabold text-lg sm:text-xl text-slate-900 leading-tight">Segmentering & Målgruppeval</h1>
+                    </div>
+                </div>
+
+                <!-- Main Mode Switcher (Teori vs. Spel & Oppgåver) -->
+                <nav class="flex bg-slate-100 p-1 rounded-xl w-full sm:w-auto" aria-label="Hovudmeny">
+                    <button id="nav-teori" onclick="switchMainSection('teori')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-fjord-700 shadow-sm">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>Teori & Fagstoff</span>
+                    </button>
+                    <button id="nav-spel" onclick="switchMainSection('spel')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                        <i data-lucide="gamepad-2" class="w-4 h-4"></i>
+                        <span>Spel & Oppgåver</span>
+                        <span id="total-score-badge" class="ml-1 bg-gran-100 text-gran-700 text-xs font-bold px-2 py-0.5 rounded-full">0 p</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- =====================================================================
+             SECTION 1: TEORI & FAGSTOFF
+             ===================================================================== -->
+        <section id="section-teori" class="space-y-12">
+            
+            <!-- Hero / Intro Banner -->
+            <div class="bg-gradient-to-br from-fjord-800 via-fjord-700 to-slate-900 rounded-3xl p-6 sm:p-10 text-white shadow-lg relative overflow-hidden">
+                <div class="relative z-10 max-w-3xl">
+                    <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase mb-4">
+                        <i data-lucide="target" class="w-3.5 h-3.5 text-fjord-200"></i>
+                        <span>Læringsmål i Marknadsføring 2</span>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold mb-4 leading-tight">
+                        Frå massemarknad til presis treffsikkerheit
+                    </h2>
+                    <p class="text-fjord-100 text-base sm:text-lg leading-relaxed mb-6">
+                        Ingen verksemder kan vere alt for alle. For å lukkast i konkurransen må marknadsføraren dele marknaden inn i mindre, oversiktlege grupper og velje kven ein skal satse på. Her lærer du korleis segmentering fungerer – og kvifor digital åtferdssporing skapar nye etiske dilemma.
+                    </p>
+                    <!-- Quick Jump Pills -->
+                    <div class="flex flex-wrap gap-2 text-xs sm:text-sm">
+                        <a href="#kap-definisjon" class="bg-white/10 hover:bg-white/20 px-3.5 py-2 rounded-xl font-medium transition">1. Kva er segmentering?</a>
+                        <a href="#kap-kriterium" class="bg-white/10 hover:bg-white/20 px-3.5 py-2 rounded-xl font-medium transition">2. Kriterium</a>
+                        <a href="#kap-digital" class="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 px-3.5 py-2 rounded-xl font-medium transition">3. Digital problematisering</a>
+                        <a href="#kap-vilkar" class="bg-white/10 hover:bg-white/20 px-3.5 py-2 rounded-xl font-medium transition">4. Vilkår for segmenta</a>
+                        <a href="#kap-malgruppe" class="bg-white/10 hover:bg-white/20 px-3.5 py-2 rounded-xl font-medium transition">5. Målgruppeval</a>
+                    </div>
+                </div>
+                <!-- Decorative background SVG -->
+                <svg class="hidden lg:block absolute right-0 bottom-0 h-full w-1/3 text-white/5 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+                    <circle cx="150" cy="150" r="120" />
+                    <circle cx="150" cy="150" r="80" fill="none" stroke="currentColor" stroke-width="8" />
+                    <circle cx="150" cy="150" r="40" fill="none" stroke="currentColor" stroke-width="8" />
+                </svg>
+            </div>
+
+            <!-- 1. KVA ER SEGMENTERING? -->
+            <article id="kap-definisjon" class="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-fjord-100 text-fjord-700 font-display font-extrabold w-9 h-9 rounded-xl flex items-center justify-center text-lg">1</span>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Kva er segmentering?</h3>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6 items-center">
+                    <div class="md:col-span-2 space-y-4 text-slate-600 leading-relaxed">
+                        <p>
+                            <strong class="text-slate-900">Marknadssegmentering</strong> vil seie å dele ein stor, ueinsarta (heterogen) marknad inn i mindre, meir einsarta (homogene) delmarknader – kalla <strong class="text-fjord-700">segment</strong>. Kvart segment består av kundar som har relativt like behov, ønske, eigenskapar eller kjøpsåtferd, og som difor reagerer på liknande måte på marknadstiltak.
+                        </p>
+                        <p>
+                            <strong class="text-slate-900">Målet med segmentering</strong> er å skaffe verksemda betre innsikt i kundane sine slik at ho kan skreddarsy produkt, pris, distribusjon og kommunikasjon (konkurransemidla). Slik unngår verksemda å sløse bort marknadsføringskroner på personar som ikkje er interesserte, samstundes som kundetilfredsheita og lønnsemda aukar.
+                        </p>
+                    </div>
+                    <div class="bg-fjord-50 border border-fjord-100 rounded-2xl p-5">
+                        <h4 class="font-bold text-fjord-900 text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <i data-lucide="lightbulb" class="w-4 h-4 text-fjord-600"></i>
+                            Frå heterogen til homogen
+                        </h4>
+                        <div class="space-y-3 text-sm text-slate-700">
+                            <div class="bg-white p-3 rounded-xl border border-fjord-100">
+                                <span class="font-semibold text-slate-900 block">Heile marknaden (Heterogen):</span>
+                                Alle innbyggjarar i Noreg som treng sko (ulike behov: fjelltur, fest, løping, barnehage).
+                            </div>
+                            <div class="flex justify-center text-fjord-500">
+                                <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-fjord-100">
+                                <span class="font-semibold text-fjord-700 block">Eitt segment (Homogent):</span>
+                                Aktive terrengløparar mellom 20 og 45 år som prioriterer lågt dropp og godt grep på sleipt underlag.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. SEGMENTERINGSKRITERIUM -->
+            <article id="kap-kriterium" class="scroll-mt-24 space-y-6">
+                <div class="flex items-center gap-3">
+                    <span class="bg-fjord-100 text-fjord-700 font-display font-extrabold w-9 h-9 rounded-xl flex items-center justify-center text-lg">2</span>
+                    <div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Segmenteringskriterium</h3>
+                        <p class="text-slate-600 text-sm sm:text-base">Fire hovudmåtar å dele inn forbrukarmarknaden på</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Geografisk -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm card-hover">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-emerald-100 text-emerald-700 p-3 rounded-2xl">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-lg text-slate-900">Geografisk segmentering</h4>
+                                <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Kvar kunden bur eller oppheld seg</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Marknaden blir delt inn etter geografiske einingar som verdsdel, land, landsdel, fylke, kommune, bygd kontra by, eller klimasone og befolkningstettleik. Behova varierer ofte med klima, lokal kultur og infrastruktur.
+                        </p>
+                        <div class="bg-slate-50 rounded-2xl p-4 text-sm border border-slate-100">
+                            <span class="font-bold text-slate-800 block mb-1">Døme frå praksis:</span>
+                            <ul class="list-disc list-inside text-slate-600 space-y-1">
+                                <li><strong>Klima:</strong> Piggdekk og varmepumper blir marknadsførte tyngre i innlandet og Nord-Noreg enn på mildare kyststriper.</li>
+                                <li><strong>By vs. bygd:</strong> Matkasse-leverandørar (som Oda eller HelloFresh) målrettar reklame til tettbygde strok der leveringsrutene deira dekker.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Demografisk -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm card-hover">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-sky-100 text-sky-700 p-3 rounded-2xl">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-lg text-slate-900">Demografisk segmentering</h4>
+                                <span class="text-xs font-medium text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full">Kven kunden er (målbare fakta)</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Dette er den mest brukte metoden fordi variablane er enkle å måle gjennom offentleg statistikk (SSB). Ein delar inn etter <strong>alder, kjønn, inntekt, utdanning, yrke, husstandsstorleik, livsfase</strong> eller religion/etnisitet.
+                        </p>
+                        <div class="bg-slate-50 rounded-2xl p-4 text-sm border border-slate-100">
+                            <span class="font-bold text-slate-800 block mb-1">Døme frå praksis:</span>
+                            <ul class="list-disc list-inside text-slate-600 space-y-1">
+                                <li><strong>Livsfase:</strong> Libero rettar seg mot småbarnsforeldre, medan DNB tilbyr eigne BSU-kampanjar til unge mellom 18 og 33 år.</li>
+                                <li><strong>Inntekt:</strong> Luksusmerke som Porsche eller Rolex segmenterer mot høginntektsgrupper.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Psykografisk -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm card-hover">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-purple-100 text-purple-700 p-3 rounded-2xl">
+                                <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-lg text-slate-900">Psykografisk segmentering</h4>
+                                <span class="text-xs font-medium text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full">Korleis kunden tenkjer og lever</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            To personar med same alder og inntekt kan ha heilt ulike verdiar. Psykografisk segmentering ser på <strong>livsstil, verdiar, haldningar, personlegdom og interesser</strong>. Ofte bruker ein modellar som Norsk Monitor (t.d. moderne vs. tradisjonell, idealistisk vs. materialistisk).
+                        </p>
+                        <div class="bg-slate-50 rounded-2xl p-4 text-sm border border-slate-100">
+                            <span class="font-bold text-slate-800 block mb-1">Døme frå praksis:</span>
+                            <ul class="list-disc list-inside text-slate-600 space-y-1">
+                                <li><strong>Verdiar & miljø:</strong> Patagonia og Bergans appellerer til miljøbevisste friluftsmenneske som verdset berekraft og reparasjon framfor bruk-og-kast.</li>
+                                <li><strong>Livsstil:</strong> Treningssenter som SATS vs. CrossFit-boksar treffer ulike treningsidentitetar.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Åtferdssegmentering -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm card-hover">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-amber-100 text-amber-700 p-3 rounded-2xl">
+                                <i data-lucide="mouse-pointer-click" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-lg text-slate-900">Åtferdssegmentering</h4>
+                                <span class="text-xs font-medium text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full">Korleis kunden handlar og bruker produktet</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Her deler ein inn kundane ut frå faktisk handling: <strong>kjøpsanledning</strong> (kvardag vs. gåve), <strong>ønskte fordelar</strong> (pris, kvalitet, status), <strong>brukarstatus</strong> (ikkje-brukar, førstegongskjøpar, fast brukar), <strong>bruksfrekvens</strong> (storbrukar vs. lettbrukar) og <strong>merkelojalitet</strong>.
+                        </p>
+                        <div class="bg-slate-50 rounded-2xl p-4 text-sm border border-slate-100">
+                            <span class="font-bold text-slate-800 block mb-1">Døme frå praksis:</span>
+                            <ul class="list-disc list-inside text-slate-600 space-y-1">
+                                <li><strong>Lojalitet & frekvens:</strong> SAS EuroBonus gir gullkort til forretningsreisande som flyg ofte (storbrukarar).</li>
+                                <li><strong>Ønskte fordelar:</strong> Tannkremmerke lagar eigne variantar for kvitare tenner, ising i tennene eller frisk pust.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3. PROBLEMATISERING AV ÅTFERDSSEGMENTERING I EI DIGITAL VERD -->
+            <article id="kap-digital" class="scroll-mt-24 bg-gradient-to-br from-slate-900 via-slate-800 to-fjord-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-700">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-700/80 pb-6 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-amber-500/20 border border-amber-400/30 text-amber-300 p-3 rounded-2xl">
+                            <i data-lucide="shield-alert" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Kritisk blikk & etikk i Marknadsføring 2</span>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">3. Problematisering av åtferdssegmentering i ei digital verd</h3>
+                        </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-xs bg-white/10 px-3 py-1.5 rounded-full text-slate-300 self-start md:self-auto">
+                        <i data-lucide="eye" class="w-3.5 h-3.5 text-amber-400"></i>
+                        <span>Overvakingskapitalisme & personvern</span>
+                    </span>
+                </div>
+
+                <p class="text-slate-300 leading-relaxed mb-8 max-w-4xl">
+                    I den digitale økonomien har åtferdssegmentering eksplodert. Gjennom <strong>informasjonskapslar (cookies)</strong>, sporingspikslar, app-loggar, søkehistorikk og kunstig intelligens kan teknologigigantar og annonsørar kartleggje kvart einaste klikk, kor lenge du nøler ved eit bilete, og kvar du oppheld deg. Sjølv om dette gir meir relevante annonsar, skapar det alvorlege utfordringar for både forbrukarar og samfunn:
+                </p>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Challenge 1 -->
+                    <div class="bg-slate-900/95 border border-amber-500/40 rounded-2xl p-5 shadow-md hover:bg-slate-900 transition">
+                        <div class="flex items-center gap-2.5 text-amber-300 font-bold mb-2">
+                            <i data-lucide="fingerprint" class="w-5 h-5"></i>
+                            <h4>Personvern og overvaking (GDPR)</h4>
+                        </div>
+                        <p class="text-sm text-slate-100 leading-relaxed">
+                            Mange forbrukarar opplever det som ubehageleg å bli «forfølgde» på nettet (retargeting). Sjølv med personvernforordninga (GDPR) og samtykkeboksar er det ofte uklart kven som kjøper og sel åtferdsdataa våre i sanntidsauksjonar (Real-Time Bidding).
+                        </p>
+                    </div>
+
+                    <!-- Challenge 2 -->
+                    <div class="bg-slate-900/95 border border-rose-500/40 rounded-2xl p-5 shadow-md hover:bg-slate-900 transition">
+                        <div class="flex items-center gap-2.5 text-rose-300 font-bold mb-2">
+                            <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                            <h4>Manipulation av sårbare grupper</h4>
+                        </div>
+                        <p class="text-sm text-slate-100 leading-relaxed">
+                            Algoritmar kan oppdage når ein brukar er sårbar – til dømes seint på natta, ved økonomisk stress eller kroppspress. Å målrette reklame for forbrukslån, pengespel eller slankeprodukt mot sårbare segment grensar til uetisk manipulasjon.
+                        </p>
+                    </div>
+
+                    <!-- Challenge 3 -->
+                    <div class="bg-slate-900/95 border border-sky-500/40 rounded-2xl p-5 shadow-md hover:bg-slate-900 transition">
+                        <div class="flex items-center gap-2.5 text-sky-300 font-bold mb-2">
+                            <i data-lucide="filter" class="w-5 h-5"></i>
+                            <h4>Filterbobler og ekkokammer</h4>
+                        </div>
+                        <p class="text-sm text-slate-100 leading-relaxed">
+                            Når algoritmane berre viser innhald og tilbod basert på tidlegare åtferd, blir vi stengde inne i informasjonssiloar. Vi ser ikkje alternative produkt, nye perspektiv eller ulike prisar – noko som også kan svekkje demokratisk debatt.
+                        </p>
+                    </div>
+
+                    <!-- Challenge 4 -->
+                    <div class="bg-slate-900/95 border border-emerald-500/40 rounded-2xl p-5 shadow-md hover:bg-slate-900 transition">
+                        <div class="flex items-center gap-2.5 text-emerald-300 font-bold mb-2">
+                            <i data-lucide="tag" class="w-5 h-5"></i>
+                            <h4>Dynamisk prisdiskriminering</h4>
+                        </div>
+                        <p class="text-sm text-slate-100 leading-relaxed">
+                            Ved å analysere digital åtferd (t.d. om du søkjer etter flybillettar fleire gonger, eller kva mobilmodell du bruker) kan nettbutikkar tilby ulike prisar til ulike kundar for nøyaktig same vare, basert på utrekna betalingsvilje.
+                        </p>
+                    </div>
+
+                    <!-- Challenge 5 -->
+                    <div class="bg-slate-900/95 border border-purple-500/40 rounded-2xl p-5 shadow-md hover:bg-slate-900 transition">
+                        <div class="flex items-center gap-2.5 text-purple-300 font-bold mb-2">
+                            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                            <h4>Feiltolking og «creepy»-effekt</h4>
+                        </div>
+                        <p class="text-sm text-slate-100 leading-relaxed">
+                            Åtferdsdata viser kva du klikka på, men ikkje <em>kvifor</em>. Kjøpte du ei gåve til bestemor, kan algoritmen bombardere deg med rullator-reklame i vekevis. For aggressiv sporing skaper mistillit og skader merkevara.
+                        </p>
+                    </div>
+
+                    <!-- Challenge 6 -->
+                    <div class="bg-slate-900/95 border border-indigo-500/40 rounded-2xl p-5 shadow-md hover:bg-slate-900 transition">
+                        <div class="flex items-center gap-2.5 text-indigo-300 font-bold mb-2">
+                            <i data-lucide="lock" class="w-5 h-5"></i>
+                            <h4>Avhengigheit av teknologigigantar</h4>
+                        </div>
+                        <p class="text-sm text-slate-100 leading-relaxed">
+                            Norske verksemder blir svært avhengige av plattformer som Meta, Google og TikTok for å nå segmenta sine. Når tredjeparts cookies blir fasa ut eller algoritmar endrast, mister bedrifta kontroll over eigne kunderelasjonar.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 4. VILKÅR FOR VELLUKKA SEGMENTERING -->
+            <article id="kap-vilkar" class="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="bg-fjord-100 text-fjord-700 font-display font-extrabold w-9 h-9 rounded-xl flex items-center justify-center text-lg">4</span>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Vilkår for vellukka segmentering</h3>
+                </div>
+                <p class="text-slate-600 mb-6">
+                    Det finst uendeleg mange måtar å dele inn ein marknad på, men ikkje alle segment er nyttige i praksis. For at eit segment skal vere verdt å satse på, må det oppfylle <strong>fire grunnleggjande vilkår</strong>:
+                </p>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Tilgjengelege -->
+                    <div class="bg-fjord-50/70 border border-fjord-100 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 bg-fjord-600 text-white rounded-xl flex items-center justify-center mb-4 shadow-sm">
+                                <i data-lucide="radio" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">1. Tilgjengelege</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Verksemda må faktisk klare å <strong>nå fram til</strong> segmentet med både marknadskommunikasjon (reklame/kanalar) og fysisk distribusjon av vara eller tenesta.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-fjord-200/60 text-xs text-fjord-800">
+                            <strong>Døme:</strong> Eit segment av «personar som aldri bruker internett, TV eller aviser» er vanskeleg å nå effektivt.
+                        </div>
+                    </div>
+
+                    <!-- Lønnsame -->
+                    <div class="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 bg-emerald-600 text-white rounded-xl flex items-center justify-center mb-4 shadow-sm">
+                                <i data-lucide="coins" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">2. Lønnsame</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Segmentet må vere <strong>stort nok og ha tilstrekkeleg kjøpekraft</strong> til at inntektene overstig kostnadene ved å utvikle eigne produkt og kampanjar for gruppa.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-emerald-200/60 text-xs text-emerald-800">
+                            <strong>Døme:</strong> Å designe ein eigen bilmodell berre for venstrehendte tvillingar i Finnmark vil aldri bli lønnsamt.
+                        </div>
+                    </div>
+
+                    <!-- Identifiserbare -->
+                    <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 bg-indigo-600 text-white rounded-xl flex items-center justify-center mb-4 shadow-sm">
+                                <i data-lucide="scan-search" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">3. Identifiserbare</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Det må vere mogleg å <strong>kjenne att, skilje ut og måle</strong> storleiken og kjøpekrafta til segmentet. Vi må vite kven som høyrer til gruppa og kven som ikkje gjer det.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-indigo-200/60 text-xs text-indigo-800">
+                            <strong>Døme:</strong> «Menneske som ofte dagdrøymer om ferie» er svært vanskeleg å måle og identifisere konkret.
+                        </div>
+                    </div>
+
+                    <!-- Handterbare -->
+                    <div class="bg-amber-50/70 border border-amber-100 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 bg-amber-600 text-white rounded-xl flex items-center justify-center mb-4 shadow-sm">
+                                <i data-lucide="wrench" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">4. Handterbare</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Verksemda må ha <strong>ressursar, kompetanse og kapasitet</strong> til å utvikle effektive marknadsføringsprogram som faktisk tiltrekkjer seg og betener segmentet.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-amber-200/60 text-xs text-amber-900">
+                            <strong>Døme:</strong> Eit lite lokalt bakeri kan identifisere heile Noreg som segment, men klarer ikkje å handtere nasjonal levering.
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 5. MÅLGRUPPEVAL -->
+            <article id="kap-malgruppe" class="scroll-mt-24 space-y-6">
+                <div class="flex items-center gap-3">
+                    <span class="bg-fjord-100 text-fjord-700 font-display font-extrabold w-9 h-9 rounded-xl flex items-center justify-center text-lg">5</span>
+                    <div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Målgruppeval – fire hovudstrategiar</h3>
+                        <p class="text-slate-600 text-sm sm:text-base">Når marknaden er segmentert, må verksemda velje kor breitt eller smalt ho vil satse</p>
+                    </div>
+                </div>
+
+                <!-- Visual Spectrum Bar -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                        <span>Brei marknadsdekning (Massedekning)</span>
+                        <span>Smal marknadsdekning (Skreddarsaum)</span>
+                    </div>
+                    <div class="h-3 w-full rounded-full bg-gradient-to-r from-slate-400 via-fjord-500 to-purple-600 mb-8"></div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- 1. Udifferensiert -->
+                        <div class="border border-slate-200 rounded-2xl p-5 hover:border-slate-400 transition bg-slate-50/50">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="font-display font-bold text-lg text-slate-900">1. Udifferensiert marknadsføring</h4>
+                                <span class="text-xs font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg">Massemarknadsføring</span>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                                Verksemda ser bort frå skilnadene mellom segmenta og vender seg til <strong>heile marknaden med eitt felles tilbod</strong> og éin felles marknadsmiks. Fokus ligg på det som er felles for alle forbrukarar.
+                            </p>
+                            <div class="text-xs space-y-1 text-slate-700 bg-white p-3 rounded-xl border border-slate-200">
+                                <p><strong class="text-emerald-700">+ Fordel:</strong> Stordriftsfordelar og låge kostnader til produksjon og reklame.</p>
+                                <p><strong class="text-rose-700">− Ulempe:</strong> Tøff priskonkurranse og vanskeleg å tilfredsstille alle like godt.</p>
+                                <p><strong class="text-fjord-700">Døme:</strong> Sukker, mjøl, straumavtalar eller klassisk Coca-Cola i tidlegare tiår.</p>
+                            </div>
+                        </div>
+
+                        <!-- 2. Differensiert -->
+                        <div class="border border-fjord-200 rounded-2xl p-5 hover:border-fjord-400 transition bg-fjord-50/30">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="font-display font-bold text-lg text-slate-900">2. Differensiert marknadsføring</h4>
+                                <span class="text-xs font-bold bg-fjord-100 text-fjord-800 px-2.5 py-1 rounded-lg">Fleirsegment-strategi</span>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                                Verksemda vel ut <strong>fleire ulike segment</strong> og utviklar <strong>skreddarsydde produkt og marknadsprogram for kvart einskild segment</strong>. Målet er høgare sal og sterkare posisjon i fleire delar av marknaden.
+                            </p>
+                            <div class="text-xs space-y-1 text-slate-700 bg-white p-3 rounded-xl border border-fjord-100">
+                                <p><strong class="text-emerald-700">+ Fordel:</strong> Høgare samla omsetnad og mindre risiko enn å satse på berre eitt segment.</p>
+                                <p><strong class="text-rose-700">− Ulempe:</strong> Høge kostnader til produktutvikling, lager og ulike reklamekampanjar.</p>
+                                <p><strong class="text-fjord-700">Døme:</strong> Tine (melk for laktoseintolerante, proteinrik styrk, økologisk, sjokolademelk til unge) eller Toyota (Yaris, RAV4, Land Cruiser).</p>
+                            </div>
+                        </div>
+
+                        <!-- 3. Konsentrert -->
+                        <div class="border border-emerald-200 rounded-2xl p-5 hover:border-emerald-400 transition bg-emerald-50/30">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="font-display font-bold text-lg text-slate-900">3. Konsentrert marknadsføring</h4>
+                                <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg">Nisjestrategi</span>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                                I staden for å jakte på ein liten del av ein stor marknad, satsar verksemda alt på å få ein <strong>stor marknadsdel i eitt (eller svært få) avgrensa nisjesegment</strong>. Svært vanleg for mindre verksemder med avgrensa ressursar.
+                            </p>
+                            <div class="text-xs space-y-1 text-slate-700 bg-white p-3 rounded-xl border border-emerald-100">
+                                <p><strong class="text-emerald-700">+ Fordel:</strong> Djup spesialistkunnskap om nisjen, sterk lojalitet og effektiv ressursbruk.</p>
+                                <p><strong class="text-rose-700">− Ulempe:</strong> Høg risiko dersom preferansane i nisjen endrar seg eller ein stor konkurrent kjem inn.</p>
+                                <p><strong class="text-fjord-700">Døme:</strong> Norrøna (ekstremt krevjande fjellsport), eller eit bakeri som berre lagar glutenfrie varer.</p>
+                            </div>
+                        </div>
+
+                        <!-- 4. Individuell -->
+                        <div class="border border-purple-200 rounded-2xl p-5 hover:border-purple-400 transition bg-purple-50/30">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="font-display font-bold text-lg text-slate-900">4. Individuell marknadsføring</h4>
+                                <span class="text-xs font-bold bg-purple-100 text-purple-800 px-2.5 py-1 rounded-lg">Mikromarknadsføring / 1-til-1</span>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                                Den mest ekstreme forma for segmentering, der kvart einskild individ blir behandla som eit eige segment. Produkt og kommunikasjon blir tilpassa <strong>behova og preferansane til enkeltkunden</strong>.
+                            </p>
+                            <div class="text-xs space-y-1 text-slate-700 bg-white p-3 rounded-xl border border-purple-100">
+                                <p><strong class="text-emerald-700">+ Fordel:</strong> Maksimal kundetilfredsheit og svært høg opplevd verdi.</p>
+                                <p><strong class="text-rose-700">− Ulempe:</strong> Kostbart i tradisjonell produksjon, men digitalisering gjer det lettare («mass customization»).</p>
+                                <p><strong class="text-fjord-700">Døme:</strong> Skreddarsydd dress, personleg trenar (PT), Nike By You (design eigne sko) eller Spotify Discover Weekly.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Call to Action to Games -->
+            <div class="bg-fjord-700 rounded-3xl p-6 sm:p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md">
+                <div>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold mb-1">Klar til å teste kunnskapane dine?</h3>
+                    <p class="text-fjord-100 text-sm sm:text-base">Prøv deg på sorteringsutfordringa, løys case som segmenteringsdetektiv og ta quizen!</p>
+                </div>
+                <button onclick="switchMainSection('spel')" class="w-full sm:w-auto bg-white text-fjord-800 hover:bg-fjord-50 font-bold px-6 py-3.5 rounded-2xl shadow-sm transition flex items-center justify-center gap-2 shrink-0">
+                    <span>Gå til spel & oppgåver</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- =====================================================================
+             SECTION 2: SPEL & OPPGÅVER
+             ===================================================================== -->
+        <section id="section-spel" class="hidden space-y-8">
+            
+            <!-- Game Navigation Tabs -->
+            <div class="bg-white rounded-2xl p-2 border border-slate-200 shadow-sm flex flex-wrap gap-2">
+                <button id="tab-game1" onclick="switchGameTab('game1')" class="flex-1 min-w-[160px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold bg-fjord-600 text-white shadow-sm transition">
+                    <i data-lucide="layers" class="w-4 h-4"></i>
+                    <span>Spel 1: Sorteringsutfordringa</span>
+                </button>
+                <button id="tab-game2" onclick="switchGameTab('game2')" class="flex-1 min-w-[160px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition">
+                    <i data-lucide="search-check" class="w-4 h-4"></i>
+                    <span>Spel 2: Segmenteringsdetektiven</span>
+                </button>
+                <button id="tab-game3" onclick="switchGameTab('game3')" class="flex-1 min-w-[160px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition">
+                    <i data-lucide="help-circle" class="w-4 h-4"></i>
+                    <span>Quiz & Refleksjon</span>
+                </button>
+            </div>
+
+            <!-- -----------------------------------------------------------------
+                 SPEL 1: SORTERINGSUTFORDRINGA (Kriterium & Målgruppeval)
+                 ----------------------------------------------------------------- -->
+            <div id="panel-game1" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-fjord-600">Interaktiv øving 1</span>
+                        <h2 class="font-display text-2xl font-bold text-slate-900">Sorteringsutfordringa</h2>
+                        <p class="text-slate-600 text-sm">Les scenarioet på kortet og vel rett kategori. Klarer du alle 10?</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-slate-100 px-4 py-2 rounded-xl text-sm font-semibold text-slate-700">
+                            Kort: <span id="g1-progress" class="text-fjord-700 font-bold">1 / 10</span>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl text-sm font-semibold text-emerald-800">
+                            Poeng: <span id="g1-score" class="font-bold">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Card Area -->
+                <div id="g1-play-area" class="max-w-3xl mx-auto space-y-6">
+                    <!-- Scenario Card -->
+                    <div class="bg-gradient-to-br from-fjord-50 to-slate-50 border-2 border-fjord-200 rounded-3xl p-6 sm:p-8 text-center shadow-sm">
+                        <span id="g1-card-type-badge" class="inline-block bg-fjord-600 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+                            Kva segmenteringskriterium er dette?
+                        </span>
+                        <p id="g1-scenario-text" class="font-display text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">
+                            Lastar scenario...
+                        </p>
+                    </div>
+
+                    <!-- Choice Buttons Container -->
+                    <div id="g1-options" class="grid sm:grid-cols-2 gap-3">
+                        <!-- Dynamically populated buttons -->
+                    </div>
+
+                    <!-- Instant Feedback Banner -->
+                    <div id="g1-feedback" class="hidden rounded-2xl p-4 sm:p-5 border text-sm leading-relaxed">
+                        <div class="flex items-start gap-3">
+                            <div id="g1-feedback-icon" class="mt-0.5 shrink-0"></div>
+                            <div class="flex-1">
+                                <h4 id="g1-feedback-title" class="font-bold text-base mb-1"></h4>
+                                <p id="g1-feedback-text"></p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-end">
+                            <button onclick="nextG1Card()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition flex items-center gap-2">
+                                <span>Neste scenario</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Completion Screen for Game 1 -->
+                <div id="g1-complete" class="hidden max-w-xl mx-auto text-center py-8 space-y-5">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
+                        <i data-lucide="trophy" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-slate-900">Flott jobba med sorteringsutfordringa!</h3>
+                    <p class="text-slate-600">Du fekk <strong id="g1-final-score" class="text-fjord-700 text-lg">0 av 10</strong> rette.</p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="initGame1()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-5 py-2.5 rounded-xl text-sm transition">
+                            Spel om att
+                        </button>
+                        <button onclick="switchGameTab('game2')" class="bg-fjord-600 hover:bg-fjord-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition">
+                            Gå til Spel 2: Segmenteringsdetektiven
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- -----------------------------------------------------------------
+                 SPEL 2: SEGMENTERINGSDETEKTIVEN (Case-oppdrag om dei 4 vilkåra)
+                 ----------------------------------------------------------------- -->
+            <div id="panel-game2" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Interaktiv øving 2</span>
+                        <h2 class="font-display text-2xl font-bold text-slate-900">Segmenteringsdetektiven</h2>
+                        <p class="text-slate-600 text-sm">Analyser tre forretningscase. Vurder om vilkåra <strong>tilgjengeleg, lønnsamt, identifiserbart</strong> og <strong>handterbart</strong> er oppfylte!</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl text-sm font-semibold text-emerald-800 self-start sm:self-auto">
+                        Case-poeng: <span id="g2-score" class="font-bold">0</span>
+                    </div>
+                </div>
+
+                <!-- Case Selector Pills -->
+                <div class="flex flex-wrap gap-2" id="g2-case-tabs">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Case Workspace -->
+                <div id="g2-workspace" class="space-y-6">
+                    <!-- Case Description Box -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-6 relative overflow-hidden">
+                        <div class="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-2">
+                            <i data-lucide="briefcase" class="w-4 h-4"></i>
+                            <span id="g2-case-label">Case 1</span>
+                        </div>
+                        <h3 id="g2-case-title" class="font-display text-xl font-bold mb-2">Tittel</h3>
+                        <p id="g2-case-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed">Beskriving...</p>
+                    </div>
+
+                    <!-- Evaluation Grid for the 4 Criteria -->
+                    <div class="grid md:grid-cols-2 gap-4" id="g2-criteria-grid">
+                        <!-- Dynamically rendered 4 cards -->
+                    </div>
+
+                    <!-- Check Answer Button & Summary -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-slate-100">
+                        <p class="text-xs text-slate-500">Vel «Ja, oppfylt» eller «Nei, problem her» på alle fire vilkåra før du sjekkar svaret.</p>
+                        <button id="g2-check-btn" onclick="checkG2Case()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                            <span>Sjekk analysen min</span>
+                        </button>
+                    </div>
+
+                    <!-- Case Conclusion Feedback -->
+                    <div id="g2-conclusion" class="hidden rounded-2xl p-5 bg-fjord-50 border border-fjord-200 text-slate-800 space-y-2">
+                        <h4 class="font-display font-bold text-fjord-900 flex items-center gap-2">
+                            <i data-lucide="file-check" class="w-5 h-5 text-fjord-600"></i>
+                            <span>Konklusjon for caset:</span>
+                        </h4>
+                        <p id="g2-conclusion-text" class="text-sm leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- -----------------------------------------------------------------
+                 SPEL 3: QUIZ & REFLEKSJONSOPPGÅVER
+                 ----------------------------------------------------------------- -->
+            <div id="panel-game3" class="hidden space-y-8">
+                
+                <!-- Multiple Choice Quiz Card -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Kunnskapstest</span>
+                            <h2 class="font-display text-2xl font-bold text-slate-900">Fagquiz i segmentering</h2>
+                            <p class="text-slate-600 text-sm">Test deg sjølv på definisjonar, kriterium, digital åtferd og målgruppeval.</p>
+                        </div>
+                        <div class="bg-purple-50 border border-purple-200 px-4 py-2 rounded-xl text-sm font-semibold text-purple-800 self-start sm:self-auto">
+                            Quiz-poeng: <span id="q-score" class="font-bold">0 / 6</span>
+                        </div>
+                    </div>
+
+                    <div id="quiz-container" class="space-y-6">
+                        <!-- Questions rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Open Reflection Tasks (Digital Åtferdssegmentering) -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Drøfting & eksamenstrening</span>
+                        <h2 class="font-display text-2xl font-bold text-slate-900">Refleksjonsoppgåver: Digital åtferdssegmentering</h2>
+                        <p class="text-slate-600 text-sm">Skriv ned eigne tankar i tekstfelta under, og klikk på «Vis mønstersvar» for å samanlikne med faglege moment.</p>
+                    </div>
+
+                    <div class="space-y-6" id="reflection-container">
+                        <!-- Reflection Task 1 -->
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
+                            <h3 class="font-display font-bold text-slate-900">Oppgåve 1: Dynamisk prising og rettferd</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Tenk deg at eit flyselskap eller ein nettbutikk bruker åtferdsdata (t.d. at du har søkt på same reise tre gonger det siste døgnet) til å setje opp prisen berre for deg. Drøft kort: Kvifor gjer bedrifta dette, og kva konsekvensar kan det få for merkevara på lang sikt?
+                            </p>
+                            <textarea rows="3" placeholder="Skriv refleksjonen din her..." class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-fjord-500 focus:border-fjord-500 outline-none bg-white"></textarea>
+                            <div>
+                                <button onclick="toggleModelAnswer('ref-ans-1')" class="text-sm font-semibold text-fjord-700 hover:text-fjord-900 flex items-center gap-1.5">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                    <span>Vis mønstersvar / faglege moment</span>
+                                </button>
+                                <div id="ref-ans-1" class="hidden mt-3 p-4 bg-fjord-50 border border-fjord-200 rounded-xl text-sm text-slate-700 space-y-2">
+                                    <p><strong>Kvifor bedrifta gjer det:</strong> Gjennom åtferdsdata ser bedrifta at kjøpsintensjonen din er høg (du er nær kjøp) og at betalingsviljen truleg er større. Det maksimerer fortenesta på kort sikt.</p>
+                                    <p><strong>Konsekvensar på lang sikt:</strong> Dersom kundar oppdagar at naboen fekk billetten billegare, opplever dei det som urettferdig prisdiskriminering. Dette bryt ned tilliten, svekkjer omdømmet til merkevara og fører til dårlegare kundelojalitet.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reflection Task 2 -->
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
+                            <h3 class="font-display font-bold text-slate-900">Oppgåve 2: Personalisering vs. personvern</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Mange unge seier at dei misliker å bli overvaka på nettet, men samstundes liker dei at TikTok, Spotify og nettbutikkar treffer godt med tilrådingane sine. Korleis bør ei norsk verksemd balansere ønsket om treffsikker åtferdssegmentering mot omsynet til personvern og etikk?
+                            </p>
+                            <textarea rows="3" placeholder="Skriv refleksjonen din her..." class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-fjord-500 focus:border-fjord-500 outline-none bg-white"></textarea>
+                            <div>
+                                <button onclick="toggleModelAnswer('ref-ans-2')" class="text-sm font-semibold text-fjord-700 hover:text-fjord-900 flex items-center gap-1.5">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                    <span>Vis mønstersvar / faglege moment</span>
+                                </button>
+                                <div id="ref-ans-2" class="hidden mt-3 p-4 bg-fjord-50 border border-fjord-200 rounded-xl text-sm text-slate-700 space-y-2">
+                                    <p><strong>Openheit og ekte samtykke:</strong> Verksemda bør følgje GDPR strengt, unngå manipulerande «dark patterns» i cookie-boksar, og forklare tydeleg kva data som blir samla inn.</p>
+                                    <p><strong>Førstepartsdata og kontekstuell marknadsføring:</strong> I staden for skjult sporing på tvers av nettsider (tredjeparts cookies), kan verksemda satse på frivillige kundeklubbar (førstepartsdata) der kunden får tydeleg verdi att (rabattar, relevante tips), eller kontekstuell reklame (t.d. reklame for fjellsko i ein artikkel om fjellturar).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reflection Task 3 -->
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
+                            <h3 class="font-display font-bold text-slate-900">Oppgåve 3: Filterbobler i forbrukarkvardagen</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Korleis kan ekstrem digital åtferdssegmentering føre til «filterbobler» for forbrukarane, og kvifor kan dette vere ei utfordring for nye, små gründerverksemder som vil inn på marknaden?
+                            </p>
+                            <textarea rows="3" placeholder="Skriv refleksjonen din her..." class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-fjord-500 focus:border-fjord-500 outline-none bg-white"></textarea>
+                            <div>
+                                <button onclick="toggleModelAnswer('ref-ans-3')" class="text-sm font-semibold text-fjord-700 hover:text-fjord-900 flex items-center gap-1.5">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                    <span>Vis mønstersvar / faglege moment</span>
+                                </button>
+                                <div id="ref-ans-3" class="hidden mt-3 p-4 bg-fjord-50 border border-fjord-200 rounded-xl text-sm text-slate-700 space-y-2">
+                                    <p><strong>For forbrukaren:</strong> Algoritmane matar kunden med meir av det same som kunden allereie liker eller har søkt på. Dermed blir forbrukaren sjeldnare eksponert for nye produktkategoriar, berekraftige alternativ eller uventa løysingar.</p>
+                                    <p><strong>For nye gründerverksemder:</strong> Sidan kundane ikkje søkjer etter eit heilt nytt og ukjent produkt enno, er det vanskeleg for nykommarar å bryte gjennom filterbobla utan å betale dyrt for brei merksemd.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-16 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+            <div class="flex items-center gap-2">
+                <i data-lucide="graduation-cap" class="w-5 h-5 text-fjord-600"></i>
+                <span>Digital læringsressurs for <strong>Marknadsføring og leiing 2</strong> (Nynorsk)</span>
+            </div>
+            <div>
+                <span>Tema: Segmentering, krav til segment og målgruppeval</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         JAVASCRIPT LOGIC (Interactivity, Games & State)
+         ========================================================================= -->
+    <script>
+        // Global Score State
+        let scores = {
+            game1: 0,
+            game2: 0,
+            quiz: 0
+        };
+
+        function updateTotalScore() {
+            const total = scores.game1 + scores.game2 + scores.quiz;
+            document.getElementById('total-score-badge').textContent = `${total} p`;
+        }
+
+        // Main Section Navigation (Teori vs. Spel)
+        function switchMainSection(section) {
+            const teoriSec = document.getElementById('section-teori');
+            const spelSec = document.getElementById('section-spel');
+            const navTeori = document.getElementById('nav-teori');
+            const navSpel = document.getElementById('nav-spel');
+
+            if (section === 'teori') {
+                teoriSec.classList.remove('hidden');
+                spelSec.classList.add('hidden');
+                navTeori.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-fjord-700 shadow-sm";
+                navSpel.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all";
+            } else {
+                teoriSec.classList.add('hidden');
+                spelSec.classList.remove('hidden');
+                navSpel.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-fjord-700 shadow-sm";
+                navTeori.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all";
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Sub-tab Navigation inside Games Section
+        function switchGameTab(tabId) {
+            const tabs = ['game1', 'game2', 'game3'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                const panel = document.getElementById(`panel-${t}`);
+                if (t === tabId) {
+                    btn.className = "flex-1 min-w-[160px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold bg-fjord-600 text-white shadow-sm transition";
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = "flex-1 min-w-[160px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition";
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        // =========================================================================
+        // GAME 1: SORTERINGSUTFORDRINGA
+        // =========================================================================
+        const g1Cards = [
+            {
+                type: 'kriterium',
+                badge: 'Segmenteringskriterium',
+                text: 'Ein kleskjede sender ut reklame for regntøy og støvlar til mobilbrukarar som oppheld seg på Vestlandet når vêrmeldinga varslar nedbør.',
+                options: ['Geografisk segmentering', 'Demografisk segmentering', 'Psykografisk segmentering', 'Åtferdssegmentering'],
+                correct: 0,
+                explanation: 'Rett! Her deler bedrifta inn marknaden etter kvar kundane oppheld seg fysisk (landsdel/Vestlandet) og lokalt vêr/klima.'
+            },
+            {
+                type: 'kriterium',
+                badge: 'Segmenteringskriterium',
+                text: 'Ein strøymeteneste lagar eigne spelelister og tilbod retta mot studentar mellom 19 og 25 år med lågare månadspris.',
+                options: ['Geografisk segmentering', 'Demografisk segmentering', 'Psykografisk segmentering', 'Åtferdssegmentering'],
+                correct: 1,
+                explanation: 'Rett! Alder (19–25 år) og utdanning/yrkesstatus (student) er klassiske demografiske variablar.'
+            },
+            {
+                type: 'kriterium',
+                badge: 'Segmenteringskriterium',
+                text: 'Eit møbelmerke rettar seg mot forbrukarar som set berekraft, gjenbruk og minimalistisk nordisk livsstil høgt i kvardagen.',
+                options: ['Geografisk segmentering', 'Demografisk segmentering', 'Psykografisk segmentering', 'Åtferdssegmentering'],
+                correct: 2,
+                explanation: 'Rett! Verdiar, haldningar (berekraft) og livsstil høyrer inn under psykografisk segmentering.'
+            },
+            {
+                type: 'kriterium',
+                badge: 'Segmenteringskriterium',
+                text: 'Ein kaffikjede gir gratis kvar sjette kopp til kundar som handlar via appen meir enn tre gonger i veka (storbrukarar).',
+                options: ['Geografisk segmentering', 'Demografisk segmentering', 'Psykografisk segmentering', 'Åtferdssegmentering'],
+                correct: 3,
+                explanation: 'Rett! Bruksfrekvens (storbrukar) og lojalitet i kjøpshandlinga er åtferdssegmentering.'
+            },
+            {
+                type: 'strategi',
+                badge: 'Målgruppeval (Strategi)',
+                text: 'Ein lokal produsent av vegansk, handlaga sjokolade satsar utelukkande på miljøbevisste veganarar i storbyane for å bli best i denne nisjen.',
+                options: ['Udifferensiert marknadsføring', 'Differensiert marknadsføring', 'Konsentrert marknadsføring', 'Individuell marknadsføring'],
+                correct: 2,
+                explanation: 'Rett! Verksemda konsentrerer alle ressursane sine om eitt avgrensa nisjesegment (konsentrert marknadsføring).'
+            },
+            {
+                type: 'strategi',
+                badge: 'Målgruppeval (Strategi)',
+                text: 'Ein bilprodusent tilbyr små elbilar til bypendlaren, romslege stasjonsvogner til barnefamiliar og kraftige varebilar til handverkarar – med eigne kampanjar for kvar gruppe.',
+                options: ['Udifferensiert marknadsføring', 'Differensiert marknadsføring', 'Konsentrert marknadsføring', 'Individuell marknadsføring'],
+                correct: 1,
+                explanation: 'Rett! Når ei verksemd utviklar eigne produkt og marknadsprogram for fleire ulike segment samstundes, er det differensiert marknadsføring.'
+            },
+            {
+                type: 'strategi',
+                badge: 'Målgruppeval (Strategi)',
+                text: 'Ein skreddar tek mål av kvar einskild kunde og syr ein unik bunad tilpassa kunden sine eksakte mål og ønskje om broderi.',
+                options: ['Udifferensiert marknadsføring', 'Differensiert marknadsføring', 'Konsentrert marknadsføring', 'Individuell marknadsføring'],
+                correct: 3,
+                explanation: 'Rett! Kvar enkeltkunde blir behandla som eit eige segment med skreddarsydd produkt – individuell marknadsføring (mikromarknadsføring).'
+            },
+            {
+                type: 'strategi',
+                badge: 'Målgruppeval (Strategi)',
+                text: 'Ein produsent av vanleg bordsalt sel nøyaktig same pakning til heile den norske befolkninga med éin felles reklameplakat.',
+                options: ['Udifferensiert marknadsføring', 'Differensiert marknadsføring', 'Konsentrert marknadsføring', 'Individuell marknadsføring'],
+                correct: 0,
+                explanation: 'Rett! Udifferensiert marknadsføring (massemarknadsføring) ser bort frå segmentforskjellar og tilbyr same produkt til heile marknaden.'
+            },
+            {
+                type: 'kriterium',
+                badge: 'Segmenteringskriterium',
+                text: 'Ein nettbutikk sender ein automatisk e-post med 15 % rabatt til kundar som la varer i handlekorga utan å fullføre kjøpet.',
+                options: ['Geografisk segmentering', 'Demografisk segmentering', 'Psykografisk segmentering', 'Åtferdssegmentering'],
+                correct: 3,
+                explanation: 'Rett! Dette byggjer direkte på digital kjøpsåtferd (avbrote kjøp i nettbutikken).'
+            },
+            {
+                type: 'kriterium',
+                badge: 'Segmenteringskriterium',
+                text: 'Ein bank lanserer eit eige bustadlån og forsikringspakke spesielt retta mot småbarnsfamiliar med høg samla husstandsinntekt.',
+                options: ['Geografisk segmentering', 'Demografisk segmentering', 'Psykografisk segmentering', 'Åtferdssegmentering'],
+                correct: 1,
+                explanation: 'Rett! Livsfase (småbarnsfamilie) og inntekt er demografiske segmenteringskriterium.'
+            }
+        ];
+
+        let g1Index = 0;
+        let g1Answered = false;
+
+        function initGame1() {
+            g1Index = 0;
+            scores.game1 = 0;
+            document.getElementById('g1-score').textContent = '0';
+            document.getElementById('g1-play-area').classList.remove('hidden');
+            document.getElementById('g1-complete').classList.add('hidden');
+            updateTotalScore();
+            renderG1Card();
+        }
+
+        function renderG1Card() {
+            g1Answered = false;
+            const card = g1Cards[g1Index];
+            document.getElementById('g1-progress').textContent = `${g1Index + 1} / ${g1Cards.length}`;
+            document.getElementById('g1-card-type-badge').textContent = card.badge;
+            document.getElementById('g1-scenario-text').textContent = `«${card.text}»`;
+            
+            const feedbackEl = document.getElementById('g1-feedback');
+            feedbackEl.classList.add('hidden');
+
+            const optionsEl = document.getElementById('g1-options');
+            optionsEl.innerHTML = '';
+
+            card.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-fjord-500 hover:bg-fjord-50 font-semibold text-slate-800 transition flex items-center justify-between group";
+                btn.innerHTML = `
+                    <span>${opt}</span>
+                    <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 group-hover:text-fjord-600"></i>
+                `;
+                btn.onclick = () => selectG1Option(idx, btn);
+                optionsEl.appendChild(btn);
+            });
+            lucide.createIcons();
+        }
+
+        function selectG1Option(selectedIdx, btnElement) {
+            if (g1Answered) return;
+            g1Answered = true;
+
+            const card = g1Cards[g1Index];
+            const isCorrect = selectedIdx === card.correct;
+            const allButtons = document.getElementById('g1-options').querySelectorAll('button');
+
+            allButtons.forEach((b, idx) => {
+                b.disabled = true;
+                if (idx === card.correct) {
+                    b.className = "text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-900 flex items-center justify-between";
+                    b.innerHTML = `<span>${card.options[idx]}</span><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>`;
+                } else if (idx === selectedIdx && !isCorrect) {
+                    b.className = "text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 font-semibold text-rose-900 flex items-center justify-between";
+                    b.innerHTML = `<span>${card.options[idx]}</span><i data-lucide="x-circle" class="w-5 h-5 text-rose-600"></i>`;
+                } else {
+                    b.className = "text-left p-4 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 flex items-center justify-between opacity-60";
+                }
+            });
+
+            const feedbackEl = document.getElementById('g1-feedback');
+            const fbTitle = document.getElementById('g1-feedback-title');
+            const fbText = document.getElementById('g1-feedback-text');
+            const fbIcon = document.getElementById('g1-feedback-icon');
+
+            feedbackEl.classList.remove('hidden');
+            if (isCorrect) {
+                scores.game1 += 2;
+                document.getElementById('g1-score').textContent = scores.game1;
+                updateTotalScore();
+                feedbackEl.className = "rounded-2xl p-4 sm:p-5 border border-emerald-200 bg-emerald-50 text-emerald-950 text-sm leading-relaxed";
+                fbIcon.innerHTML = `<i data-lucide="sparkles" class="w-6 h-6 text-emerald-600"></i>`;
+                fbTitle.textContent = "Heilt rett! (+2 poeng)";
+            } else {
+                feedbackEl.className = "rounded-2xl p-4 sm:p-5 border border-rose-200 bg-rose-50 text-rose-950 text-sm leading-relaxed";
+                fbIcon.innerHTML = `<i data-lucide="info" class="w-6 h-6 text-rose-600"></i>`;
+                fbTitle.textContent = "Ikkje heilt – sjå forklaringa:";
+            }
+            fbText.textContent = card.explanation;
+            lucide.createIcons();
+        }
+
+        function nextG1Card() {
+            g1Index++;
+            if (g1Index < g1Cards.length) {
+                renderG1Card();
+            } else {
+                document.getElementById('g1-play-area').classList.add('hidden');
+                document.getElementById('g1-complete').classList.remove('hidden');
+                const correctCount = scores.game1 / 2;
+                document.getElementById('g1-final-score').textContent = `${correctCount} av ${g1Cards.length}`;
+                lucide.createIcons();
+            }
+        }
+
+
+        // =========================================================================
+        // GAME 2: SEGMENTERINGSDETEKTIVEN (4 Vilkår)
+        // =========================================================================
+        const g2Cases = [
+            {
+                id: 0,
+                label: 'Case 1: Lokal bakerigründer',
+                title: '«Sunn & Søt» – Sukkerfrie kaker i heile Skandinavia',
+                desc: 'Eit lite nyoppstarta konditori i Sandnes med to tilsette ønskjer å definere «alle diabetikarar i Noreg, Sverige og Danmark» som sitt segment for ferske, handlaga blautkaker. Dei har berre éin varebil lokalt og eit marknadsbudsjett på 5 000 kroner.',
+                criteria: [
+                    {
+                        key: 'tilgjengeleg',
+                        name: 'Tilgjengeleg',
+                        hint: 'Klarer konditoriet å nå ut med reklame og levere ferske kaker til heile Skandinavia?',
+                        correct: false,
+                        reason: 'Nei: Med 5 000 kr i budsjett og éin varebil klarer dei verken å nå kundane med reklame eller distribuere ferske kaker over heile Skandinavia.'
+                    },
+                    {
+                        key: 'lonnsamt',
+                        name: 'Lønnsamt',
+                        hint: 'Er gruppa diabetikarar i Skandinavia stor nok til å utgjere ein lønnsam marknad i teorien?',
+                        correct: true,
+                        reason: 'Ja: Det finst hundretusenvis av diabetikarar i Skandinavia, så sjølve kundegrunnlaget er stort nok til å vere lønnsamt.'
+                    },
+                    {
+                        key: 'identifiserbart',
+                        name: 'Identifiserbart',
+                        hint: 'Kan ein måle kor mange som har diabetes og kva behov dei har?',
+                        correct: true,
+                        reason: 'Ja: Helsetal og medlemsorganisasjonar (som Diabetesforbundet) gjer det mogleg å måle storleiken på gruppa.'
+                    },
+                    {
+                        key: 'handterbart',
+                        name: 'Handterbart',
+                        hint: 'Har dette vesle konditoriet kapasitet og ressursar til å betene dette segmentet?',
+                        correct: false,
+                        reason: 'Nei: To tilsette har ikkje produksjonskapasitet eller organisasjon til å handtere ein skandinavisk marknad. Dei bør avgrense seg geografisk til Nord-Jæren.'
+                    }
+                ],
+                conclusion: 'Segmentet er både identifiserbart og stort nok til å vere lønnsamt, men det sviktar fullstendig på tilgjengelegheit og handterbarheit for eit lite lokalt konditori. Løysinga er å avgrense segmentet geografisk til lokalområdet!'
+            },
+            {
+                id: 1,
+                label: 'Case 2: Digital treningsapp',
+                title: '«FjellPuls» – Styrketrening for aktive pensjonistar i Noreg',
+                desc: 'Eit norsk teknologiselskap har utvikla ein brukarvenleg treningsapp på norsk for spreke pensjonistar (65–80 år) som ønskjer å halde seg sterke til fjellturar. Appen blir distribuert via App Store/Google Play, og selskapet annonserer målretta på Facebook, i aviser og gjennom Pensjonistforbundet.',
+                criteria: [
+                    {
+                        key: 'tilgjengeleg',
+                        name: 'Tilgjengeleg',
+                        hint: 'Kan selskapet nå pensjonistar gjennom Facebook, aviser og digitale app-butikkar?',
+                        correct: true,
+                        reason: 'Ja: Norske pensjonistar er svært digitale (høg smarttelefonbruk og Facebook-aktivitet) og lette å nå i utvalde kanalar.'
+                    },
+                    {
+                        key: 'lonnsamt',
+                        name: 'Lønnsamt',
+                        hint: 'Har norske pensjonistar god kjøpekraft og er gruppa stor nok?',
+                        correct: true,
+                        reason: 'Ja: Eldrebølgja gjer at segmentet veks raskt, og norske pensjonistar har generelt god og stabil kjøpekraft.'
+                    },
+                    {
+                        key: 'identifiserbart',
+                        name: 'Identifiserbart',
+                        hint: 'Er det lett å måle og avgrense personar mellom 65 og 80 år?',
+                        correct: true,
+                        reason: 'Ja: Alder og bustad er enkelt å måle via SSB og målrette digitalt.'
+                    },
+                    {
+                        key: 'handterbart',
+                        name: 'Handterbart',
+                        hint: 'Kan eit appselskap skalerbart levere tenesta til tusenvis av brukarar?',
+                        correct: true,
+                        reason: 'Ja: Ei digital teneste har låge marginalkostnader per ny brukar og er svært handterbar.'
+                    }
+                ],
+                conclusion: 'Blink! Alle dei fire vilkåra er oppfylte. Segmentet er lett å identifisere, har god kjøpekraft, kan nåast effektivt gjennom kanalar pensjonistar bruker, og appen kan skalerast utan store ekstrakostnader.'
+            },
+            {
+                id: 2,
+                label: 'Case 3: Psykografisk nisjeprodukt',
+                title: '«SovGodt» – Pute for folk som har dårleg samvit når dei legg seg',
+                desc: 'Ein gründer vil lansere ei spesialpute retta mot «personar som ligg vakne om kvelden fordi dei har dårleg samvit for at dei ikkje har ringt mora si den veka». Produktet skal seljast i ein nettbutikk.',
+                criteria: [
+                    {
+                        key: 'tilgjengeleg',
+                        name: 'Tilgjengeleg',
+                        hint: 'Finst det eigne mediekanalar eller plattformer berre for folk med dårleg samvit overfor mora si?',
+                        correct: false,
+                        reason: 'Nei: Det finst ingen reklamekanalar eller søkjeord som treffer akkurat denne kjensla presist utan enormt med bomskot.'
+                    },
+                    {
+                        key: 'lonnsamt',
+                        name: 'Lønnsamt',
+                        hint: 'Vil folk kjøpe ei eiga pute for å løyse dårleg samvit?',
+                        correct: false,
+                        reason: 'Nei: Behovet heng ikkje saman med produktet, og betalingsviljen for ei «samvitspute» er truleg minimal.'
+                    },
+                    {
+                        key: 'identifiserbart',
+                        name: 'Identifiserbart',
+                        hint: 'Kan marknadsføraren måle eller sjå kven som har dårleg samvit?',
+                        correct: false,
+                        reason: 'Nei: Dette er ei indre, flyktig kjensle som ikkje lèt seg måle eller identifisere i nokon statistikk.'
+                    },
+                    {
+                        key: 'handterbart',
+                        name: 'Handterbart',
+                        hint: 'Kan verksemda lage eit marknadsprogram som løyser dette problemet med ei pute?',
+                        correct: false,
+                        reason: 'Nei: Ei pute kan ikkje løyse dårleg samvit, så marknadstiltaka vil ikkje verke.'
+                    }
+                ],
+                conclusion: 'Dette er eit døme på eit ubrukeleg segment! Sjølv om det er morosamt tenkt, er segmentet umogleg å identifisere, umogleg å nå målretta, og lite lønnsamt.'
+            }
+        ];
+
+        let currentG2CaseIdx = 0;
+        let g2UserSelections = {}; // { caseIdx: { key: true/false } }
+        let g2CompletedCases = {}; // { caseIdx: true }
+
+        function initGame2() {
+            renderG2Tabs();
+            loadG2Case(0);
+        }
+
+        function renderG2Tabs() {
+            const container = document.getElementById('g2-case-tabs');
+            container.innerHTML = '';
+            g2Cases.forEach((c, idx) => {
+                const btn = document.createElement('button');
+                const isActive = idx === currentG2CaseIdx;
+                const isDone = g2CompletedCases[idx];
+                btn.className = isActive
+                    ? "px-4 py-2 rounded-xl text-sm font-bold bg-slate-900 text-white shadow-sm flex items-center gap-2"
+                    : "px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2";
+                btn.innerHTML = `
+                    <span>${c.label}</span>
+                    ${isDone ? '<i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>' : ''}
+                `;
+                btn.onclick = () => loadG2Case(idx);
+                container.appendChild(btn);
+            });
+            lucide.createIcons();
+        }
+
+        function loadG2Case(idx) {
+            currentG2CaseIdx = idx;
+            renderG2Tabs();
+
+            const c = g2Cases[idx];
+            document.getElementById('g2-case-label').textContent = c.label;
+            document.getElementById('g2-case-title').textContent = c.title;
+            document.getElementById('g2-case-desc').textContent = c.desc;
+
+            if (!g2UserSelections[idx]) {
+                g2UserSelections[idx] = {};
+            }
+
+            const grid = document.getElementById('g2-criteria-grid');
+            grid.innerHTML = '';
+            const isChecked = !!g2CompletedCases[idx];
+
+            c.criteria.forEach(crit => {
+                const userVal = g2UserSelections[idx][crit.key];
+                const card = document.createElement('div');
+                card.className = "border border-slate-200 rounded-2xl p-5 bg-slate-50/70 space-y-3";
+
+                let feedbackHtml = '';
+                if (isChecked) {
+                    const gotItRight = userVal === crit.correct;
+                    feedbackHtml = `
+                        <div class="mt-3 p-3 rounded-xl text-xs leading-relaxed ${gotItRight ? 'bg-emerald-100/80 text-emerald-950 border border-emerald-200' : 'bg-rose-100/80 text-rose-950 border border-rose-200'}">
+                            <strong>${gotItRight ? '✓ Rett vurdert!' : '✗ Feil vurdert:'}</strong> ${crit.reason}
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div>
+                        <h4 class="font-display font-bold text-slate-900 text-base">${crit.name}</h4>
+                        <p class="text-xs text-slate-600 mt-1">${crit.hint}</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="button" ${isChecked ? 'disabled' : ''} onclick="setG2Choice('${crit.key}', true)"
+                            class="flex-1 py-2 px-3 rounded-xl text-xs font-bold border transition ${userVal === true ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300 hover:border-emerald-500'}">
+                            Ja, oppfylt
+                        </button>
+                        <button type="button" ${isChecked ? 'disabled' : ''} onclick="setG2Choice('${crit.key}', false)"
+                            class="flex-1 py-2 px-3 rounded-xl text-xs font-bold border transition ${userVal === false ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-700 border-slate-300 hover:border-rose-500'}">
+                            Nei, problem her
+                        </button>
+                    </div>
+                    ${feedbackHtml}
+                `;
+                grid.appendChild(card);
+            });
+
+            const conclusionEl = document.getElementById('g2-conclusion');
+            const checkBtn = document.getElementById('g2-check-btn');
+            if (isChecked) {
+                conclusionEl.classList.remove('hidden');
+                document.getElementById('g2-conclusion-text').textContent = c.conclusion;
+                checkBtn.classList.add('hidden');
+            } else {
+                conclusionEl.classList.add('hidden');
+                checkBtn.classList.remove('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        function setG2Choice(key, val) {
+            if (g2CompletedCases[currentG2CaseIdx]) return;
+            g2UserSelections[currentG2CaseIdx][key] = val;
+            loadG2Case(currentG2CaseIdx);
+        }
+
+        function checkG2Case() {
+            const c = g2Cases[currentG2CaseIdx];
+            const selections = g2UserSelections[currentG2CaseIdx] || {};
+            
+            // Check if all 4 have been answered
+            const answeredCount = Object.keys(selections).length;
+            if (answeredCount < 4) {
+                // Show inline reminder instead of alert()
+                const conclusionEl = document.getElementById('g2-conclusion');
+                conclusionEl.classList.remove('hidden');
+                conclusionEl.className = "rounded-2xl p-4 bg-amber-50 border border-amber-300 text-amber-900 text-sm";
+                document.getElementById('g2-conclusion-text').textContent = "Hugs å velje «Ja, oppfylt» eller «Nei, problem her» på alle fire vilkåra før du sjekkar svaret!";
+                return;
+            }
+
+            g2CompletedCases[currentG2CaseIdx] = true;
+            let casePoints = 0;
+            c.criteria.forEach(crit => {
+                if (selections[crit.key] === crit.correct) {
+                    casePoints += 1;
+                }
+            });
+
+            scores.game2 += casePoints;
+            document.getElementById('g2-score').textContent = scores.game2;
+            updateTotalScore();
+
+            const conclusionEl = document.getElementById('g2-conclusion');
+            conclusionEl.className = "rounded-2xl p-5 bg-fjord-50 border border-fjord-200 text-slate-800 space-y-2";
+            loadG2Case(currentG2CaseIdx);
+        }
+
+
+        // =========================================================================
+        // GAME 3: QUIZ & REFLECTION
+        // =========================================================================
+        const quizQuestions = [
+            {
+                q: '1. Kva vil det seie å segmentere ein marknad?',
+                options: [
+                    'Å selje same produkt til billigast mogleg pris til heile landet.',
+                    'Å dele ein ueinsarta marknad inn i mindre, meir einsarta kundegrupper med like behov.',
+                    'Å lage reklamefilmar som berre blir viste på sosiale medium.',
+                    'Å kartleggje kva konkurrentane tener på produkta sine.'
+                ],
+                correct: 1,
+                explanation: 'Segmentering handlar om å dele ein heterogen (ueinsarta) marknad inn i homogene (einsarta) delmarknader for å kunne skreddarsy tilbodet.'
+            },
+            {
+                q: '2. Kva for eit vilkår handlar om at segmentet må vere stort nok og ha god nok kjøpekraft til at det svarar seg økonomisk å satse på det?',
+                options: [
+                    'Identifiserbart',
+                    'Tilgjengeleg',
+                    'Lønnsamt',
+                    'Handterbart'
+                ],
+                correct: 2,
+                explanation: 'Eit segment må vere lønnsamt (substansielt) – inntektene frå segmentet må overstige kostnadene ved å utvikle eigne produkt og kampanjar.'
+            },
+            {
+                q: '3. Kva er hovudskilnaden mellom differensiert og konsentrert marknadsføring?',
+                options: [
+                    'Differensiert rettar seg mot fleire segment med tilpassa tilbod til kvart segment, medan konsentrert satsar alt på eitt avgrensa nisjesegment.',
+                    'Differensiert bruker berre TV-reklame, medan konsentrert berre bruker influensarar.',
+                    'Konsentrert betyr å selje same produkt til alle, medan differensiert betyr 1-til-1-sal.',
+                    'Det er ingen skilnad; omgrepa betyr det same.'
+                ],
+                correct: 0,
+                explanation: 'Differensiert = fleire segment med skreddarsydde tilbod (t.d. Tine). Konsentrert = fullt fokus på ein stor del av eitt lite nisjesegment (t.d. Norrøna).'
+            },
+            {
+                q: '4. Kvifor blir digital åtferdssegmentering ofte kritisert ut frå eit personvernperspektiv?',
+                options: [
+                    'Fordi det gjer at nettbutikkar aldri kan sende ut nyheitsbrev.',
+                    'Fordi omfattande sporing gjennom cookies og algoritmar kan kartleggje sårbare sider ved oss utan at vi har reell oversikt.',
+                    'Fordi det berre fungerer for personar over 60 år.',
+                    'Fordi det gjer alle varer gratis på nettet.'
+                ],
+                correct: 1,
+                explanation: 'Digital åtferdssporing samlar enorme mengder data om klikk og vanar, noko som utfordrar personvernet (GDPR) og kan brukast til manipulasjon eller prisdiskriminering.'
+            },
+            {
+                q: '5. Kva for eit segmenteringskriterium bruker ein når ein deler inn kundane etter livsstil, verdiar og personlegdom?',
+                options: [
+                    'Demografisk segmentering',
+                    'Geografisk segmentering',
+                    'Psykografisk segmentering',
+                    'Åtferdssegmentering'
+                ],
+                correct: 2,
+                explanation: 'Psykografisk segmentering tek utgangspunkt i kva menneske verdset, korleis dei lever (livsstil) og kva haldningar dei har.'
+            },
+            {
+                q: '6. Ei sportsforretning lèt kundane designe sine eigne fotballsko med eige namn, fargar og såletype på nettsida. Kva strategi for målgruppeval er dette?',
+                options: [
+                    'Udifferensiert marknadsføring',
+                    'Individuell marknadsføring (mikromarknadsføring)',
+                    'Geografisk segmentering',
+                    'Massemarknadsføring'
+                ],
+                correct: 1,
+                explanation: 'Når produktet blir tilpassa kvar einskild kunde sine personlege ønskje («mass customization»), er det individuell marknadsføring.'
+            }
+        ];
+
+        let quizAnsweredState = {};
+
+        function initQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizQuestions.forEach((item, qIdx) => {
+                const qCard = document.createElement('div');
+                qCard.className = "p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-4";
+                
+                let optionsHtml = item.options.map((opt, oIdx) => `
+                    <button id="q-${qIdx}-opt-${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})"
+                        class="w-full text-left p-3.5 rounded-xl border border-slate-300 bg-white hover:border-purple-500 hover:bg-purple-50/40 text-sm font-medium text-slate-800 transition">
+                        ${opt}
+                    </button>
+                `).join('');
+
+                qCard.innerHTML = `
+                    <h3 class="font-display font-bold text-slate-900 text-base">${item.q}</h3>
+                    <div class="grid sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+                    <div id="q-${qIdx}-fb" class="hidden p-3.5 rounded-xl text-xs leading-relaxed"></div>
+                `;
+                container.appendChild(qCard);
+            });
+        }
+
+        function answerQuiz(qIdx, selectedIdx) {
+            if (quizAnsweredState[qIdx]) return;
+            quizAnsweredState[qIdx] = true;
+
+            const item = quizQuestions[qIdx];
+            const isCorrect = selectedIdx === item.correct;
+
+            item.options.forEach((_, oIdx) => {
+                const btn = document.getElementById(`q-${qIdx}-opt-${oIdx}`);
+                btn.disabled = true;
+                if (oIdx === item.correct) {
+                    btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm font-bold text-emerald-950";
+                } else if (oIdx === selectedIdx && !isCorrect) {
+                    btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-sm font-semibold text-rose-950";
+                } else {
+                    btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-100 text-sm text-slate-400 opacity-70";
+                }
+            });
+
+            const fbEl = document.getElementById(`q-${qIdx}-fb`);
+            fbEl.classList.remove('hidden');
+            if (isCorrect) {
+                scores.quiz += 1;
+                document.getElementById('q-score').textContent = `${scores.quiz} / ${quizQuestions.length}`;
+                updateTotalScore();
+                fbEl.className = "p-3.5 rounded-xl text-xs leading-relaxed bg-emerald-100/80 text-emerald-950 border border-emerald-200";
+                fbEl.innerHTML = `<strong>✓ Rett svar!</strong> ${item.explanation}`;
+            } else {
+                fbEl.className = "p-3.5 rounded-xl text-xs leading-relaxed bg-rose-100/80 text-rose-950 border border-rose-200";
+                fbEl.innerHTML = `<strong>✗ Ikkje heilt rett.</strong> ${item.explanation}`;
+            }
+        }
+
+        // Toggle Model Answers for Reflection Tasks
+        function toggleModelAnswer(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        // Initialize everything on DOM Load
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initGame1();
+            initGame2();
+            initQuiz();
+        });
+    </script>
+</body>
+</html>
