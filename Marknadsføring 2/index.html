@@ -55,6 +55,13 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;
+      align-items: start;
+    }
+
+    .menu-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
     }
 
     @media (max-width: 640px) {
@@ -110,63 +117,67 @@
     </header>
 
     <main class="menu-grid">
-      <div class="choice-btn disabled" aria-disabled="true">
-        1. Introduksjon.
-        <span class="status-note">Kjem snart</span>
+      <div class="menu-col">
+        <div class="choice-btn disabled" aria-disabled="true">
+          1. Introduksjon.
+          <span class="status-note">Kjem snart</span>
+        </div>
+
+        <div class="choice-btn disabled" aria-disabled="true">
+          2. Visjonar, forretningsidear og overordna strategiar.
+          <span class="status-note">Kjem snart</span>
+        </div>
+
+        <div class="choice-btn disabled" aria-disabled="true">
+          3. Bransjeanalyse og situasjonsanalyse.
+          <span class="status-note">Kjem snart</span>
+        </div>
+
+        <div class="choice-btn disabled" aria-disabled="true">
+          4. Rolla og funksjonen til leiaren.
+          <span class="status-note">Kjem snart</span>
+        </div>
+
+        <div class="choice-btn disabled" aria-disabled="true">
+          5. Samfunnsansvar, bærekraft og omdømme.
+          <span class="status-note">Kjem snart</span>
+        </div>
+
+        <div class="choice-btn disabled" aria-disabled="true">
+          6. Etikk.
+          <span class="status-note">Kjem snart</span>
+        </div>
       </div>
 
-      <div class="choice-btn disabled" aria-disabled="true">
-        2. Visjonar, forretningsidear og overordna strategiar.
-        <span class="status-note">Kjem snart</span>
-      </div>
+      <div class="menu-col">
+        <a class="choice-btn active" href="segmentering_og_maalgruppeval.html">
+          7. Segmentering og målgruppeval.
+        </a>
 
-      <div class="choice-btn disabled" aria-disabled="true">
-        3. Bransjeanalyse og situasjonsanalyse.
-        <span class="status-note">Kjem snart</span>
-      </div>
+        <div class="choice-btn disabled" aria-disabled="true">
+          8. Merkevarestrategiar.
+          <span class="status-note">Kjem snart</span>
+        </div>
 
-      <div class="choice-btn disabled" aria-disabled="true">
-        4. Rolla og funksjonen til leiaren.
-        <span class="status-note">Kjem snart</span>
-      </div>
+        <div class="choice-btn disabled" aria-disabled="true">
+          9. Prisstrategiar.
+          <span class="status-note">Kjem snart</span>
+        </div>
 
-      <div class="choice-btn disabled" aria-disabled="true">
-        5. Samfunnsansvar, bærekraft og omdømme.
-        <span class="status-note">Kjem snart</span>
-      </div>
+        <div class="choice-btn disabled" aria-disabled="true">
+          10. Distribusjonsstrategiar.
+          <span class="status-note">Kjem snart</span>
+        </div>
 
-      <div class="choice-btn disabled" aria-disabled="true">
-        6. Etikk.
-        <span class="status-note">Kjem snart</span>
-      </div>
+        <div class="choice-btn disabled" aria-disabled="true">
+          11. Kommunikasjonsstrategiar.
+          <span class="status-note">Kjem snart</span>
+        </div>
 
-      <a class="choice-btn active" href="segmentering_og_maalgruppeval.html">
-        7. Segmentering og målgruppeval.
-      </a>
-
-      <div class="choice-btn disabled" aria-disabled="true">
-        8. Merkevarestrategiar.
-        <span class="status-note">Kjem snart</span>
-      </div>
-
-      <div class="choice-btn disabled" aria-disabled="true">
-        9. Prisstrategiar.
-        <span class="status-note">Kjem snart</span>
-      </div>
-
-      <div class="choice-btn disabled" aria-disabled="true">
-        10. Distribusjonsstrategiar.
-        <span class="status-note">Kjem snart</span>
-      </div>
-
-      <div class="choice-btn disabled" aria-disabled="true">
-        11. Kommunikasjonsstrategiar.
-        <span class="status-note">Kjem snart</span>
-      </div>
-
-      <div class="choice-btn disabled" aria-disabled="true">
-        12. Marknadsmiks og effektmåling.
-        <span class="status-note">Kjem snart</span>
+        <div class="choice-btn disabled" aria-disabled="true">
+          12. Marknadsmiks og effektmåling.
+          <span class="status-note">Kjem snart</span>
+        </div>
       </div>
     </main>
   </div>
