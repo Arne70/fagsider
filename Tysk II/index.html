@@ -1,88 +1,138 @@
 <!DOCTYPE html>
-<html lang="nn">
+<html lang="nb">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tysk – Startside</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: #f4f6f9;
-            color: #1e293b;
-            margin: 0;
-            padding: 2.5rem 1rem;
-            line-height: 1.5;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tysk</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --disabled-bg: #efece4;
+      --text: #1c1d21;
+      --muted: #5c606a;
+      --disabled-text: #9a968e;
+      --border: #dfd9ce;
+      --disabled-border: #e3ded4;
+      --accent: #23395d;
+    }
 
-        .container {
-            max-width: 680px;
-            margin: 0 auto;
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        h1 {
-            margin: 0 0 0.25rem 0;
-            font-size: 2rem;
-            color: #0f4c81;
-        }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
 
-        .ingress {
-            margin: 0 0 2rem 0;
-            color: #475569;
-        }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
 
-        .meny {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: grid;
-            gap: 0.75rem;
-        }
+    header {
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1.25rem;
+    }
 
-        .meny a {
-            display: block;
-            padding: 0.9rem 1.15rem;
-            background-color: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            text-decoration: none;
-            color: #0f172a;
-            font-weight: 500;
-            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-        }
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.9rem;
+    }
 
-        .meny a:hover {
-            background-color: #0f4c81;
-            border-color: #0f4c81;
-            color: #ffffff;
-        }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+    }
 
-        .meny li.grammatikk a {
-            margin-top: 0.75rem;
-            border-color: #0f4c81;
-            color: #0f4c81;
-            font-weight: 600;
-        }
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
 
-        .meny li.grammatikk a:hover {
-            background-color: #0f4c81;
-            color: #ffffff;
-        }
-    </style>
+    .choice-btn {
+      display: block;
+      padding: 1.1rem 1.25rem;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid #c9c1b2;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .choice-btn.active:hover {
+      border-color: var(--accent);
+      background: #faf9f6;
+    }
+
+    .choice-btn.disabled {
+      background: var(--disabled-bg);
+      border-color: var(--disabled-border);
+      color: var(--disabled-text);
+      box-shadow: none;
+      cursor: not-allowed;
+      user-select: none;
+    }
+
+    .status-note {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--disabled-text);
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Tysk</h1>
-        <p class="ingress">Vel kapittel eller grammatikk</p>
+  <div class="container">
+    <header>
+      <h1>Tysk</h1>
+      <p class="subtitle">Vel kapittel eller grammatikk</p>
+    </header>
 
-        <ul class="meny">
-            <li><a href="jetzt-gehts-los.html">1. Jetzt geht's los!</a></li>
-            <li><a href="kapitel_2.html">2. Ja, ja, die Jugend von heute!</a></li>
-            <li><a href="sms_arena.html">3. Unser digitales Leben.</a></li>
-            <li><a href="typisch-deutsch.html">4. Typisch Deutsch?</a></li>
-            <li><a href="schule-in-deutschland-und-norwegen.html">5. Schule in Deutschland und Norwegen.</a></li>
-            <li><a href="kamera-laeuft.html">6. Kamera läuft!</a></li>
-            <li class="grammatikk"><a href="grammatik.html">Grammatik</a></li>
-        </ul>
-    </div>
+    <main class="menu-list">
+      <div class="choice-btn disabled" aria-disabled="true">
+        1. Jetzt geht's los!
+        <span class="status-note">Kjem snart</span>
+      </div>
+
+      <a class="choice-btn active" href="kapitel_2.html">
+        2. Ja, ja, die Jugend von heute!
+      </a>
+
+      <a class="choice-btn active" href="sms_arena.html">
+        3. Unser digitales Leben.
+      </a>
+
+      <div class="choice-btn disabled" aria-disabled="true">
+        4. Typisch Deutsch?
+        <span class="status-note">Kjem snart</span>
+      </div>
+
+      <div class="choice-btn disabled" aria-disabled="true">
+        5. Schule in Deutschland und Norwegen.
+        <span class="status-note">Kjem snart</span>
+      </div>
+
+      <div class="choice-btn disabled" aria-disabled="true">
+        6. Kamera läuft!
+        <span class="status-note">Kjem snart</span>
+      </div>
+
+      <a class="choice-btn active" href="grammatik.html">
+        Grammatik
+      </a>
+    </main>
+  </div>
 </body>
 </html>
