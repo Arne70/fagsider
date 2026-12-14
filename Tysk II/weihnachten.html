@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weihnachten im deutschsprachigen Raum (D-A-CH) – Interaktive Lern-Challenge</title>
+  <!-- Tailwind CSS für responsives, modernes Styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            pine: {
+              800: '#1b4332',
+              900: '#122e22',
+              950: '#0b1d15',
+            },
+            cranberry: {
+              600: '#b5172c',
+              700: '#9b2226',
+              800: '#78181b',
+            },
+            gold: {
+              300: '#f4d58d',
+              400: '#e9c46a',
+              500: '#d4a373',
+            },
+            cream: '#fdfaf4',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Sanfte Hintergrund-Textur & Scroll-Verhalten */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #fdfaf4;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(155, 34, 38, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 88% 22%, rgba(27, 67, 50, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(233, 196, 106, 0.12) 0%, transparent 50%);
+    }
+
+    /* Canvas für Schnee & Konfetti */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* 3D Flip-Effekt für das Weihnachts-Memory */
+    .memory-card {
+      perspective: 900px;
+    }
+    .memory-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .memory-card.flipped .memory-inner,
+    .memory-card.matched .memory-inner {
+      transform: rotateY(180deg);
+    }
+    .memory-front,
+    .memory-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 0.9rem;
+    }
+    .memory-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Sanftes Einblenden */
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-cranberry-700 selection:text-white">
+
+  <!-- Hinweis für die lokale Nutzung:
+       Lege die drei Bilddateien im selben Ordner wie diese HTML-Datei ab:
+       - Skjermbilde 2026-12-11 113832_2.jpg
+       - Skjermbilde 2026-12-11 113839_2.jpg
+       - Skjermbilde 2026-12-11 113848_2.jpg -->
+
+  <!-- Hintergrund-Canvas für Schneeflocken und Konfetti -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fixierte Status- & Steuerungsleiste -->
+  <header class="sticky top-0 z-30 bg-pine-950/95 backdrop-blur-md text-white border-b border-gold-400/30 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl" aria-hidden="true">🎄</span>
+        <div>
+          <p class="text-xs uppercase tracking-wider text-gold-400 font-semibold">Deutsch · Kultur &amp; Tradition</p>
+          <h1 class="text-sm sm:text-base font-bold leading-tight">Weihnachten im D-A-CH-Raum</h1>
+        </div>
+      </div>
+
+      <!-- Punktestand & Effektschalter -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="bg-pine-800/90 border border-gold-400/40 rounded-full px-3.5 py-1.5 flex items-center gap-2 shadow-inner">
+          <span class="text-gold-400 text-sm">⭐</span>
+          <span class="text-xs sm:text-sm font-semibold">Punkte: <span id="total-score" class="text-gold-300 font-extrabold">0</span> / 23</span>
+        </div>
+
+        <button type="button" id="snow-toggle" aria-pressed="true"
+          class="bg-white/10 hover:bg-white/20 active:scale-95 transition border border-white/25 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full cursor-pointer">
+          ❄️ Schnee: AN
+        </button>
+
+        <button type="button" id="confetti-toggle" aria-pressed="true"
+          class="bg-white/10 hover:bg-white/20 active:scale-95 transition border border-white/25 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full cursor-pointer">
+          🎉 Konfetti: AN
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 py-8 sm:py-12 space-y-14">
+
+    <!-- HERO-BEREICH -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-pine-900 via-pine-800 to-cranberry-800 text-white p-6 sm:p-10 shadow-xl border border-gold-400/30">
+      <div class="max-w-3xl space-y-4">
+        <div class="inline-flex items-center gap-2 bg-white/10 border border-gold-400/40 rounded-full px-3.5 py-1 text-xs sm:text-sm font-medium text-gold-300">
+          <span>🇩🇪 Deutschland</span>
+          <span>•</span>
+          <span>🇦🇹 Österreich</span>
+          <span>•</span>
+          <span>🇨🇭 Schweiz</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Zwischen Krampus, Christkind und Weihnachtsgans
+        </h2>
+        <p class="text-slate-100/90 text-base sm:text-lg leading-relaxed">
+          Wie feiert man eigentlich Weihnachten im deutschsprachigen Raum? Lies zuerst die drei kompakten Info-Karten und teste danach dein Wissen in vier spielerischen Challenges!
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="#lesetext" class="bg-gold-400 hover:bg-gold-300 text-pine-950 font-bold text-sm px-5 py-3 rounded-xl shadow transition">
+            📖 Zu den Infos
+          </a>
+          <a href="#spiele" class="bg-cranberry-700 hover:bg-cranberry-600 border border-white/20 text-white font-bold text-sm px-5 py-3 rounded-xl shadow transition">
+            🎮 Direkt zu den Spielen
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TEIL 1: KOMPAKTER INFORMATIONSTEXT MIT DEN DREI BILDERN             -->
+    <!-- =================================================================== -->
+    <section id="lesetext" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b-2 border-pine-800/15 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-cranberry-700">Teil 1 · Kurz &amp; kompakt</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-pine-950">Drei Highlights der Weihnachtszeit</h3>
+        </div>
+        <p class="text-sm text-slate-600">Tipp: Alle Antworten für die Spiele stecken in diesen drei Karten!</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Karte 1: Krampus & Nikolaus -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-md border border-pine-900/10 flex flex-col hover:-translate-y-1 transition duration-200">
+          <div class="relative aspect-[4/3] bg-pine-950 overflow-hidden group">
+            <span class="absolute top-3 left-3 z-20 bg-pine-950/90 text-gold-400 border border-gold-400 text-xs font-bold px-3 py-1 rounded-full shadow">
+              5. &amp; 6. Dezember
+            </span>
+            <label class="absolute top-3 right-3 z-20 bg-pine-950/80 hover:bg-cranberry-700 text-white/90 hover:text-white border border-white/25 text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer opacity-85 group-hover:opacity-100 transition shadow" title="Bilddatei auswählen">
+              📷 Bild
+              <input type="file" accept="image/*" class="hidden card-img-upload" />
+            </label>
+            <img
+              src="Skjermbilde 2026-12-11 113832_2.jpg"
+              alt="Krampus mit geschnitzter Holzmaske, Hörnern, zotteligem Fell, Kuhglocken und Rute auf einem verschneiten Weihnachtsmarkt"
+              class="card-main-img w-full h-full object-cover relative z-10"
+              onerror="try { this.style.display='none'; const fb = this.closest('.relative')?.querySelector('.card-svg-fallback'); if (fb) fb.classList.remove('hidden'); } catch (e) {}"
+            />
+            <!-- Fallback-Illustration falls lokale Datei nicht geladen werden kann -->
+            <svg viewBox="0 0 400 300" class="card-svg-fallback hidden w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Krampus auf einem verschneiten Weihnachtsmarkt">
+              <defs>
+                <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1e293b" />
+                  <stop offset="100%" stop-color="#475569" />
+                </linearGradient>
+              </defs>
+              <rect width="400" height="300" fill="url(#sky1)" />
+              <polygon points="0,160 90,75 180,160" fill="#334155" />
+              <polygon points="140,160 260,60 390,160" fill="#293548" />
+              <rect y="205" width="400" height="95" fill="#cbd5e1" />
+              <rect x="24" y="105" width="125" height="105" rx="4" fill="#452718" />
+              <polygon points="16,108 86,68 156,108" fill="#f8fafc" />
+              <rect x="42" y="130" width="24" height="28" rx="3" fill="#fde047" />
+              <rect x="102" y="130" width="24" height="28" rx="3" fill="#fde047" />
+              <rect x="275" y="135" width="105" height="75" rx="4" fill="#5c3317" />
+              <polygon points="265,138 327,108 390,138" fill="#f1f5f9" />
+              <rect x="290" y="152" width="75" height="32" rx="3" fill="#fbbf24" />
+              <line x1="175" y1="95" x2="175" y2="210" stroke="#0f172a" stroke-width="5" />
+              <polygon points="165,95 185,95 182,78 168,78" fill="#fef08a" />
+              <ellipse cx="225" cy="180" rx="34" ry="52" fill="#4a2c18" />
+              <rect x="193" y="176" width="64" height="10" rx="3" fill="#1c1917" />
+              <circle cx="206" cy="188" r="8" fill="#d97706" />
+              <circle cx="244" cy="188" r="8" fill="#d97706" />
+              <circle cx="225" cy="122" r="22" fill="#7c2d12" />
+              <path d="M210,104 Q192,72 204,58 Q214,74 216,102" fill="#292524" />
+              <path d="M240,104 Q258,72 246,58 Q236,74 234,102" fill="#292524" />
+              <circle cx="218" cy="118" r="3" fill="#fef08a" />
+              <circle cx="232" cy="118" r="3" fill="#fef08a" />
+              <path d="M216,131 Q225,138 234,131" stroke="#fef2f2" stroke-width="2.5" fill="none" />
+              <line x1="256" y1="165" x2="292" y2="122" stroke="#78350f" stroke-width="3" />
+              <line x1="274" y1="142" x2="305" y2="128" stroke="#78350f" stroke-width="2" />
+              <line x1="270" y1="146" x2="296" y2="110" stroke="#78350f" stroke-width="2" />
+            </svg>
+          </div>
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <h4 class="font-serif text-xl font-bold text-pine-950">1. Krampus &amp; Nikolaus</h4>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                Am <strong>6. Dezember</strong> bringt der freundliche heilige <strong>Nikolaus</strong> Nüsse, Mandarinen und Schokolade. Doch im Alpenraum – vor allem in <strong>Österreich, Bayern und Südtirol</strong> – wird es schon am Abend des <strong>5. Dezembers</strong> wild: Dann ziehen schaurige <strong>Krampusse</strong> durch die Straßen.
+              </p>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                Mit geschnitzten Holzmasken, Hörnern, zotteligem Fell, lauten <strong>Kuhglocken</strong> und einer <strong>Rute</strong> aus Birkenzweigen bilden sie bei <em>Krampusläufen</em> den wilden Kontrast zum Nikolaus.
+              </p>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-950">
+              <strong>Fun-Fact:</strong> In Norddeutschland kennt man statt des Krampus eher seinen ruhigeren Begleiter <em>Knecht Ruprecht</em>.
+            </div>
+          </div>
+        </article>
+
+        <!-- Karte 2: Heiligabend & Christbaum -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-md border border-pine-900/10 flex flex-col hover:-translate-y-1 transition duration-200">
+          <div class="relative aspect-[4/3] bg-pine-950 overflow-hidden group">
+            <span class="absolute top-3 left-3 z-20 bg-pine-950/90 text-gold-400 border border-gold-400 text-xs font-bold px-3 py-1 rounded-full shadow">
+              24. Dezember · Heiligabend
+            </span>
+            <label class="absolute top-3 right-3 z-20 bg-pine-950/80 hover:bg-cranberry-700 text-white/90 hover:text-white border border-white/25 text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer opacity-85 group-hover:opacity-100 transition shadow" title="Bilddatei auswählen">
+              📷 Bild
+              <input type="file" accept="image/*" class="hidden card-img-upload" />
+            </label>
+            <img
+              src="Skjermbilde 2026-12-11 113839_2.jpg"
+              alt="Traditionell geschmückter Christbaum mit echten Kerzen, Strohsternen, Nussknacker, hölzerner Weihnachtspyramide und Geschenken"
+              class="card-main-img w-full h-full object-cover relative z-10"
+              onerror="try { this.style.display='none'; const fb = this.closest('.relative')?.querySelector('.card-svg-fallback'); if (fb) fb.classList.remove('hidden'); } catch (e) {}"
+            />
+            <!-- Fallback-Illustration falls lokale Datei nicht geladen werden kann -->
+            <svg viewBox="0 0 400 300" class="card-svg-fallback hidden w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geschmückter Christbaum mit Weihnachtspyramide und Nussknacker">
+              <rect width="400" height="300" fill="#5c3a21" />
+              <rect y="235" width="400" height="65" fill="#7c4d2b" />
+              <rect x="20" y="38" width="88" height="105" rx="4" fill="#bae6fd" stroke="#3f2305" stroke-width="5" />
+              <line x1="64" y1="38" x2="64" y2="143" stroke="#3f2305" stroke-width="4" />
+              <line x1="20" y1="90" x2="108" y2="90" stroke="#3f2305" stroke-width="4" />
+              <rect x="295" y="105" width="85" height="130" rx="6" fill="#14532d" />
+              <rect x="305" y="75" width="65" height="32" rx="4" fill="#f8fafc" />
+              <ellipse cx="205" cy="245" rx="95" ry="20" fill="#d6d3d1" stroke="#991b1b" stroke-width="3" />
+              <polygon points="205,36 145,112 265,112" fill="#14532d" />
+              <polygon points="205,76 125,166 285,166" fill="#166534" />
+              <polygon points="205,122 105,225 305,225" fill="#15803d" />
+              <polygon points="205,16 210,28 223,28 213,36 217,48 205,40 193,48 197,36 187,28 200,28" fill="#facc15" />
+              <circle cx="182" cy="96" r="6" fill="#dc2626" />
+              <circle cx="230" cy="100" r="6" fill="#fde047" />
+              <circle cx="165" cy="148" r="7" fill="#f8fafc" />
+              <circle cx="242" cy="150" r="7" fill="#dc2626" />
+              <circle cx="145" cy="198" r="7" fill="#fde047" />
+              <circle cx="212" cy="192" r="7" fill="#dc2626" />
+              <circle cx="264" cy="200" r="7" fill="#f8fafc" />
+              <rect x="135" y="222" width="44" height="26" rx="3" fill="#d4a373" />
+              <line x1="157" y1="222" x2="157" y2="248" stroke="#b91c1c" stroke-width="3" />
+              <rect x="186" y="226" width="38" height="22" rx="3" fill="#991b1b" />
+              <line x1="205" y1="226" x2="205" y2="248" stroke="#fde047" stroke-width="3" />
+              <polygon points="248,195 234,244 262,244" fill="#eab308" />
+              <ellipse cx="248" cy="193" rx="22" ry="4" fill="#fef08a" />
+              <rect x="276" y="196" width="16" height="32" rx="2" fill="#dc2626" />
+              <circle cx="284" cy="188" r="8" fill="#fed7aa" />
+              <rect x="277" y="173" width="14" height="10" fill="#1c1917" />
+            </svg>
+          </div>
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <h4 class="font-serif text-xl font-bold text-pine-950">2. Heiligabend, Christbaum &amp; Bescherung</h4>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                Der geschmückte <strong>Christbaum</strong> hat seinen Ursprung im deutschsprachigen Raum. Neben Kugeln und <strong>echten Kerzen</strong> gehören traditionelle <strong>Strohsterne</strong>, hölzerne <strong>Nussknacker</strong> und eine <strong>Weihnachtspyramide</strong> aus dem <em>Erzgebirge</em> dazu, die sich durch Kerzenwärme dreht.
+              </p>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                Anders als in den USA oder Großbritannien findet die <strong>Bescherung</strong> (das Auspacken der Geschenke) schon am Abend des <strong>24. Dezembers</strong> statt – gebracht vom <strong>Christkind</strong> (eher im Süden) oder vom <strong>Weihnachtsmann</strong> (eher im Norden).
+              </p>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-950">
+              <strong>Wichtig:</strong> Am Morgen des 25. Dezembers liegen unter dem Baum also keine neuen Geschenke mehr – alles passiert schon am Vorabend!
+            </div>
+          </div>
+        </article>
+
+        <!-- Karte 3: Weihnachtsessen -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-md border border-pine-900/10 flex flex-col hover:-translate-y-1 transition duration-200">
+          <div class="relative aspect-[4/3] bg-pine-950 overflow-hidden group">
+            <span class="absolute top-3 left-3 z-20 bg-pine-950/90 text-gold-400 border border-gold-400 text-xs font-bold px-3 py-1 rounded-full shadow">
+              24.–26. Dezember · Kulinarik
+            </span>
+            <label class="absolute top-3 right-3 z-20 bg-pine-950/80 hover:bg-cranberry-700 text-white/90 hover:text-white border border-white/25 text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer opacity-85 group-hover:opacity-100 transition shadow" title="Bilddatei auswählen">
+              📷 Bild
+              <input type="file" accept="image/*" class="hidden card-img-upload" />
+            </label>
+            <img
+              src="Skjermbilde 2026-12-11 113848_2.jpg"
+              alt="Festlicher Weihnachtstisch mit gebratener Weihnachtsgans, Kartoffelklößen, Rotkohl, Kerzen und Tannenzweigen"
+              class="card-main-img w-full h-full object-cover relative z-10"
+              onerror="try { this.style.display='none'; const fb = this.closest('.relative')?.querySelector('.card-svg-fallback'); if (fb) fb.classList.remove('hidden'); } catch (e) {}"
+            />
+            <!-- Fallback-Illustration falls lokale Datei nicht geladen werden kann -->
+            <svg viewBox="0 0 400 300" class="card-svg-fallback hidden w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Festlicher Weihnachtstisch mit Weihnachtsgans, Klößen und Rotkohl">
+              <rect width="400" height="300" fill="#78350f" />
+              <line x1="0" y1="85" x2="400" y2="85" stroke="#451a03" stroke-width="3" />
+              <line x1="0" y1="215" x2="400" y2="215" stroke="#451a03" stroke-width="3" />
+              <ellipse cx="205" cy="175" rx="135" ry="72" fill="#f8fafc" stroke="#e2e8f0" stroke-width="4" />
+              <ellipse cx="205" cy="178" rx="112" ry="54" fill="#7c2d12" />
+              <ellipse cx="205" cy="168" rx="68" ry="36" fill="#b45309" />
+              <ellipse cx="195" cy="158" rx="48" ry="20" fill="#d97706" />
+              <path d="M148,155 L122,138 L128,132 L154,148 Z" fill="#fef3c7" />
+              <path d="M262,155 L288,138 L282,132 L256,148 Z" fill="#fef3c7" />
+              <circle cx="132" cy="182" r="16" fill="#fef08a" />
+              <circle cx="155" cy="202" r="16" fill="#fde047" />
+              <circle cx="186" cy="208" r="16" fill="#fef08a" />
+              <circle cx="272" cy="152" r="14" fill="#fde047" />
+              <ellipse cx="268" cy="188" rx="28" ry="18" fill="#701a75" />
+              <circle cx="264" cy="184" r="6" fill="#be123c" />
+              <rect x="195" y="42" width="24" height="38" rx="4" fill="#fef9c3" />
+              <ellipse cx="207" cy="34" rx="4" ry="8" fill="#f59e0b" />
+              <rect x="262" y="28" width="24" height="42" rx="4" fill="#fef9c3" />
+              <ellipse cx="274" cy="20" rx="4" ry="8" fill="#f59e0b" />
+              <circle cx="315" cy="84" r="16" fill="#ea580c" stroke="#fed7aa" stroke-width="2" />
+              <circle cx="52" cy="212" r="16" fill="#ea580c" stroke="#fed7aa" stroke-width="2" />
+              <ellipse cx="362" cy="135" rx="22" ry="28" fill="#7f1d1d" stroke="#e2e8f0" stroke-width="2" />
+            </svg>
+          </div>
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <h4 class="font-serif text-xl font-bold text-pine-950">3. Weihnachtsessen &amp; Feiertage</h4>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                An <strong>Heiligabend (24.12.)</strong> bleibt die Küche oft entspannt: Viele Familien essen <strong>Kartoffelsalat mit Würstchen</strong>, Raclette oder Fondue, damit niemand stundenlang am Herd stehen muss.
+              </p>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                Das große Festmahl folgt am <strong>1. oder 2. Weihnachtsfeiertag (25. &amp; 26.12.)</strong>: Dann kommt traditionell knusprige <strong>Weihnachtsgans</strong> (oder Ente) mit <strong>Kartoffelklößen</strong>, Bratensauce und würzigem <strong>Rotkohl</strong> (im Süden: <em>Blaukraut</em>) auf den Tisch.
+              </p>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-950">
+              <strong>Süßer Abschluss:</strong> Typisch für die Advents- und Weihnachtszeit sind außerdem <em>Christstollen</em>, <em>Lebkuchen</em> und selbstgebackene <em>Plätzchen</em>.
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TEIL 2: INTERAKTIVE SPIELE & AUFGABEN                               -->
+    <!-- =================================================================== -->
+    <section id="spiele" class="space-y-8">
+      <div class="border-b-2 border-pine-800/15 pb-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-cranberry-700">Teil 2 · Interaktive Challenges</span>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-pine-950">Vier Mini-Games zum Weihnachts-Check</h3>
+      </div>
+
+      <!-- SPIEL 1: FAKT ODER FAKE? -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-pine-900/10 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block bg-cranberry-700 text-white text-xs font-bold px-3 py-1 rounded-full mb-1">Spiel 1 · Schnellrunde</span>
+            <h4 class="font-serif text-xl sm:text-2xl font-bold text-pine-950">Fakt oder Fake?</h4>
+          </div>
+          <span class="text-sm font-semibold text-pine-800 bg-pine-800/10 px-3.5 py-1.5 rounded-full">
+            Punkte: <span id="quiz-score">0</span> / 5
+          </span>
+        </div>
+        <p class="text-sm sm:text-base text-slate-600">
+          Klicke bei jeder Aussage auf <strong>„Fakt ✅“</strong> oder <strong>„Fake ❌“</strong> – du bekommst sofort die Auflösung!
+        </p>
+
+        <div id="quiz-container" class="space-y-4"></div>
+      </div>
+
+      <!-- SPIEL 2: KATEGORIEN-SORTIERER -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-pine-900/10 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block bg-pine-800 text-white text-xs font-bold px-3 py-1 rounded-full mb-1">Spiel 2 · Zuordnungs-Challenge</span>
+            <h4 class="font-serif text-xl sm:text-2xl font-bold text-pine-950">Was gehört wohin?</h4>
+          </div>
+          <span class="text-sm font-semibold text-pine-800 bg-pine-800/10 px-3.5 py-1.5 rounded-full">
+            Punkte: <span id="sort-score">0</span> / 6
+          </span>
+        </div>
+        <p class="text-sm sm:text-base text-slate-600">
+          Wähle unten einen Begriff aus (anklicken oder ziehen) und klicke dann auf die passende Kategorie-Box!
+        </p>
+
+        <!-- Begriff-Pool -->
+        <div id="sort-pool" class="flex flex-wrap gap-2.5 p-4 rounded-2xl bg-slate-100 border border-dashed border-slate-300 min-h-[64px]"></div>
+
+        <!-- Drei Ziel-Kategorien -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div data-cat="krampus" class="sort-zone cursor-pointer rounded-2xl border-2 border-amber-700/30 bg-amber-50/70 hover:bg-amber-100/70 p-4 space-y-2.5 transition">
+            <div class="flex items-center justify-between">
+              <h5 class="font-bold text-amber-950">👹 5. &amp; 6. Dezember</h5>
+              <span class="text-xs text-amber-800 font-medium">Hier ablegen</span>
+            </div>
+            <div class="zone-items flex flex-wrap gap-2 min-h-[44px]"></div>
+          </div>
+
+          <div data-cat="baum" class="sort-zone cursor-pointer rounded-2xl border-2 border-pine-800/30 bg-emerald-50/70 hover:bg-emerald-100/70 p-4 space-y-2.5 transition">
+            <div class="flex items-center justify-between">
+              <h5 class="font-bold text-pine-950">🎄 Christbaum &amp; Abend</h5>
+              <span class="text-xs text-pine-800 font-medium">Hier ablegen</span>
+            </div>
+            <div class="zone-items flex flex-wrap gap-2 min-h-[44px]"></div>
+          </div>
+
+          <div data-cat="essen" class="sort-zone cursor-pointer rounded-2xl border-2 border-cranberry-700/30 bg-rose-50/70 hover:bg-rose-100/70 p-4 space-y-2.5 transition">
+            <div class="flex items-center justify-between">
+              <h5 class="font-bold text-cranberry-800">🍗 Festtagsessen</h5>
+              <span class="text-xs text-cranberry-700 font-medium">Hier ablegen</span>
+            </div>
+            <div class="zone-items flex flex-wrap gap-2 min-h-[44px]"></div>
+          </div>
+        </div>
+
+        <p id="sort-feedback" class="text-sm font-medium text-slate-700 min-h-[24px]"></p>
+      </div>
+
+      <!-- SPIEL 3: LÜCKENTEXT-STORY -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-pine-900/10 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block bg-gold-500 text-pine-950 text-xs font-bold px-3 py-1 rounded-full mb-1">Spiel 3 · Lückentext-Story</span>
+            <h4 class="font-serif text-xl sm:text-2xl font-bold text-pine-950">Leos erster Dezember in den Alpen</h4>
+          </div>
+          <span class="text-sm font-semibold text-pine-800 bg-pine-800/10 px-3.5 py-1.5 rounded-full">
+            Punkte: <span id="cloze-score">0</span> / 6
+          </span>
+        </div>
+        <p class="text-sm sm:text-base text-slate-600">
+          Leo macht ein Austauschjahr in Salzburg und erlebt zum ersten Mal Weihnachten im deutschsprachigen Raum. Wähle die 6 passenden Wörter aus!
+        </p>
+
+        <div class="bg-cream border border-pine-900/10 rounded-2xl p-5 sm:p-6 text-base sm:text-lg leading-loose text-slate-800">
+          „Am Abend des <strong>5. Dezembers</strong> habe ich mich ganz schön erschreckt: Plötzlich hörte ich laute
+          <select data-answer="Kuhglocken" class="cloze-select mx-1 px-2.5 py-1 rounded-lg border-2 border-slate-300 bg-white font-semibold text-pine-950 cursor-pointer focus:outline-none focus:border-cranberry-700">
+            <option value="">– auswählen –</option>
+            <option value="Gitarren">Gitarren</option>
+            <option value="Kuhglocken">Kuhglocken</option>
+            <option value="Trompeten">Trompeten</option>
+          </select>
+          und sah schaurige Gestalten mit Holzmasken – einen echten
+          <select data-answer="Krampuslauf" class="cloze-select mx-1 px-2.5 py-1 rounded-lg border-2 border-slate-300 bg-white font-semibold text-pine-950 cursor-pointer focus:outline-none focus:border-cranberry-700">
+            <option value="">– auswählen –</option>
+            <option value="Karneval">Karneval</option>
+            <option value="Krampuslauf">Krampuslauf</option>
+            <option value="Osterfeuer">Osterfeuer</option>
+          </select>!
+          Am <strong>24. Dezember</strong> war es dafür super gemütlich. Abends gab es erst einmal unkompliziert Würstchen mit
+          <select data-answer="Kartoffelsalat" class="cloze-select mx-1 px-2.5 py-1 rounded-lg border-2 border-slate-300 bg-white font-semibold text-pine-950 cursor-pointer focus:outline-none focus:border-cranberry-700">
+            <option value="">– auswählen –</option>
+            <option value="Kartoffelsalat">Kartoffelsalat</option>
+            <option value="Sushi">Sushi</option>
+            <option value="Pfannkuchen">Pfannkuchen</option>
+          </select>,
+          und danach fand sofort die
+          <select data-answer="Bescherung" class="cloze-select mx-1 px-2.5 py-1 rounded-lg border-2 border-slate-300 bg-white font-semibold text-pine-950 cursor-pointer focus:outline-none focus:border-cranberry-700">
+            <option value="">– auswählen –</option>
+            <option value="Bescherung">Bescherung</option>
+            <option value="Einschulung">Einschulung</option>
+            <option value="Silvesterparty">Silvesterparty</option>
+          </select>
+          unter dem Christbaum statt. Auf dem Tisch drehte sich eine hölzerne
+          <select data-answer="Weihnachtspyramide" class="cloze-select mx-1 px-2.5 py-1 rounded-lg border-2 border-slate-300 bg-white font-semibold text-pine-950 cursor-pointer focus:outline-none focus:border-cranberry-700">
+            <option value="">– auswählen –</option>
+            <option value="Windmühle">Windmühle</option>
+            <option value="Weihnachtspyramide">Weihnachtspyramide</option>
+            <option value="Schneekugel">Schneekugel</option>
+          </select>
+          durch die Wärme der Kerzen. Und am 25. Dezember kam das Highlight für meinen Magen: knusprige
+          <select data-answer="Weihnachtsgans" class="cloze-select mx-1 px-2.5 py-1 rounded-lg border-2 border-slate-300 bg-white font-semibold text-pine-950 cursor-pointer focus:outline-none focus:border-cranberry-700">
+            <option value="">– auswählen –</option>
+            <option value="Weihnachtsgans">Weihnachtsgans</option>
+            <option value="Currywurst">Currywurst</option>
+            <option value="Brezel">Brezel</option>
+          </select>
+          mit Klößen und Rotkohl!“
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" id="check-cloze-btn" class="bg-pine-800 hover:bg-pine-900 active:scale-95 transition text-white font-bold text-sm px-5 py-3 rounded-xl shadow cursor-pointer">
+            ✅ Lückentext prüfen
+          </button>
+          <span id="cloze-feedback" class="text-sm font-semibold text-slate-700"></span>
+        </div>
+      </div>
+
+      <!-- SPIEL 4: WEIHNACHTS-MEMORY -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-pine-900/10 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block bg-cranberry-700 text-white text-xs font-bold px-3 py-1 rounded-full mb-1">Spiel 4 · Paare finden</span>
+            <h4 class="font-serif text-xl sm:text-2xl font-bold text-pine-950">Weihnachts-Memory</h4>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-semibold text-slate-600">Züge: <span id="memory-moves">0</span></span>
+            <span class="text-sm font-semibold text-pine-800 bg-pine-800/10 px-3.5 py-1.5 rounded-full">
+              Paare: <span id="memory-score">0</span> / 6
+            </span>
+          </div>
+        </div>
+        <p class="text-sm sm:text-base text-slate-600">
+          Finde die 6 zusammengehörigen Paare aus Begriff und passender Erklärung!
+        </p>
+
+        <div id="memory-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
+      </div>
+
+      <!-- ABSCHLUSS-AUSWERTUNG -->
+      <div class="rounded-3xl bg-gradient-to-r from-pine-900 to-cranberry-800 text-white p-6 sm:p-8 shadow-xl border border-gold-400/40 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 text-center sm:text-left">
+          <p class="text-xs uppercase tracking-widest text-gold-400 font-bold">Gesamtergebnis</p>
+          <h4 id="rank-title" class="font-serif text-2xl sm:text-3xl font-bold">Weihnachts-Entdecker/in</h4>
+          <p id="rank-desc" class="text-sm sm:text-base text-slate-100/90">
+            Löse die Aufgaben oben, um deinen aktuellen Punktestand zu verbessern!
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+          <div class="bg-white/15 border border-gold-400/50 rounded-2xl px-5 py-3 text-center">
+            <div class="text-xs uppercase text-gold-300 font-semibold">Gesamtpunkte</div>
+            <div class="text-2xl font-extrabold text-white"><span id="final-score">0</span> / 23</div>
+          </div>
+          <button type="button" id="reset-all-btn" class="bg-gold-400 hover:bg-gold-300 active:scale-95 transition text-pine-950 font-bold text-sm px-5 py-3.5 rounded-xl shadow cursor-pointer">
+            🔄 Nochmal spielen
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="relative z-10 text-center text-xs text-slate-500 py-8 px-4">
+    Frohe Weihnachten &amp; viel Spaß beim Rätseln! 🎄✨
+  </footer>
+
+  <script>
+    /* ========================================================================
+       0. LOKALE BILD-AUSWAHL FÜR DIE DREI THEMENKARTEN
+       ======================================================================== */
+    document.querySelectorAll('.card-img-upload').forEach((input) => {
+      input.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const cardMedia = input.closest('.relative');
+        const img = cardMedia.querySelector('.card-main-img');
+        const svg = cardMedia.querySelector('.card-svg-fallback');
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          img.src = ev.target.result;
+          img.style.display = 'block';
+          if (svg) svg.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    /* ========================================================================
+       1. PUNKTESTAND & GESAMTAUSWERTUNG
+       ======================================================================== */
+    const state = {
+      quiz: 0,
+      sort: 0,
+      cloze: 0,
+      memory: 0,
+      celebrated: false
+    };
+
+    function updateScores() {
+      const total = state.quiz + state.sort + state.cloze + state.memory;
+      document.getElementById('total-score').textContent = total;
+      document.getElementById('final-score').textContent = total;
+      document.getElementById('quiz-score').textContent = state.quiz;
+      document.getElementById('sort-score').textContent = state.sort;
+      document.getElementById('cloze-score').textContent = state.cloze;
+      document.getElementById('memory-score').textContent = state.memory;
+
+      const rankTitle = document.getElementById('rank-title');
+      const rankDesc = document.getElementById('rank-desc');
+
+      if (total === 23) {
+        rankTitle.textContent = '🏆 D-A-CH-Weihnachts-Profi!';
+        rankDesc.textContent = 'Volle Punktzahl (23/23)! Du kennst dich mit Krampus, Christbaum und Festtagsbraten bestens aus.';
+        if (!state.celebrated) {
+          state.celebrated = true;
+          triggerConfetti();
+        }
+      } else if (total >= 17) {
+        rankTitle.textContent = '🌟 Fast schon Christkind-Niveau!';
+        rankDesc.textContent = 'Starkes Ergebnis! Nur noch ein paar Kleinigkeiten fehlen bis zur vollen Punktzahl.';
+      } else if (total >= 9) {
+        rankTitle.textContent = '🎄 Auf dem besten Weg!';
+        rankDesc.textContent = 'Schon richtig gut – schau dir die Infokarten oben an, falls du noch Punkte holen möchtest.';
+      } else {
+        rankTitle.textContent = '❄️ Weihnachts-Entdecker/in';
+        rankDesc.textContent = 'Starte die vier Mini-Games oben und sammle bis zu 23 Punkte!';
+      }
+    }
+
+    /* ========================================================================
+       2. SCHNEEFALL & KONFETTI (Canvas)
+       ======================================================================== */
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let snowActive = true;
+    let confettiActive = true;
+    let flakes = [];
+    let confetti = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function initSnow() {
+      flakes = [];
+      const count = Math.min(75, Math.floor(window.innerWidth / 18));
+      for (let i = 0; i < count; i++) {
+        flakes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.6 + 1.2,
+          speedY: Math.random() * 0.9 + 0.35,
+          drift: Math.random() * 0.6 - 0.3,
+          alpha: Math.random() * 0.55 + 0.25
+        });
+      }
+    }
+
+    function triggerConfetti() {
+      if (!confettiActive) return;
+      const palette = ['#e9c46a', '#9b2226', '#1b4332', '#ffffff', '#d4a373'];
+      for (let i = 0; i < 90; i++) {
+        confetti.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.35,
+          vx: (Math.random() - 0.5) * 9,
+          vy: -Math.random() * 8 - 2,
+          size: Math.random() * 7 + 4,
+          color: palette[i % palette.length],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.2
+        });
+      }
+    }
+
+    function renderLoop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (snowActive) {
+        for (const f of flakes) {
+          f.y += f.speedY;
+          f.x += f.drift;
+          if (f.y > canvas.height) {
+            f.y = -6;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width) f.x = 0;
+          if (f.x < 0) f.x = canvas.width;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+          ctx.fill();
+        }
+      }
+
+      if (confettiActive && confetti.length > 0) {
+        confetti = confetti.filter((c) => c.y < canvas.height + 20);
+        for (const c of confetti) {
+          c.x += c.vx;
+          c.y += c.vy;
+          c.vy += 0.22;
+          c.rot += c.vRot;
+
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
+          ctx.restore();
+        }
+      }
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    const snowToggle = document.getElementById('snow-toggle');
+    snowToggle.addEventListener('click', () => {
+      snowActive = !snowActive;
+      snowToggle.textContent = snowActive ? '❄️ Schnee: AN' : '❄️ Schnee: AUS';
+      snowToggle.setAttribute('aria-pressed', String(snowActive));
+    });
+
+    const confettiToggle = document.getElementById('confetti-toggle');
+    confettiToggle.addEventListener('click', () => {
+      confettiActive = !confettiActive;
+      if (!confettiActive) confetti = [];
+      confettiToggle.textContent = confettiActive ? '🎉 Konfetti: AN' : '🎉 Konfetti: AUS';
+      confettiToggle.setAttribute('aria-pressed', String(confettiActive));
+    });
+
+    /* ========================================================================
+       3. SPIEL 1: FAKT ODER FAKE?
+       ======================================================================== */
+    const quizData = [
+      {
+        statement: 'Im Alpenraum ziehen schaurige Krampusse schon am Abend des 5. Dezembers durch die Straßen.',
+        isFact: true,
+        explanation: 'Richtig! Der 5. Dezember ist der Krampustag – einen Tag vor dem Nikolaus am 6. Dezember.'
+      },
+      {
+        statement: 'In Deutschland packt man die Geschenke traditionell erst am Morgen des 25. Dezembers aus.',
+        isFact: false,
+        explanation: 'Fake! Die Bescherung findet schon am Abend des 24. Dezembers (Heiligabend) statt.'
+      },
+      {
+        statement: 'Eine Weihnachtspyramide aus dem Erzgebirge wird durch die aufsteigende Wärme von Kerzen angetrieben.',
+        isFact: true,
+        explanation: 'Richtig! Die warme Luft der Kerzen bewegt das Flügelrad oben an der Pyramide.'
+      },
+      {
+        statement: 'An Heiligabend stehen Familien in Deutschland meistens acht Stunden in der Küche, um eine Gans zu braten.',
+        isFact: false,
+        explanation: 'Fake! Am 24.12. gibt es oft Würstchen mit Kartoffelsalat – die Gans folgt am 1. oder 2. Feiertag.'
+      },
+      {
+        statement: 'In Süddeutschland und Österreich nennt man Rotkohl oft „Blaukraut“.',
+        isFact: true,
+        explanation: 'Richtig! Je nach Zubereitung mit Essig oder Natron färbt sich der Kohl eher rötlich oder bläulich.'
+      }
+    ];
+
+    function buildQuiz() {
+      state.quiz = 0;
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+
+      quizData.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-slate-200 bg-cream/70 p-4 sm:p-5 space-y-3';
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="font-medium text-slate-900 text-sm sm:text-base">
+              <span class="font-bold text-cranberry-700 mr-1.5">${idx + 1}.</span>${item.statement}
+            </p>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-choice="true" class="quiz-btn bg-white hover:bg-emerald-50 border-2 border-emerald-700/40 text-emerald-900 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition cursor-pointer">
+                Fakt ✅
+              </button>
+              <button type="button" data-choice="false" class="quiz-btn bg-white hover:bg-rose-50 border-2 border-cranberry-700/40 text-cranberry-800 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition cursor-pointer">
+                Fake ❌
+              </button>
+            </div>
+          </div>
+          <p class="quiz-fb hidden text-xs sm:text-sm font-medium rounded-xl px-3.5 py-2.5"></p>
+        `;
+
+        const buttons = card.querySelectorAll('.quiz-btn');
+        const fb = card.querySelector('.quiz-fb');
+
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (card.dataset.answered === 'true') return;
+            card.dataset.answered = 'true';
+
+            const userChoice = btn.dataset.choice === 'true';
+            const correct = userChoice === item.isFact;
+
+            buttons.forEach((b) => {
+              b.disabled = true;
+              b.classList.add('opacity-60', 'cursor-default');
+            });
+            btn.classList.remove('opacity-60');
+
+            fb.classList.remove('hidden');
+            if (correct) {
+              state.quiz += 1;
+              btn.classList.add('ring-2', 'ring-emerald-600', 'bg-emerald-100');
+              fb.className = 'quiz-fb text-xs sm:text-sm font-medium rounded-xl px-3.5 py-2.5 bg-emerald-100 text-emerald-950 animate-pop';
+              fb.textContent = '🎉 ' + item.explanation;
+            } else {
+              btn.classList.add('ring-2', 'ring-rose-600', 'bg-rose-100');
+              fb.className = 'quiz-fb text-xs sm:text-sm font-medium rounded-xl px-3.5 py-2.5 bg-rose-100 text-rose-950 animate-pop';
+              fb.textContent = '💡 Nicht ganz: ' + item.explanation;
+            }
+            updateScores();
+          });
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    /* ========================================================================
+       4. SPIEL 2: KATEGORIEN-SORTIERER (Klick & Drag-and-Drop)
+       ======================================================================== */
+    const sortItems = [
+      { id: 's1', label: '🔔 Kuhglocken & Rute', cat: 'krampus' },
+      { id: 's2', label: '⭐ Strohsterne', cat: 'baum' },
+      { id: 's3', label: '🥟 Kartoffelklöße', cat: 'essen' },
+      { id: 's4', label: '🎭 Holzmaske mit Hörnern', cat: 'krampus' },
+      { id: 's5', label: '🕯️ Weihnachtspyramide', cat: 'baum' },
+      { id: 's6', label: '🥬 Rotkohl / Blaukraut', cat: 'essen' }
+    ];
+
+    let selectedChipId = null;
+
+    function buildSortGame() {
+      state.sort = 0;
+      selectedChipId = null;
+      const pool = document.getElementById('sort-pool');
+      const feedback = document.getElementById('sort-feedback');
+      pool.innerHTML = '';
+      feedback.textContent = '';
+
+      document.querySelectorAll('.zone-items').forEach((z) => (z.innerHTML = ''));
+
+      const shuffled = [...sortItems].sort(() => Math.random() - 0.5);
+      shuffled.forEach((item) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.id = item.id;
+        chip.draggable = true;
+        chip.dataset.cat = item.cat;
+        chip.textContent = item.label;
+        chip.className = 'sort-chip bg-white hover:bg-gold-300/40 border-2 border-pine-900/20 text-pine-950 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer';
+
+        chip.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (chip.dataset.locked === 'true') return;
+          document.querySelectorAll('.sort-chip').forEach((c) => c.classList.remove('ring-2', 'ring-cranberry-700', 'bg-gold-300/50'));
+          selectedChipId = item.id;
+          chip.classList.add('ring-2', 'ring-cranberry-700', 'bg-gold-300/50');
+          feedback.textContent = `Ausgewählt: „${item.label}“ – klicke jetzt auf eine der drei Kategorien.`;
+        });
+
+        chip.addEventListener('dragstart', (e) => {
+          if (chip.dataset.locked === 'true') {
+            e.preventDefault();
+            return;
+          }
+          selectedChipId = item.id;
+          e.dataTransfer.setData('text/plain', item.id);
+        });
+
+        pool.appendChild(chip);
+      });
+    }
+
+    function placeChipInZone(zone) {
+      if (!selectedChipId) return;
+      const chip = document.getElementById(selectedChipId);
+      if (!chip || chip.dataset.locked === 'true') return;
+
+      const feedback = document.getElementById('sort-feedback');
+      const targetCat = zone.dataset.cat;
+
+      if (chip.dataset.cat === targetCat) {
+        chip.dataset.locked = 'true';
+        chip.draggable = false;
+        chip.className = 'bg-emerald-700 text-white font-semibold text-xs sm:text-sm px-3 py-1.5 rounded-xl shadow animate-pop';
+        zone.querySelector('.zone-items').appendChild(chip);
+        selectedChipId = null;
+        state.sort += 1;
+        feedback.textContent = state.sort === 6
+          ? '🎉 Perfekt! Alle sechs Begriffe sind richtig zugeordnet!'
+          : '✅ Passt genau! Wähle den nächsten Begriff.';
+        updateScores();
+      } else {
+        feedback.textContent = '❌ Passt noch nicht ganz in diese Kategorie – probiere eine andere Box!';
+      }
+    }
+
+    document.querySelectorAll('.sort-zone').forEach((zone) => {
+      zone.addEventListener('click', () => placeChipInZone(zone));
+      zone.addEventListener('dragover', (e) => e.preventDefault());
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const id = e.dataTransfer.getData('text/plain');
+        if (id) selectedChipId = id;
+        placeChipInZone(zone);
+      });
+    });
+
+    /* ========================================================================
+       5. SPIEL 3: LÜCKENTEXT-STORY
+       ======================================================================== */
+    document.getElementById('check-cloze-btn').addEventListener('click', () => {
+      const selects = document.querySelectorAll('.cloze-select');
+      let correctCount = 0;
+
+      selects.forEach((sel) => {
+        sel.classList.remove('border-slate-300', 'border-emerald-600', 'bg-emerald-50', 'border-rose-600', 'bg-rose-50');
+        if (sel.value === sel.dataset.answer) {
+          correctCount += 1;
+          sel.classList.add('border-emerald-600', 'bg-emerald-50');
+        } else {
+          sel.classList.add('border-rose-600', 'bg-rose-50');
+        }
+      });
+
+      state.cloze = correctCount;
+      const fb = document.getElementById('cloze-feedback');
+      fb.textContent = correctCount === 6
+        ? '🎉 Super! Alle 6 Lücken in Leos Story stimmen!'
+        : `${correctCount} von 6 Lücken sind richtig – die rot markierten kannst du noch ändern.`;
+      updateScores();
+    });
+
+    /* ========================================================================
+       6. SPIEL 4: WEIHNACHTS-MEMORY
+       ======================================================================== */
+    const memoryPairs = [
+      { pairId: 1, text: '👹 Krampus' },
+      { pairId: 1, text: 'Begleiter am 5. Dezember im Alpenraum' },
+      { pairId: 2, text: '🎁 Bescherung' },
+      { pairId: 2, text: 'Geschenke auspacken am 24. Dezember' },
+      { pairId: 3, text: '🕯️ Weihnachtspyramide' },
+      { pairId: 3, text: 'Holzkunst aus dem Erzgebirge' },
+      { pairId: 4, text: '🌭 Heiligabend-Klassiker' },
+      { pairId: 4, text: 'Würstchen mit Kartoffelsalat' },
+      { pairId: 5, text: '🍗 1. & 2. Feiertag' },
+      { pairId: 5, text: 'Weihnachtsgans mit Klößen & Rotkohl' },
+      { pairId: 6, text: '👼 Christkind' },
+      { pairId: 6, text: 'Bringt im Süden die Geschenke' }
+    ];
+
+    let flippedCards = [];
+    let lockBoard = false;
+    let moves = 0;
+
+    function buildMemory() {
+      state.memory = 0;
+      flippedCards = [];
+      lockBoard = false;
+      moves = 0;
+      document.getElementById('memory-moves').textContent = '0';
+
+      const grid = document.getElementById('memory-grid');
+      grid.innerHTML = '';
+
+      const deck = [...memoryPairs].sort(() => Math.random() - 0.5);
+      deck.forEach((entry) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.dataset.pairId = String(entry.pairId);
+        card.className = 'memory-card h-28 sm:h-32 w-full text-left cursor-pointer focus:outline-none';
+        card.innerHTML = `
+          <div class="memory-inner">
+            <div class="memory-front bg-gradient-to-br from-pine-800 to-pine-950 border-2 border-gold-400/50 flex flex-col items-center justify-center text-gold-300 shadow-md">
+              <span class="text-2xl sm:text-3xl">🎄</span>
+              <span class="text-[11px] uppercase tracking-wider font-bold mt-1 text-white/80">Aufdecken</span>
+            </div>
+            <div class="memory-back bg-cream border-2 border-cranberry-700/40 p-3 flex items-center justify-center text-center shadow-md">
+              <span class="text-xs sm:text-sm font-bold text-pine-950 leading-snug">${entry.text}</span>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          if (lockBoard || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+          card.classList.add('flipped');
+          flippedCards.push(card);
+
+          if (flippedCards.length === 2) {
+            moves += 1;
+            document.getElementById('memory-moves').textContent = String(moves);
+            lockBoard = true;
+
+            const [first, second] = flippedCards;
+            if (first.dataset.pairId === second.dataset.pairId) {
+              first.classList.add('matched');
+              second.classList.add('matched');
+              first.querySelector('.memory-back').classList.add('bg-emerald-100', 'border-emerald-600');
+              second.querySelector('.memory-back').classList.add('bg-emerald-100', 'border-emerald-600');
+              flippedCards = [];
+              lockBoard = false;
+              state.memory += 1;
+              updateScores();
+            } else {
+              setTimeout(() => {
+                first.classList.remove('flipped');
+                second.classList.remove('flipped');
+                flippedCards = [];
+                lockBoard = false;
+              }, 950);
+            }
+          }
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    /* ========================================================================
+       7. KOMPLETTES ZURÜCKSETZEN & START
+       ======================================================================== */
+    document.getElementById('reset-all-btn').addEventListener('click', () => {
+      state.celebrated = false;
+      buildQuiz();
+      buildSortGame();
+      document.querySelectorAll('.cloze-select').forEach((sel) => {
+        sel.value = '';
+        sel.className = 'cloze-select mx-1 px-2.5 py-1 rounded-lg border-2 border-slate-300 bg-white font-semibold text-pine-950 cursor-pointer focus:outline-none focus:border-cranberry-700';
+      });
+      document.getElementById('cloze-feedback').textContent = '';
+      state.cloze = 0;
+      buildMemory();
+      updateScores();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('load', () => {
+      initSnow();
+      renderLoop();
+      buildQuiz();
+      buildSortGame();
+      buildMemory();
+      updateScores();
+    });
+  </script>
+</body>
+</html>
