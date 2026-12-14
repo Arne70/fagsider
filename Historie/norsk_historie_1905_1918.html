@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="nn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noregs historie ca. 1905–1918 – Historie Vg3</title>
+    <!-- Eksterne bibliotek for klient-side eksport til Word (.docx) og PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --primary-light: #334155;
+            --accent: #b91c1c;
+            --accent-hover: #991b1b;
+            --gold: #b45309;
+            --gold-bg: #fef3c7;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --error: #b91c1c;
+            --error-bg: #fee2e2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+        }
+
+        /* Header & Navigasjon */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #450a0a 100%);
+            color: #ffffff;
+            padding: 3rem 1.5rem 2.5rem;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .container {
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #f8fafc;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        header h1 {
+            font-size: 2.3rem;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+            font-weight: 800;
+        }
+
+        header p.subtitle {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            max-width: 780px;
+            margin-bottom: 1.5rem;
+        }
+
+        .source-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .source-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #ffffff;
+            color: var(--primary);
+            text-decoration: none;
+            padding: 0.55rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: transform 0.15s, box-shadow 0.15s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .source-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            color: var(--accent);
+        }
+
+        nav.sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        nav.sticky-nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        nav.sticky-nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: color 0.15s;
+        }
+
+        nav.sticky-nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hovudinnhald */
+        main {
+            padding: 2.5rem 1.5rem 4rem;
+        }
+
+        section {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header {
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--accent);
+            padding-left: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.75rem;
+            color: var(--primary);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Introboks */
+        .concept-banner {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .concept-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .concept-box.deep {
+            border-top: 4px solid var(--primary);
+        }
+
+        .concept-box.trigger {
+            border-top: 4px solid var(--accent);
+        }
+
+        .concept-box h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Artikkelkort */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .article-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.6rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .article-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .card-tag {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.4rem;
+        }
+
+        .article-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        .article-card p {
+            font-size: 0.96rem;
+            color: var(--text-main);
+            margin-bottom: 0.9rem;
+        }
+
+        .article-card ul {
+            margin-left: 1.2rem;
+            margin-bottom: 1rem;
+            font-size: 0.93rem;
+            color: var(--text-muted);
+        }
+
+        .article-card ul li {
+            margin-bottom: 0.35rem;
+        }
+
+        .card-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 0.85rem;
+            margin-top: 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            font-size: 0.84rem;
+        }
+
+        .card-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            background: #f1f5f9;
+            padding: 0.3rem 0.65rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .card-footer a:hover {
+            background: #e2e8f0;
+            color: var(--accent);
+        }
+
+        /* Lokale døme-panel */
+        .trigger-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 6px solid var(--accent);
+            border-radius: 12px;
+            padding: 1.8rem;
+            margin-top: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .domino-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.9rem;
+            margin: 1.25rem 0;
+        }
+
+        .domino-item {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.95rem;
+        }
+
+        .domino-date {
+            font-weight: 800;
+            color: var(--accent);
+            font-size: 0.92rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Interaktive spel */
+        .game-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .game-box h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.4rem;
+            color: var(--primary);
+        }
+
+        .game-desc {
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            font-size: 0.96rem;
+        }
+
+        /* Spel 1: Koble omgrep */
+        .match-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (max-width: 680px) {
+            .match-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .match-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .match-btn {
+            text-align: left;
+            padding: 0.85rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: #ffffff;
+            cursor: pointer;
+            font-size: 0.93rem;
+            font-family: inherit;
+            color: var(--text-main);
+            transition: all 0.15s;
+        }
+
+        .match-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f8fafc;
+        }
+
+        .match-btn.selected {
+            border-color: var(--gold);
+            background: var(--gold-bg);
+            font-weight: 600;
+        }
+
+        .match-btn.matched {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: #14532d;
+            cursor: default;
+            font-weight: 600;
+        }
+
+        .match-btn.wrong {
+            border-color: var(--error);
+            background: var(--error-bg);
+        }
+
+        /* Spel 2: Kronologi */
+        .chrono-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .chrono-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.85rem 1rem;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .chrono-controls {
+            display: flex;
+            gap: 0.35rem;
+        }
+
+        .btn-small {
+            padding: 0.35rem 0.65rem;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .btn-small:hover {
+            background: #e2e8f0;
+        }
+
+        /* Spel 3: Quiz */
+        .quiz-question {
+            margin-bottom: 1.4rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .quiz-question p.q-title {
+            font-weight: 700;
+            margin-bottom: 0.65rem;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.65rem 0.9rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            background: #ffffff;
+        }
+
+        .quiz-option:hover {
+            background: #f8fafc;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 0.7rem 1.35rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+        }
+
+        .feedback-msg {
+            margin-top: 0.9rem;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback-msg.show {
+            display: block;
+        }
+
+        .feedback-msg.ok {
+            background: var(--success-bg);
+            color: #14532d;
+            border: 1px solid #86efac;
+        }
+
+        .feedback-msg.err {
+            background: var(--error-bg);
+            color: #7f1d1d;
+            border: 1px solid #fca5a5;
+        }
+
+        /* Skriveoppgåver og opplasting/eksport */
+        .tasks-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .student-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .input-group input, .task-item textarea {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.96rem;
+        }
+
+        .input-group input:focus, .task-item textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 41, 59, 0.12);
+        }
+
+        .task-item {
+            margin-bottom: 1.75rem;
+        }
+
+        .task-item h4 {
+            font-size: 1.08rem;
+            color: var(--primary);
+            margin-bottom: 0.35rem;
+        }
+
+        .task-hint {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 0.6rem;
+        }
+
+        .task-item textarea {
+            min-height: 115px;
+            resize: vertical;
+        }
+
+        /* Opplasting og nedlasting av Word / PDF nederst */
+        .submission-zone {
+            margin-top: 2rem;
+            padding: 1.75rem;
+            background: #f1f5f9;
+            border: 2px dashed #94a3b8;
+            border-radius: 12px;
+        }
+
+        .submission-zone h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 1.25rem;
+        }
+
+        .file-upload-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--accent);
+            color: #ffffff;
+            padding: 0.8rem 1.4rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s;
+            box-shadow: 0 2px 5px rgba(185, 28, 28, 0.25);
+        }
+
+        .file-upload-label:hover {
+            background-color: var(--accent-hover);
+        }
+
+        #fileUploadInput {
+            display: none;
+        }
+
+        .uploaded-file-card {
+            margin-top: 1rem;
+            padding: 1rem 1.2rem;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 5px solid var(--success);
+            border-radius: 8px;
+            display: none;
+        }
+
+        footer {
+            background: var(--primary);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <span class="badge">Historie Vg3 · Norsk historie 1905–1918</span>
+        <h1>Den nye arbeidsdagen og Noreg under den første verdskrigen (ca. 1905–1918)</h1>
+        <p class="subtitle">
+            Frå unionsoppløysinga og den kraftkrevjande storindustrien i Sauda til dyrtid, klassekamp, bondeprotestar
+            og krigskonjunkturar i skipsfarten i Haugesund og hermetikkindustrien rundt Stavanger.
+        </p>
+        <div class="source-links">
+            <a class="source-btn" href="https://snl.no/Norges_historie_fra_1905_til_1939" target="_blank" rel="noopener noreferrer">
+                📖 SNL: Norges historie fra 1905 til 1939
+            </a>
+            <a class="source-btn" href="https://snl.no/Sauda_Smelteverk" target="_blank" rel="noopener noreferrer">
+                🏭 SNL: Sauda Smelteverk
+            </a>
+        </div>
+    </div>
+</header>
+
+<nav class="sticky-nav">
+    <ul>
+        <li><a href="#oversikt">1. Hovudlinjer</a></li>
+        <li><a href="#arbeidsdagen">2. Den nye arbeidsdagen</a></li>
+        <li><a href="#verdskrigen">3. Noreg 1914–1918</a></li>
+        <li><a href="#rogaland">4. Rogaland i endring</a></li>
+        <li><a href="#spel">5. Interaktive spel</a></li>
+        <li><a href="#oppgaver">6. Oppgåver &amp; Innlevering</a></li>
+    </ul>
+</nav>
+
+<main class="container">
+
+    <!-- SEKSJON 1: OVERSIKT -->
+    <section id="oversikt">
+        <div class="section-header">
+            <h2>Eit nytt Noreg mellom fossekraft og verdskrig</h2>
+            <p>Åra mellom 1905 og 1918 var prega av rask industrialisering, strid om naturressursane og sterke sosiale spenningar under verdskrigen.</p>
+        </div>
+
+        <div class="concept-banner">
+            <div class="concept-box deep">
+                <h3>⚡ «Den nye arbeidsdagen» (ca. 1905–1914)</h3>
+                <p>
+                    Etter unionsoppløysinga i 1905 skulle nasjonen byggjast gjennom økonomisk modernisering. Med
+                    <strong>fossar og vasskraft</strong> som «kvitt kol» vaks det fram ein ny elektrokjemisk og
+                    elektrometallurgisk storindustri – mellom anna i <strong>Sauda</strong> – driven fram av utanlandsk kapital og nye lovverk.
+                </p>
+            </div>
+            <div class="concept-box trigger">
+                <h3>🚢 Nøytral alliert og dyrtid (1914–1918)</h3>
+                <p>
+                    Under den første verdskrigen var Noreg formelt nøytralt, men tett knytt til Storbritannia. Krigen skapte
+                    <strong>jobbetid og gullalder</strong> for skipsfart (Haugesund) og hermetikkindustri (Stavanger), men samstundes
+                    <strong>varemangel, dyrtid, bondeprotestar og radikalisert klassekamp</strong>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKSJON 2: DEN NYE ARBEIDSDAGEN -->
+    <section id="arbeidsdagen">
+        <div class="section-header">
+            <h2>Del 1: «Den nye arbeidsdagen» – Kraft og storindustri</h2>
+            <p>Korleis gjorde vasskrafta Noreg til eit moderne industriland i tiåra etter 1905?</p>
+        </div>
+
+        <div class="articles-grid">
+
+            <!-- 1. Den nye storindustrien -->
+            <article class="article-card">
+                <div>
+                    <div class="card-tag">Industrialisering · «Kvitt kol»</div>
+                    <h3>Energieffektiv og kraftkrevjande storindustri</h3>
+                    <p>
+                        Den andre industrielle revolusjonen i Noreg bygde på <strong>billig vasskraft</strong> og
+                        <strong>utanlandske kapitalinvesteringar</strong>. Noreg hadde ikkje kol, men enorme fossefall som kunne produsera elektrisk straum.
+                    </p>
+                    <ul>
+                        <li><strong>Nye bransjar:</strong> Elektrokjemisk og elektrometallurgisk industri produserte kunstgjødsel (<em>Norgesalpeter</em>), kalsiumkarbid, aluminium, nikkel og ferrolegeringar.</li>
+                        <li><strong>Nye industristader:</strong> Einsidige industristader vaks raskt fram ved fjordane, som Rjukan, Notodden, Odda, Eydehavn og <strong>Sauda</strong>.</li>
+                        <li><strong>Selskap:</strong> Storbedrifter som Norsk Hydro og Elektrokemisk (Elkem) vart etablerte.</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="https://snl.no/Norges_historie_fra_1905_til_1939#Den_nye_arbeidsdagen" target="_blank" rel="noopener">SNL: Den nye arbeidsdagen ↗</a>
+                </div>
+            </article>
+
+            <!-- 2. Sauda og kraftverket i Hellandsbygd (Sauda I) -->
+            <article class="article-card">
+                <div>
+                    <div class="card-tag">Lokalt døme · Indre Ryfylke</div>
+                    <h3>Sauda Smelteverk og kraftverket Sauda I i Hellandsbygd</h3>
+                    <p>
+                        <strong>Sauda</strong> er eit kroneksempel på korleis fossefall og isfri fjord skapte moderne storindustri i Rogaland.
+                    </p>
+                    <ul>
+                        <li><strong>Kraftutbygginga i Hellandsbygd:</strong> Kraftutbygginga i Saudavassdraget la grunnlaget for industrireisinga. Kraftverket <strong>Sauda I i Hellandsbygd</strong> (sett i drift i 1919) utnytta fallet frå Dalvatn og gav enorme mengder stabil elektrisk kraft.</li>
+                        <li><strong>Karbidproduksjon i krigsåra (1913–1923):</strong> Sauda Smelteverk vart grunnlagt i 1913 av det amerikanske konsernet <em>Union Carbide Corporation</em> under namnet <em>Electric Furnace Products Company</em>. Produksjonen kom i gang i 1916, og fram til 1923 produserte verket <strong>kalsiumkarbid</strong> – ei etterspurd vare under den første verdskrigen (før anlegget vart ombygd til ferrolegeringar i 1923 etter at etterspurnaden etter karbid fall).</li>
+                        <li><strong>Ny samfunnsstruktur:</strong> Eit tradisjonelt bygdesamfunn vart på få år omdanna til eit moderne industrisamfunn med innflytta anleggsarbeidarar («rallarar») og industriarbeidarar.</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="https://snl.no/Sauda_Smelteverk" target="_blank" rel="noopener">SNL: Sauda Smelteverk ↗</a>
+                    <a href="https://snl.no/Norges_historie_fra_1905_til_1939#Industri" target="_blank" rel="noopener">SNL: Industriutbygginga ↗</a>
+                </div>
+            </article>
+
+            <!-- 3. Konsesjonslover og arbeidsliv -->
+            <article class="article-card">
+                <div>
+                    <div class="card-tag">Politikk &amp; Arbeidsliv</div>
+                    <h3>Konsesjonslover, heimfallsrett og fagorganisering</h3>
+                    <p>
+                        Utanlandsk oppkjøp av norske fossefall vekte uro for nasjonal sjølvråderett. Dette førte til eit politisk veiskilje i 1909.
+                    </p>
+                    <ul>
+                        <li><strong>Konsesjonslovene og heimfallsretten:</strong> Både utanlandske og norske selskap måtte søkja staten om løyve (<em>konsesjon</em>) for å kjøpa fossefall. Etter 60–80 år skulle kraftverka tilfalla staten vederlagsfritt (<em>heimfallsrett</em>).</li>
+                        <li><strong>Organisert arbeidsliv:</strong> Veksten i industrien gav sterk framgang for LO og NAF, med den første landsomfattande tariffavtalen i 1907.</li>
+                        <li><strong>Sosiallovgiving:</strong> Venstre, med Johan Castberg i spissen, innførte sjuketrygd, fabrikktilsynslov og dei castbergske barnelovene.</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="https://snl.no/Norges_historie_fra_1905_til_1939#Konsesjonslovgivning_og_hjemfallsrett" target="_blank" rel="noopener">SNL: Konsesjonslovene ↗</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- SEKSJON 3: NOREG UNDER DEN FØRSTE VERDSKRIGEN -->
+    <section id="verdskrigen">
+        <div class="section-header">
+            <h2>Del 2: Noreg under den første verdskrigen (1914–1918)</h2>
+            <p>Sosiale tilhøve, dyrtid, klassekamp, bondeprotestar og krigsboom i eksportnæringane.</p>
+        </div>
+
+        <div class="articles-grid">
+
+            <!-- 4. Dyrtid og sosiale tilhøve -->
+            <article class="article-card">
+                <div>
+                    <div class="card-tag">Sosiale tilhøve · Krisepolitikk</div>
+                    <h3>«Dyrtid», rasjonering og statleg styring</h3>
+                    <p>
+                        Sjølv om Noreg stod utanfor krigshandlingane, førte handelsblokadar og ubåtkrig til alvorleg varemangel og kraftig prisstiging – kalla <strong>dyrtid</strong>.
+                    </p>
+                    <ul>
+                        <li><strong>Fallande realløn:</strong> Prisane på mat, kol og klede steig mykje raskare enn lønningane til vanlege arbeidarar og funksjonærar.</li>
+                        <li><strong>Statlege inngrep:</strong> Staten greip inn med maksimalprisar, eksportforbod, husleigeregulering, statsmonopol på korn og sukker, og til slutt <strong>rasjoneringskort</strong> på brød, mjøl og sukker.</li>
+                        <li><strong>«Jobbetid»:</strong> Medan vanlege folk sleit med dyrtida, tente skipsreiarar og spekulantar formuar på aksjar og krigsfrakt, noko som skapte djupe sosiale motsetningar.</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="https://snl.no/Norges_historie_fra_1905_til_1939#Skipsfart,_import_og_eksport" target="_blank" rel="noopener">SNL: Dyrtid og regulering ↗</a>
+                </div>
+            </article>
+
+            <!-- 5. Klassekamp og radikalisering -->
+            <article class="article-card">
+                <div>
+                    <div class="card-tag">Arbeidarrørsla · Konflikt</div>
+                    <h3>Klassekamp og radikalisering av Arbeidarpartiet</h3>
+                    <p>
+                        Kontrasten mellom nyrike jobbetidsmillionærar og svoltne arbeidarar førte til kraftig sosial uro og politisk radikalisering.
+                    </p>
+                    <ul>
+                        <li><strong>Dyrtidsdemonstrasjonar:</strong> I 1917 gjekk hundretusenvis av arbeidarar ut i gatene over heile landet i protest mot matmangel og høge prisar.</li>
+                        <li><strong>Rådsrørsle og revolusjonsfrykt:</strong> Inspirert av den russiske revolusjonen i 1917 vart det danna arbeidar- og soldatråd fleire stader i Noreg.</li>
+                        <li><strong>Ny leiing i Arbeidarpartiet (1918):</strong> Den revolusjonære fløya med Martin Tranmæl og Kyrre Grepp tok over leiinga i Arbeidarpartiet på landsmøtet i 1918.</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="https://snl.no/Norges_historie_fra_1905_til_1939#Radikalisering_av_Arbeiderpartiet" target="_blank" rel="noopener">SNL: Radikalisering ↗</a>
+                </div>
+            </article>
+
+            <!-- 6. Bondeprotestar og tvangsdyrking -->
+            <article class="article-card">
+                <div>
+                    <div class="card-tag">Bygd mot by · Jordbruk</div>
+                    <h3>Bondeprotestar og motsetningar mellom by og land</h3>
+                    <p>
+                        Også blant bøndene voks misnøya under krigen, noko som la grunnlaget for ei eiga politisk bondereising.
+                    </p>
+                    <ul>
+                        <li><strong>Maksimalprisar og tvangsdyrking:</strong> Staten påla bøndene å dyrka meir korn og poteter, samstundes som styresmaktene sette maksimalprisar på jordbruksvarer og la ned eksportforbod.</li>
+                        <li><strong>Urettferdig byrdefordeling:</strong> Mange bønder meinte dei vart tvinga til å selja varene sine billig til bybefolkninga medan utgiftene til kunstgjødsel, kraftfôr og reiskapar steig kraftig.</li>
+                        <li><strong>Vegen mot Bondepartiet:</strong> Misnøya styrkte Norsk Landmandsforbund (seinare Norges Bondelag), som i 1920 skipa Bondepartiet (i dag Senterpartiet).</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="https://snl.no/Norges_historie_fra_1905_til_1939" target="_blank" rel="noopener">SNL: Jordbruk og politikk ↗</a>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- SEKSJON 4: LOKALE DØME FRÅ ROGALAND -->
+        <div id="rogaland" class="trigger-panel">
+            <div class="card-tag">Rogaland i verdskrigen · Krigskonjunkturar</div>
+            <h3>Oppsving og dramatikk i Haugesund, Stavanger-området og Sauda</h3>
+            <p>
+                Medan vanlege lønsmottakarar sleit med dyrtida, opplevde fleire eksportretta næringar i Rogaland ein enorm vekst under krigen:
+            </p>
+
+            <div class="domino-steps">
+                <div class="domino-item">
+                    <span class="domino-date">⚓ Skipsfarten i Haugesund</span>
+                    Etterspurnaden etter skipstonnasje til dei allierte eksploderte, og fraktratane skaut i vêret. Haugesund vart ein av landets viktigaste sjøfartsbyar med stor tonnasjevekst og enorme fortenester i «jobbetida». Samstundes var prisen høg: den tyske uinnskrenka ubåtkrigen senka mange haugesundsskip og kosta kring 2000 norske sjøfolk livet.
+                </div>
+                <div class="domino-item">
+                    <span class="domino-date">🐟 Hermetikkindustrien rundt Stavanger</span>
+                    Stavanger var «hermetikkhovudstaden» i Noreg, med titals fabrikkar i Stavanger og nabokommunane som la ned brisling og sild i boks. Under krigen trong både britiske og tyske hærar haldbar proviant til skyttergravene. Eksporten av fiskehermetikk gav rekordhøge inntekter og sysselsette tusenvis av arbeidarar – særleg kvinner – før «fiskeavtalen» med Storbritannia i 1916 avgrensa salet til Tyskland.
+                </div>
+                <div class="domino-item">
+                    <span class="domino-date">⚡ Karbidproduksjon og kraft i Sauda</span>
+                    Under krigen var det høg etterspurnad etter <strong>kalsiumkarbid</strong> (brukt til mellom anna sveising, belysning og kjemisk industri). Utbygginga av kraftverket <strong>Sauda I i Hellandsbygd</strong> og oppstarten av karbidproduksjonen ved Sauda Smelteverk i 1916 knytte Indre Ryfylke direkte til den internasjonale krigsøkonomien. (Først i 1923 vart fabrikken bygd om til ferrolegeringar.)
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <a href="https://snl.no/Norges_historie_fra_1905_til_1939#En_n%C3%B8ytral_alliert" target="_blank" rel="noopener">SNL: Noreg som «nøytral alliert» ↗</a>
+                <a href="https://snl.no/Sauda_Smelteverk" target="_blank" rel="noopener">SNL: Sauda Smelteverk ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKSJON 5: INTERAKTIVE SPEL OG ØVINGAR -->
+    <section id="spel">
+        <div class="section-header">
+            <h2>Interaktive spel: Test og fest kunnskapen</h2>
+            <p>Bruk spela under til å øva på sentrale omgrep, utviklingslinjer og lokale døme frå 1905–1918.</p>
+        </div>
+
+        <!-- SPEL 1: KOBLE BEGREP OG FORKLARING -->
+        <div class="game-box">
+            <h3>Spel 1: Koble omgrep / døme med rett forklaring</h3>
+            <p class="game-desc">Klikk først på eit omgrep til venstre, og deretter på forklaringa som passar best til høgre.</p>
+
+            <div class="match-grid">
+                <div class="match-col" id="matchTerms"></div>
+                <div class="match-col" id="matchDefs"></div>
+            </div>
+            <div style="margin-top: 1rem; display: flex; gap: 0.75rem; align-items: center;">
+                <button type="button" class="btn-primary" onclick="initMatchGame()">Start på nytt</button>
+                <span id="matchScore" style="font-weight: 700; color: var(--primary);">Treff: 0 / 6</span>
+            </div>
+            <div id="matchFeedback" class="feedback-msg"></div>
+        </div>
+
+        <!-- SPEL 2: KRONOLOGI (UTAN ÅRSTAL OG PARENTES) -->
+        <div class="game-box">
+            <h3>Spel 2: Set hendingane i rett rekkjefølgje</h3>
+            <p class="game-desc">Bruk pilene (↑ / ↓) til å sortera hendingane frå tidlegast (øvst) til seinast (nedst).</p>
+
+            <div class="chrono-list" id="chronoList"></div>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <button type="button" class="btn-primary" onclick="checkChrono()">Sjekk rekkjefølgja</button>
+                <button type="button" class="btn-small" onclick="initChronoGame()">Bland på nytt</button>
+            </div>
+            <div id="chronoFeedback" class="feedback-msg"></div>
+        </div>
+
+        <!-- SPEL 3: HURTIGQUIZ -->
+        <div class="game-box">
+            <h3>Spel 3: Vg3-hurtigquiz om Noreg 1905–1918</h3>
+            <p class="game-desc">Svar på dei fem spørsmåla og sjekk kor godt du har oversikt over pensum.</p>
+            <div id="quizContainer"></div>
+            <button type="button" class="btn-primary" onclick="gradeQuiz()">Rett quizen</button>
+            <div id="quizFeedback" class="feedback-msg"></div>
+        </div>
+    </section>
+
+    <!-- SEKSJON 6: OPPGÅVER OG OPPLASTING / EKSPORT -->
+    <section id="oppgaver">
+        <div class="section-header">
+            <h2>Refleksjons- og eksamensoppgåver (Vg3)</h2>
+            <p>Skriv svara dine rett i felta under, eller arbeid i eige dokument og last opp svaret ditt nederst på sida.</p>
+        </div>
+
+        <div class="tasks-container">
+            <div class="student-meta">
+                <div class="input-group">
+                    <label for="studentName">Namn på elev</label>
+                    <input type="text" id="studentName" placeholder="Skriv fullt namn...">
+                </div>
+                <div class="input-group">
+                    <label for="studentClass">Klasse / Fag</label>
+                    <input type="text" id="studentClass" value="Historie Vg3">
+                </div>
+            </div>
+
+            <div class="task-item">
+                <h4>Oppgåve 1: «Den nye arbeidsdagen» og Sauda</h4>
+                <p class="task-hint">Gjer greie for kva som kjenneteikna den nye kraftkrevjande storindustrien i Noreg etter 1905. Bruk kraftverket Sauda I i Hellandsbygd og karbidproduksjonen ved Sauda Smelteverk som døme, og forklar kvifor Stortinget vedtok konsesjonslover og heimfallsrett.</p>
+                <textarea id="ans1" placeholder="Skriv svaret ditt her..."></textarea>
+            </div>
+
+            <div class="task-item">
+                <h4>Oppgåve 2: Krigskonjunkturar i Rogaland (Haugesund og Stavanger)</h4>
+                <p class="task-hint">Korleis påverka den første verdskrigen skipsfarten i Haugesund og fiskehermetikkindustrien i Stavanger-området? Få fram både den økonomiske oppgangen og utfordringane (som ubåtkrigen og fiskeavtalen med Storbritannia).</p>
+                <textarea id="ans2" placeholder="Skriv svaret ditt her..."></textarea>
+            </div>
+
+            <div class="task-item">
+                <h4>Oppgåve 3: Dyrtid, klassekamp og bondeprotestar</h4>
+                <p class="task-hint">Kvifor førte verdskrigen til dyrtid, varemangel, radikalisering i arbeidarrørsla og protestar frå bøndene, sjølv om Noreg ikkje var med i krigen?</p>
+                <textarea id="ans3" placeholder="Skriv svaret ditt her..."></textarea>
+            </div>
+
+            <div class="task-item">
+                <h4>Oppgåve 4: Drøfting – Eit delt samfunn?</h4>
+                <p class="task-hint">Drøft påstanden: «Åra 1905–1918 gjorde Noreg rikare som industrinasjon, men skapte samstundes djupare kløfter mellom sosiale grupper og mellom by og land.»</p>
+                <textarea id="ans4" placeholder="Skriv drøftinga di her..."></textarea>
+            </div>
+
+            <!-- NEDERST PÅ SIDA: LAST OPP WORD/PDF ELLER LAST NED SVAR -->
+            <div class="submission-zone">
+                <h3>📤 Innlevering: Last opp svar som Word eller PDF</h3>
+                <p style="font-size: 0.94rem; color: var(--text-muted);">
+                    Har du skrive oppgåvesvara dine i Microsoft Word (<strong>.doc / .docx</strong>) eller lagra dei som <strong>PDF (.pdf)</strong>?
+                    Bruk knappen under for å lasta opp fila di for kontroll og stadfesting. Du kan òg lagra svara du har skrive over direkte til Word eller PDF.
+                </p>
+
+                <div class="action-row">
+                    <label for="fileUploadInput" class="file-upload-label">
+                        📎 Last opp svar (Word eller PDF)
+                    </label>
+                    <input type="file" id="fileUploadInput" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onchange="handleFileUpload(event)">
+
+                    <button type="button" class="btn-primary" onclick="exportToWord()">💾 Last ned svara over som Word (.docx)</button>
+                    <button type="button" class="btn-primary" onclick="exportToPDF()">📄 Last ned svara over som PDF</button>
+                </div>
+
+                <div id="uploadedFileCard" class="uploaded-file-card"></div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p><strong>Historie Vg3 · Læringsressurs om Noregs historie ca. 1905–1918</strong></p>
+        <p style="margin-top: 0.4rem;">
+            Faglege kjelder:
+            <a href="https://snl.no/Norges_historie_fra_1905_til_1939" target="_blank" rel="noopener">SNL: Norges historie fra 1905 til 1939</a> ·
+            <a href="https://snl.no/Sauda_Smelteverk" target="_blank" rel="noopener">SNL: Sauda Smelteverk</a>
+        </p>
+    </div>
+</footer>
+
+<script>
+    /* ==========================================
+       SPEL 1: KOBLE OMGREP OG FORKLARING
+       ========================================== */
+    const matchPairs = [
+        { id: 1, term: "Heimfallsrett", def: "Prinsippet om at utbygde fossefall og kraftverk skal tilfalla staten gratis etter ei viss tid." },
+        { id: 2, term: "Sauda Smelteverk & Sauda I", def: "Vasskraftverk i Hellandsbygd og smelteverk i Sauda som produserte kalsiumkarbid fram til 1923." },
+        { id: 3, term: "Dyrtid", def: "Sterk prisstiging og varemangel under verdskrigen som gjorde at lønningane strakk dårlegare til." },
+        { id: 4, term: "Jobbetid", def: "Periode med vill aksjespekulasjon og raske fortenester i skipsfart og eksport under krigen." },
+        { id: 5, term: "Hermetikkindustrien", def: "Næring i Stavanger-området som fekk kraftig oppsving ved å levera nedlagd sild og brisling til krigførande land." },
+        { id: 6, term: "Tvangsdyrking", def: "Statleg pålegg til bøndene om å dyrka meir korn og poteter for å sikra matforsyninga." }
+    ];
+
+    let selectedTerm = null;
+    let selectedDef = null;
+    let matchedCount = 0;
+
+    function shuffle(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function initMatchGame() {
+        selectedTerm = null;
+        selectedDef = null;
+        matchedCount = 0;
+        document.getElementById("matchScore").textContent = "Treff: 0 / 6";
+        const fb = document.getElementById("matchFeedback");
+        fb.className = "feedback-msg";
+        fb.textContent = "";
+
+        const termsCol = document.getElementById("matchTerms");
+        const defsCol = document.getElementById("matchDefs");
+        termsCol.innerHTML = "";
+        defsCol.innerHTML = "";
+
+        shuffle(matchPairs).forEach(item => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "match-btn";
+            btn.textContent = item.term;
+            btn.dataset.id = item.id;
+            btn.onclick = () => selectMatchItem("term", btn);
+            termsCol.appendChild(btn);
+        });
+
+        shuffle(matchPairs).forEach(item => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "match-btn";
+            btn.textContent = item.def;
+            btn.dataset.id = item.id;
+            btn.onclick = () => selectMatchItem("def", btn);
+            defsCol.appendChild(btn);
+        });
+    }
+
+    function selectMatchItem(type, btn) {
+        if (btn.classList.contains("matched")) return;
+
+        if (type === "term") {
+            document.querySelectorAll("#matchTerms .match-btn").forEach(b => b.classList.remove("selected", "wrong"));
+            btn.classList.add("selected");
+            selectedTerm = btn;
+        } else {
+            document.querySelectorAll("#matchDefs .match-btn").forEach(b => b.classList.remove("selected", "wrong"));
+            btn.classList.add("selected");
+            selectedDef = btn;
+        }
+
+        if (selectedTerm && selectedDef) {
+            if (selectedTerm.dataset.id === selectedDef.dataset.id) {
+                selectedTerm.classList.remove("selected");
+                selectedDef.classList.remove("selected");
+                selectedTerm.classList.add("matched");
+                selectedDef.classList.add("matched");
+                selectedTerm.disabled = true;
+                selectedDef.disabled = true;
+                matchedCount++;
+                document.getElementById("matchScore").textContent = `Treff: ${matchedCount} / 6`;
+                selectedTerm = null;
+                selectedDef = null;
+
+                if (matchedCount === matchPairs.length) {
+                    const fb = document.getElementById("matchFeedback");
+                    fb.textContent = "Flott jobba! Du har kobla alle omgrepa med rett forklaring.";
+                    fb.className = "feedback-msg show ok";
+                }
+            } else {
+                const t = selectedTerm;
+                const d = selectedDef;
+                t.classList.add("wrong");
+                d.classList.add("wrong");
+                setTimeout(() => {
+                    t.classList.remove("selected", "wrong");
+                    d.classList.remove("selected", "wrong");
+                }, 600);
+                selectedTerm = null;
+                selectedDef = null;
+            }
+        }
+    }
+
+    /* ==========================================
+       SPEL 2: KRONOLOGI (UTAN ÅRSTAL)
+       ========================================== */
+    const chronoEvents = [
+        { order: 1, text: "Unionsoppløysinga med Sverige og starten på «den nye arbeidsdagen» med vasskraftutbygging." },
+        { order: 2, text: "Stortinget vedtek dei endelege konsesjonslovene med heimfallsrett for fossefall." },
+        { order: 3, text: "Den første verdskrigen bryt ut, og den norske regjeringa sender ut nøytralitetserklæring." },
+        { order: 4, text: "Karbidproduksjonen startar i Sauda, Noreg inngår fiskeavtale med Storbritannia, og ubåtkrigen rammar handelsflåten hardt." },
+        { order: 5, text: "Store dyrtidsdemonstrasjonar over heile landet, og den revolusjonære fløya tek over leiinga i Arbeidarpartiet." }
+    ];
+
+    let currentChrono = [];
+
+    function initChronoGame() {
+        currentChrono = shuffle(chronoEvents);
+        const fb = document.getElementById("chronoFeedback");
+        fb.className = "feedback-msg";
+        renderChrono();
+    }
+
+    function renderChrono() {
+        const list = document.getElementById("chronoList");
+        list.innerHTML = "";
+        currentChrono.forEach((ev, idx) => {
+            const row = document.createElement("div");
+            row.className = "chrono-item";
+            row.innerHTML = `
+                <span><strong>${idx + 1}.</strong> ${ev.text}</span>
+                <div class="chrono-controls">
+                    <button type="button" class="btn-small" onclick="moveChrono(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>↑</button>
+                    <button type="button" class="btn-small" onclick="moveChrono(${idx}, 1)" ${idx === currentChrono.length - 1 ? "disabled" : ""}>↓</button>
+                </div>
+            `;
+            list.appendChild(row);
+        });
+    }
+
+    function moveChrono(index, dir) {
+        const target = index + dir;
+        if (target < 0 || target >= currentChrono.length) return;
+        const temp = currentChrono[index];
+        currentChrono[index] = currentChrono[target];
+        currentChrono[target] = temp;
+        renderChrono();
+    }
+
+    function checkChrono() {
+        let correct = 0;
+        currentChrono.forEach((ev, idx) => {
+            if (ev.order === idx + 1) correct++;
+        });
+        const fb = document.getElementById("chronoFeedback");
+        if (correct === currentChrono.length) {
+            fb.textContent = "Heilt rett! Alle dei fem hendingane står i korrekt historisk rekkjefølgje.";
+            fb.className = "feedback-msg show ok";
+        } else {
+            fb.textContent = `Du har ${correct} av ${currentChrono.length} hendingar på rett plass. Prøv å justera rekkjefølgja!`;
+            fb.className = "feedback-msg show err";
+        }
+    }
+
+    /* ==========================================
+       SPEL 3: HURTIGQUIZ
+       ========================================== */
+    const quizData = [
+        {
+            q: "1. Kva var føresetnaden for storindustrien i Sauda, og kva produserte Sauda Smelteverk i byrjinga (1916–1923)?",
+            options: [
+                "Steinkol frå Ryfylke til produksjon av tekstilar",
+                "Billig vasskraft frå Saudavassdraget (bl.a. Sauda I i Hellandsbygd) til produksjon av kalsiumkarbid",
+                "Olje frå Nordsjøen til produksjon av plast og ferrolegeringar"
+            ],
+            answer: 1
+        },
+        {
+            q: "2. Kva innebar heimfallsretten i konsesjonslovene?",
+            options: [
+                "At utbygde fossefall og kraftverk skulle gå tilbake til staten utan vederlag etter ei viss tid",
+                "At bøndene fekk tilbake jord som var seld til utanlandske selskap",
+                "At sjøfolk fekk rett til gratis heimreise ved krigsutbrot"
+            ],
+            answer: 0
+        },
+        {
+            q: "3. Kvifor opplevde skipsfarten i Haugesund og hermetikkindustrien rundt Stavanger stor oppgang under verdskrigen?",
+            options: [
+                "Fordi Noreg var i militærallianse med Tyskland og fekk krigserstatningar",
+                "Fordi krigen skapte enorm etterspurnad etter skipstonnasje og haldbar hermetikkmat til frontane",
+                "Fordi begge næringane var unntekne frå skatt og toll i alle land"
+            ],
+            answer: 1
+        },
+        {
+            q: "4. Kva førte til dei store arbeidarprotestane og radikaliseringa av Arbeidarpartiet under krigen?",
+            options: [
+                "Dyrtid, varemangel og fallande realløn medan spekulantar tente stort i jobbetida",
+                "At Stortinget avskaffa den allmenne røysteretten for menn",
+                "At alle smelteverk og hermetikkfabrikkar vart lagde ned i 1914"
+            ],
+            answer: 0
+        },
+        {
+            q: "5. Kvifor protesterte mange norske bønder mot regjeringas krisepolitikk under verdskrigen?",
+            options: [
+                "Fordi regjeringa nekta bøndene å bruka hest i jordbruket",
+                "Fordi staten innførte maksimalprisar, eksportforbod og tvangsdyrking som bøndene meinte råka dei urettferdig",
+                "Fordi staten la ned Norsk Landmandsforbund"
+            ],
+            answer: 1
+        }
+    ];
+
+    function initQuiz() {
+        const container = document.getElementById("quizContainer");
+        container.innerHTML = "";
+        quizData.forEach((item, qIdx) => {
+            const qDiv = document.createElement("div");
+            qDiv.className = "quiz-question";
+            let optsHtml = "";
+            item.options.forEach((opt, oIdx) => {
+                optsHtml += `
+                    <label class="quiz-option">
+                        <input type="radio" name="q${qIdx}" value="${oIdx}">
+                        <span>${opt}</span>
+                    </label>
+                `;
+            });
+            qDiv.innerHTML = `<p class="q-title">${item.q}</p><div class="quiz-options">${optsHtml}</div>`;
+            container.appendChild(qDiv);
+        });
+    }
+
+    function gradeQuiz() {
+        let score = 0;
+        let answered = 0;
+        quizData.forEach((item, qIdx) => {
+            const checked = document.querySelector(`input[name="q${qIdx}"]:checked`);
+            if (checked) {
+                answered++;
+                if (parseInt(checked.value, 10) === item.answer) score++;
+            }
+        });
+
+        const fb = document.getElementById("quizFeedback");
+        if (answered < quizData.length) {
+            fb.textContent = "Svar på alle fem spørsmåla før du rettar quizen.";
+            fb.className = "feedback-msg show err";
+            return;
+        }
+        fb.textContent = `Resultat: Du fekk ${score} av ${quizData.length} rette!`;
+        fb.className = score >= 4 ? "feedback-msg show ok" : "feedback-msg show err";
+    }
+
+    /* ==========================================
+       OPPLASTING OG EKSPORT AV WORD / PDF
+       ========================================== */
+    function handleFileUpload(event) {
+        const file = event.target.files[0];
+        const card = document.getElementById("uploadedFileCard");
+        if (!file) return;
+
+        const allowedExtensions = [".pdf", ".doc", ".docx"];
+        const fileNameLower = file.name.toLowerCase();
+        const isValid = allowedExtensions.some(ext => fileNameLower.endsWith(ext));
+
+        if (!isValid) {
+            card.style.display = "block";
+            card.style.borderLeftColor = "#b91c1c";
+            card.innerHTML = `<strong>❌ Ugyldig filformat:</strong> «${file.name}». Ver venleg og last opp ei Word-fil (.doc/.docx) eller ein PDF (.pdf).`;
+            return;
+        }
+
+        const sizeKB = (file.size / 1024).toFixed(1);
+        const now = new Date().toLocaleString("nn-NO");
+        const student = document.getElementById("studentName").value.trim() || "Ikkje oppgitt";
+
+        card.style.display = "block";
+        card.style.borderLeftColor = "#15803d";
+        card.innerHTML = `
+            <strong>✅ Fil lasta opp og klar for innlevering!</strong><br>
+            <span>Filnamn: <strong>${file.name}</strong> (${sizeKB} KB)</span><br>
+            <span>Elev: ${student} · Tidspunkt: ${now}</span>
+        `;
+    }
+
+    function collectAnswers() {
+        return {
+            name: document.getElementById("studentName").value.trim() || "Elev",
+            studentClass: document.getElementById("studentClass").value.trim() || "Historie Vg3",
+            q1: document.getElementById("ans1").value.trim() || "(Ikkje svara)",
+            q2: document.getElementById("ans2").value.trim() || "(Ikkje svara)",
+            q3: document.getElementById("ans3").value.trim() || "(Ikkje svara)",
+            q4: document.getElementById("ans4").value.trim() || "(Ikkje svara)"
+        };
+    }
+
+    async function exportToWord() {
+        const data = collectAnswers();
+        if (!window.docx) {
+            alert("Kunne ikkje laste Word-eksportbiblioteket. Sjekk internettilkoplinga.");
+            return;
+        }
+        const { Document, Packer, Paragraph, TextRun, HeadingLevel } = window.docx;
+
+        const doc = new Document({
+            sections: [{
+                properties: {},
+                children: [
+                    new Paragraph({ text: "Noregs historie ca. 1905–1918 – Oppgåvesvar", heading: HeadingLevel.HEADING_1 }),
+                    new Paragraph({
+                        children: [
+                            new TextRun({ text: `Namn: ${data.name}   |   Fag/Klasse: ${data.studentClass}`, bold: true })
+                        ]
+                    }),
+                    new Paragraph({ text: "" }),
+                    new Paragraph({ text: "Oppgåve 1: «Den nye arbeidsdagen» og Sauda", heading: HeadingLevel.HEADING_2 }),
+                    new Paragraph({ text: data.q1 }),
+                    new Paragraph({ text: "" }),
+                    new Paragraph({ text: "Oppgåve 2: Krigskonjunkturar i Rogaland (Haugesund og Stavanger)", heading: HeadingLevel.HEADING_2 }),
+                    new Paragraph({ text: data.q2 }),
+                    new Paragraph({ text: "" }),
+                    new Paragraph({ text: "Oppgåve 3: Dyrtid, klassekamp og bondeprotestar", heading: HeadingLevel.HEADING_2 }),
+                    new Paragraph({ text: data.q3 }),
+                    new Paragraph({ text: "" }),
+                    new Paragraph({ text: "Oppgåve 4: Drøfting – Eit delt samfunn?", heading: HeadingLevel.HEADING_2 }),
+                    new Paragraph({ text: data.q4 })
+                ]
+            }]
+        });
+
+        const blob = await Packer.toBlob(doc);
+        saveAs(blob, `Svar_Noreg_1905_1918_${data.name.replace(/\s+/g, "_")}.docx`);
+    }
+
+    function exportToPDF() {
+        const data = collectAnswers();
+        if (!window.jspdf) {
+            alert("Kunne ikkje laste PDF-biblioteket. Sjekk internettilkoplinga.");
+            return;
+        }
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF();
+        let y = 18;
+
+        const addWrapped = (title, body) => {
+            if (y > 265) { pdf.addPage(); y = 18; }
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(12);
+            pdf.text(title, 14, y);
+            y += 7;
+            pdf.setFont("helvetica", "normal");
+            pdf.setFontSize(10.5);
+            const lines = pdf.splitTextToSize(body, 180);
+            lines.forEach(line => {
+                if (y > 280) { pdf.addPage(); y = 18; }
+                pdf.text(line, 14, y);
+                y += 5.5;
+            });
+            y += 6;
+        };
+
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(16);
+        pdf.text("Noregs historie ca. 1905–1918 – Oppgåvesvar", 14, y);
+        y += 8;
+        pdf.setFontSize(10.5);
+        pdf.setFont("helvetica", "normal");
+        pdf.text(`Elev: ${data.name}   |   Klasse: ${data.studentClass}`, 14, y);
+        y += 12;
+
+        addWrapped("Oppgåve 1: «Den nye arbeidsdagen» og Sauda", data.q1);
+        addWrapped("Oppgåve 2: Krigskonjunkturar i Rogaland (Haugesund og Stavanger)", data.q2);
+        addWrapped("Oppgåve 3: Dyrtid, klassekamp og bondeprotestar", data.q3);
+        addWrapped("Oppgåve 4: Drøfting – Eit delt samfunn?", data.q4);
+
+        pdf.save(`Svar_Noreg_1905_1918_${data.name.replace(/\s+/g, "_")}.pdf`);
+    }
+
+    // Initialiser spel ved oppstart
+    initMatchGame();
+    initChronoGame();
+    initQuiz();
+</script>
+</body>
+</html>
