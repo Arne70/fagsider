@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="nn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Norges historie 1918–1940 – Mellomkrigstida (Historie Vg3)</title>
+    <!-- Eksterne bibliotek for klient-side eksport til Word (.docx) og PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --primary-light: #334155;
+            --accent: #b91c1c;
+            --accent-hover: #991b1b;
+            --gold: #b45309;
+            --gold-bg: #fef3c7;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --error: #b91c1c;
+            --error-bg: #fee2e2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+        }
+
+        /* Header & Navigasjon */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #450a0a 100%);
+            color: #ffffff;
+            padding: 3rem 1.5rem 2.5rem;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .container {
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #f8fafc;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        header h1 {
+            font-size: 2.3rem;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+            font-weight: 800;
+        }
+
+        header p.subtitle {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            max-width: 800px;
+            margin-bottom: 1.5rem;
+        }
+
+        .source-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .source-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #ffffff;
+            color: var(--primary);
+            text-decoration: none;
+            padding: 0.55rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: transform 0.15s, box-shadow 0.15s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .source-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            color: var(--accent);
+        }
+
+        nav.sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        nav.sticky-nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.15rem;
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        nav.sticky-nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.15s;
+        }
+
+        nav.sticky-nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hovudinnhald */
+        main {
+            padding: 2.5rem 1.5rem 4rem;
+        }
+
+        section {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header {
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--accent);
+            padding-left: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.75rem;
+            color: var(--primary);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Introboks */
+        .concept-banner {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .concept-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .concept-box.deep {
+            border-top: 4px solid var(--primary);
+        }
+
+        .concept-box.trigger {
+            border-top: 4px solid var(--accent);
+        }
+
+        .concept-box h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Artikkelkort */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .article-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.6rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .article-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .card-tag {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.4rem;
+        }
+
+        .article-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        .article-card p {
+            font-size: 0.96rem;
+            color: var(--text-main);
+            margin-bottom: 0.9rem;
+        }
+
+        .article-card ul {
+            margin-left: 1.2rem;
+            margin-bottom: 1rem;
+            font-size: 0.93rem;
+            color: var(--text-muted);
+        }
+
+        .article-card ul li {
+            margin-bottom: 0.4rem;
+        }
+
+        .card-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 0.85rem;
+            margin-top: 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            font-size: 0.84rem;
+        }
+
+        .card-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            background: #f1f5f9;
+            padding: 0.3rem 0.65rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .card-footer a:hover {
+            background: #e2e8f0;
+            color: var(--accent);
+        }
+
+        /* Lokale døme-panel / Utdjupingspanel */
+        .trigger-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 6px solid var(--accent);
+            border-radius: 12px;
+            padding: 1.8rem;
+            margin-top: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .trigger-panel.blue {
+            border-left-color: var(--primary);
+        }
+
+        .domino-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            margin: 1.25rem 0;
+        }
+
+        .domino-item {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.05rem;
+            font-size: 0.94rem;
+        }
+
+        .domino-date {
+            font-weight: 800;
+            color: var(--accent);
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 0.35rem;
+        }
+
+        .domino-date.blue-title {
+            color: var(--primary);
+        }
+
+        /* Interaktive spel */
+        .game-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .game-box h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.4rem;
+            color: var(--primary);
+        }
+
+        .game-desc {
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            font-size: 0.96rem;
+        }
+
+        /* Spel 1: Koble omgrep */
+        .match-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (max-width: 680px) {
+            .match-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .match-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .match-btn {
+            text-align: left;
+            padding: 0.85rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: #ffffff;
+            cursor: pointer;
+            font-size: 0.93rem;
+            font-family: inherit;
+            color: var(--text-main);
+            transition: all 0.15s;
+        }
+
+        .match-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f8fafc;
+        }
+
+        .match-btn.selected {
+            border-color: var(--gold);
+            background: var(--gold-bg);
+            font-weight: 600;
+        }
+
+        .match-btn.matched {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: #14532d;
+            cursor: default;
+            font-weight: 600;
+        }
+
+        .match-btn.wrong {
+            border-color: var(--error);
+            background: var(--error-bg);
+        }
+
+        /* Spel 2: Kronologi */
+        .chrono-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .chrono-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.85rem 1rem;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .chrono-controls {
+            display: flex;
+            gap: 0.35rem;
+        }
+
+        .btn-small {
+            padding: 0.35rem 0.65rem;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .btn-small:hover {
+            background: #e2e8f0;
+        }
+
+        /* Spel 3: Quiz */
+        .quiz-question {
+            margin-bottom: 1.4rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .quiz-question p.q-title {
+            font-weight: 700;
+            margin-bottom: 0.65rem;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.65rem 0.9rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            background: #ffffff;
+        }
+
+        .quiz-option:hover {
+            background: #f8fafc;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 0.7rem 1.35rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+        }
+
+        .feedback-msg {
+            margin-top: 0.9rem;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback-msg.show {
+            display: block;
+        }
+
+        .feedback-msg.ok {
+            background: var(--success-bg);
+            color: #14532d;
+            border: 1px solid #86efac;
+        }
+
+        .feedback-msg.err {
+            background: var(--error-bg);
+            color: #7f1d1d;
+            border: 1px solid #fca5a5;
+        }
+
+        /* Skriveoppgåver og opplasting/eksport */
+        .tasks-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .student-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .input-group input, .task-item textarea {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.96rem;
+        }
+
+        .input-group input:focus, .task-item textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 41, 59, 0.12);
+        }
+
+        .task-item {
+            margin-bottom: 1.75rem;
+        }
+
+        .task-item h4 {
+            font-size: 1.08rem;
+            color: var(--primary);
+            margin-bottom: 0.35rem;
+        }
+
+        .task-hint {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 0.6rem;
+        }
+
+        .task-item textarea {
+            min-height: 115px;
+            resize: vertical;
+        }
+
+        /* Opplasting og nedlasting av Word / PDF nederst */
+        .submission-zone {
+            margin-top: 2rem;
+            padding: 1.75rem;
+            background: #f1f5f9;
+            border: 2px dashed #94a3b8;
+            border-radius: 12px;
+        }
+
+        .submission-zone h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 1.25rem;
+        }
+
+        .file-upload-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--accent);
+            color: #ffffff;
+            padding: 0.8rem 1.4rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s;
+            box-shadow: 0 2px 5px rgba(185, 28, 28, 0.25);
+        }
+
+        .file-upload-label:hover {
+            background-color: var(--accent-hover);
+        }
+
+        #fileUploadInput {
+            display: none;
+        }
+
+        .uploaded-file-card {
+            margin-top: 1rem;
+            padding: 1rem 1.2rem;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 5px solid var(--success);
+            border-radius: 8px;
+            display: none;
+        }
+
+        footer {
+            background: var(--primary);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <span class="badge">Historie Vg3 · Mellomkrigstida i Norge 1918–1940</span>
+        <h1>Kriser, klassekamp og vegen ut av krisa: Norge 1918–1940</h1>
+        <p class="subtitle">
+            Frå etterkrigskrise, paripolitikk og verdskrise til omstilling i lokalt næringsliv,
+            Arbeidarpartiets forvandling frå revolusjon til reform, og kvifor Norge styrte unna fascisme og diktatur.
+        </p>
+        <div class="source-links">
+            <a class="source-btn" href="https://snl.no/Norges_historie_fra_1905_til_1939#Mellomkrigstiden_(1918%E2%80%931939)" target="_blank" rel="noopener noreferrer">
+                📖 SNL: Mellomkrigstida i Norge (1918–1939)
+            </a>
+        </div>
+    </div>
+</header>
+
+<nav class="sticky-nav">
+    <ul>
+        <li><a href="#okonomi">1. Økonomiske kriser</a></li>
+        <li><a href="#rogaland">2. Stavanger &amp; Haugesund</a></li>
+        <li><a href="#arbeidarpartiet">3. Arbeidarpartiet</a></li>
+        <li><a href="#fascisme">4. Kvifor ikkje fascisme?</a></li>
+        <li><a href="#utavkrisa">5. Vegen ut av krisa</a></li>
+        <li><a href="#spel">6. Spel</a></li>
+        <li><a href="#oppgaver">7. Oppgåver &amp; Innlevering</a></li>
+    </ul>
+</nav>
+
+<main class="container">
+
+    <!-- SEKSJON 1: ØKONOMISK UTVIKLING -->
+    <section id="okonomi">
+        <div class="section-header">
+            <h2>1. Den økonomiske utviklinga: Tre store kriser (1918–1935)</h2>
+            <p>Mellomkrigstida var prega av kraftige svingingar, deflasjon, bankkriser og massearbeidsløyse.</p>
+        </div>
+
+        <div class="articles-grid">
+
+            <!-- Etterkrigskrisa ab 1920 -->
+            <article class="article-card">
+                <div>
+                    <div class="card-tag">1920–1923 · Omslag etter «jobbetida»</div>
+                    <h3>Etterkrigskrisa frå 1920</h3>
+                    <p>
+                        Under den første verdskrigen hadde Norge opplevd spekulasjonsbølgje («jobbetid») og sterk inflasjon. Då freden kom og Europa gjenreiste produksjonen sin, kollapsa etterspurnaden etter norske eksportvarer hausten 1920.
+                    </p>
+                    <ul>
+                        <li><strong>Prisfall og konkurser:</strong> Fraktrater, trelast-, fiske- og hermetikksal stupte. Mange nystarta selskap og spekulasjonsbankar gjekk konkurs.</li>
+                        <li><strong>Arbeidsløyse og streikar:</strong> Bedriftene kravde kraftige lønskutt for å møta prisfallet, noko som utløyste omfattande streikar (mellom anna storstreiken i 1921) og høg arbeidsløyse.</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="https://snl.no/Norges_historie_fra_1905_til_1939#Arbeidsl%C3%B8shet_og_inflasjon" target="_blank" rel="noopener">SNL: Arbeidsløyse og inflasjon ↗</a>
+                </div>
+            </article>
+
+            <!-- Parikrisa -->
+            <article class="article-card">
+                <div>
+                    <div class="card-tag">1925–1928 · Pengepolitikk</div>
+                    <h3>Parikrisa og «paripolitikken»</h3>
+                    <p>
+                        Under krigen hadde den norske krona mista mykje av gullverdien sin. Sentralbanksjef Nicolai Rygg førte ein streng <strong>paripolitikk</strong> for å tvinga kronekursen tilbake til gullverdien frå 1914 (<em>pari kurs</em>).
+                    </p>
+                    <ul>
+                        <li><strong>Deflasjon og gjeldsbyrde:</strong> Krona steig raskt i verdi, og prisane fall (deflasjon). Men gjelda til bønder, fiskarar, reiarar og kommunar stod fast i kroner – dermed vart realgjelda mykje tyngre å betala.</li>
+                        <li><strong>Tvangsauksjonar og gjeldskrise:</strong> Tusenvis av gardsbruk og fiskebåtar vart selde på tvangsauksjon, og fleire kommunar vart sette under statleg administrasjon.</li>
+                        <li><strong>Dårlegare konkurranseevne:</strong> Dyr norsk krone gjorde norske eksportvarer dyre i utlandet, midt i ei internasjonal oppgangstid.</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="https://snl.no/Norges_historie_fra_1905_til_1939#Paripolitikken" target="_blank" rel="noopener">SNL: Paripolitikken ↗</a>
+                </div>
+            </article>
+
+            <!-- Den store økonomiske verdskrisa ab 1930 -->
+            <article class="article-card">
+                <div>
+                    <div class="card-tag">1930–1935 · Verdskrise</div>
+                    <h3>Den store økonomiske verdskrisa frå 1930</h3>
+                    <p>
+                        Børskrakket i New York i oktober 1929 utløyste ei global depresjon som råka Norge for fullt frå 1930/1931, fordi norsk økonomi var svært avhengig av eksport og internasjonal skipsfart.
+                    </p>
+                    <ul>
+                        <li><strong>Massearbeidsløyse:</strong> I 1933 stod kring ein tredjedel av dei fagorganiserte arbeidarane utan jobb. Mange ungdommar fekk aldri innpass i arbeidslivet.</li>
+                        <li><strong>Jordbruks- og fiskerikrise:</strong> Eksportmarknadene stengde seg med tollmurar, og prisane på mjølk, kjøt og fisk fall til eit botnnivå.</li>
+                        <li><strong>Sosial naud og konfliktar:</strong> Fattigkassa var ofte einaste utveg, og arbeidskonfliktane hardna til – som under Menstadslaget i 1931.</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="https://snl.no/Norges_historie_fra_1905_til_1939#Den_store_depresjonen" target="_blank" rel="noopener">SNL: Den store depresjonen ↗</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- SEKSJON 2: REGIONALE DØME FRÅ ROGALAND -->
+    <section id="rogaland">
+        <div class="section-header">
+            <h2>2. Regionale døme: Krise og omstilling i Stavanger og Haugesund</h2>
+            <p>Korleis opplevde næringslivet i Rogaland mellomkrigskrisene – og korleis fann dei nye vegar ut av krisa?</p>
+        </div>
+
+        <div class="trigger-panel">
+            <div class="card-tag">Regional økonomisk historie · Rogaland</div>
+            <h3>Frå krigsboom til kollaps og nyskaping</h3>
+            <p>
+                Både hermetikkindustrien rundt Stavanger og skipsfarten i Haugesund hadde hatt rekordår under første verdskrig, men fekk eit brutalt møte med etterkrigskrisa frå 1920 og verdskrisa i 1930-åra.
+            </p>
+
+            <div class="domino-steps">
+                <div class="domino-item">
+                    <span class="domino-date">🐟 Hermetikkindustrien rundt Stavanger</span>
+                    Under krigen hadde eksporten av hermetisk brisling og sild vore enorm. Frå 1920 fall etterspurnaden bratt, lagra hopa seg opp, og høge tollmurar i USA og Storbritannia saman med paripolitikken gjorde eksporten ulønsam. Mange fabrikkar gjekk konkurs, og arbeidsløysa i Stavanger og nabokommunane (som Strand og Hundvåg) vart dramatisk.<br><br>
+                    <strong>Veg ut av krisa:</strong> Bransjen svara med rasjonalisering, samanslåingar (mellom anna <em>Chr. Bjelland &amp; Co</em>), strengare kvalitetskontroll, reklamekampanjar i utlandet (<em>«Norwegian Sardines»</em>) og forsking ved <em>Hermetikkindustriens Laboratorium</em> i Stavanger (opna 1931).
+                </div>
+
+                <div class="domino-item">
+                    <span class="domino-date">⚓ Skipsfarten i Haugesund – og vegen ut</span>
+                    Haugesunds reiarlag hadde kjøpt skip til skyhøge prisar i jobbetida. Då fraktratane kollapsa etter 1920 og gjelda vart tyngre under parikrisa, gjekk mange selskap konkurs og skip låg i opplag.<br><br>
+                    <strong>Vegar ut av krisa:</strong> Fleire haugesundsreiarar la om frå tradisjonell trampfart (tilfeldig frakt) til meir stabil <strong>linjefart</strong> og spesialiserte <strong>tankskip for oljefrakt (tankfart)</strong> – ein marknad i sterk vekst. Sentrale føregangsreiarlag i Haugesund var <strong>Knut Knutsen O.A.S.</strong> (linjefart og moderne tankskip), <strong>Christian Haaland</strong> (linjefart og kjøle-/tankskip) og <strong>H.M. Wrangell &amp; Co.</strong> (linjefart og tankfart).
+                </div>
+
+                <div class="domino-item">
+                    <span class="domino-date">⚡ Sauda Smelteverk – ekspansjon til 1930</span>
+                    Etter omlegginga til ferrolegeringar i 1923 gjekk <strong>Sauda Smelteverk</strong> inn i ein kraftig ekspansjonsfase fram til 1930. Produksjonen av ferrolegeringar auka frå kring 2 200 tonn i 1923 til 85 000 tonn fem år seinare, og verket hadde 650 tilsette i 1930. Allereie året etter råka den økonomiske verdskrisa verket hardt, og nesten halvparten av dei tilsette mista jobben, før drifta mot slutten av 1930-åra gjekk over til lukka ovnsdrift og tok i bruk Söderberg-elektrode i 1939.
+                    <div style="margin-top: 0.6rem;">
+                        <a href="https://snl.no/Sauda_Smelteverk" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 600; font-size: 0.85rem; text-decoration: none;">SNL: Sauda Smelteverk ↗</a>
+                    </div>
+                </div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKSJON 3: ARBEIDARPARTIET -->
+    <section id="arbeidarpartiet">
+        <div class="section-header">
+            <h2>3. Arbeidarpartiets politiske utvikling: Frå revolusjon til «kriseforlik»</h2>
+            <p>Korleis hang svingingane i økonomien saman med Arbeidarpartiets veg frå Komintern til regjeringsmakt?</p>
+        </div>
+
+        <div class="articles-grid">
+
+            <article class="article-card">
+                <div>
+                    <div class="card-tag">1918–1923 · Revolusjonær fase</div>
+                    <h3>Inspirert av den russiske revolusjonen</h3>
+                    <p>
+                        Norsk arbeidarrørsle blei radikalisert av dyrtida under krigen, den djupe urettferda mellom jobbetidsmillionærar og svoltne arbeidarar, samt den russiske revolusjonen i 1917.
+                    </p>
+                    <ul>
+                        <li><strong>Ny leiing i 1918:</strong> Martin Tranmæl og Kyrre Grepp tok over Arbeidarpartiet med eit revolusjonært program.</li>
+                        <li><strong>Medlemskap i Komintern (1919–1923):</strong> AP melde seg inn i den kommunistiske internasjonalen i Moskva, godtok dei strenge «Moskvatesene» og vart det einaste vestlege massepartiet i Komintern.</li>
+                        <li><strong>Splittingar:</strong> Moderat fløy braut ut i 1921 (<em>Norges Socialdemokratiske Arbeiderparti</em>), og då AP braut med Moskva i 1923, stifta dei Moskva-tru <em>Norges Kommunistiske Parti (NKP)</em>.</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="https://snl.no/Norges_historie_fra_1905_til_1939#Splittelse_i_arbeiderbevegelsen" target="_blank" rel="noopener">SNL: Splittinga i arbeidarrørsla ↗</a>
+                </div>
+            </article>
+
+            <article class="article-card">
+                <div>
+                    <div class="card-tag">1927–1935 · Frå klasseparti til folkeparti</div>
+                    <h3>Økonomisk krise tvinga fram ny strategi</h3>
+                    <p>
+                        Etterkrigskrisa og paripolitikken på 1920-talet svekte streikevåpenet: når tusenvis var arbeidslause, var det lett å finna streikebrytarar, og fagforeiningskassene vart tømde.
+                    </p>
+                    <ul>
+                        <li><strong>Samling i 1927:</strong> Arbeidarpartiet og sosialdemokratane slo seg saman att, og AP vart landets største parti.</li>
+                        <li><strong>Verdskrisa etter 1930:</strong> Massearbeidsløysa og nauda mellom både arbeidarar, småbrukarar og fiskarar viste at ein ikkje kunne venta på ein framtidig revolusjon – folk trong arbeid og tryggleik <em>no</em>.</li>
+                        <li><strong>Reformisme og Kriseforliket (1935):</strong> AP la vekk revolusjonstanken, satsa på parlamentarisk fleirtal og økonomisk krisepolitikk, og inngjekk <strong>Kriseforliket med Bondepartiet i 1935</strong> for å danna regjering.</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="https://snl.no/Norges_historie_fra_1905_til_1939#Arbeiderpartiet_i_mellomkrigstiden" target="_blank" rel="noopener">SNL: Arbeidarpartiet i mellomkrigstida ↗</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- SEKSJON 4: KVIFOR IKKJE FASCISME I NOREG? -->
+    <section id="fascisme">
+        <div class="section-header">
+            <h2>4. Kvifor fekk ikkje fascismen makta i Norge?</h2>
+            <p>Medan Mussolini tok makta i Italia (1922) og Hitler i Tyskland (1933), forblei Norge eit stabilt demokrati – trass i høgreradikale rørsler.</p>
+        </div>
+
+        <div class="articles-grid">
+
+            <!-- Fascistiske og proto-fascistiske rørsler i Norge -->
+            <article class="article-card">
+                <div>
+                    <div class="card-tag">Høgreradikale rørsler i Norge</div>
+                    <h3>Fascistiske og proto-fascistiske grupper</h3>
+                    <p>
+                        Også i Norge oppstod det autoritære, antikommunistiske og fascistiske rørsler i mellomkrigstida, men dei fekk aldri masseoppslutning ved val:
+                    </p>
+                    <ul>
+                        <li><strong>Fedrelandslaget (1925):</strong> Skipa av mellom andre Fridtjof Nansen og Christian Michelsen. Ein borgarleg, nasjonalistisk og antikommunistisk masseorganisasjon som ville samla borgarskapet mot sosialismen og styrkja regjeringsmakta, men som ikkje var reint fascistisk.</li>
+                        <li><strong>Samfundshjelpen (1920):</strong> Borgarleg streikebrytarorganisasjon som skulle halda samfunnsviktig drift i gang under streikar – sett på som «klassefiende» av arbeidarrørsla.</li>
+                        <li><strong>Nasjonal Samling – NS (1933):</strong> Skipa av tidlegare forsvarsminister <strong>Vidkun Quisling</strong> etter mønster frå tysk nazisme og italiensk fascisme (førarprinsipp, raseteori, antiparlamentarisme). NS fekk berre kring 2 % av røystene i 1933 og 1,8 % i 1936, og ingen stortingsmandat.</li>
+                        <li><strong>Bygdefolkets Krisehjelp (1931):</strong> Ei kriserørsle blant gjeldsramma bønder som brukte aksjonar mot tvangsauksjonar; delar av rørsla samarbeidde ei stund med NS.</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="https://snl.no/Norges_historie_fra_1905_til_1939#H%C3%B8yreradikalisering" target="_blank" rel="noopener">SNL: Høgreradikalisering ↗</a>
+                </div>
+            </article>
+
+            <!-- Kvifor lukkast dei ikkje? -->
+            <article class="article-card">
+                <div>
+                    <div class="card-tag">Historisk forklaring · Samanlikning</div>
+                    <h3>Kvifor lukkast ikkje fascismen i Norge?</h3>
+                    <p>
+                        Samanlikna med Tyskland og Italia hadde Norge fleire strukturelle og politiske vern mot diktatur:
+                    </p>
+                    <ul>
+                        <li><strong>Ingen tapt krig eller revansjisme:</strong> Norge hadde vore nøytralt under første verdskrig og hadde verken bitre krigsveteranar (frikorps) eller oppleving av nasjonal audmjuking slik Tyskland hadde etter Versaillesfreden.</li>
+                        <li><strong>Djup demokratisk tradisjon:</strong> Grunnlova av 1814, parlamentarismen frå 1884 og fredlege løysingar som i 1905 bidrog til sterke demokratiske verdiar i alle samfunnslag.</li>
+                        <li><strong>Ingen godseigarklasse eller militærkast:</strong> Norge hadde ikkje ein mektig føydal godseigaradel (som dei prøyssiske junkerane) eller ein politisk mektig offisersstand som støtta kupp.</li>
+                        <li><strong>Tidleg demokratisk krisehandtering:</strong> Arbeidarpartiet valde den demokratiske vegen og skapte saman med Bondepartiet (Kriseforliket 1935) konkret hjelp til både arbeidarar og bønder, noko som tok lufta ut av ekstremismen.</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a href="https://snl.no/Norges_historie_fra_1905_til_1939" target="_blank" rel="noopener">SNL: Norges historie 1905–1939 ↗</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- SEKSJON 5: VEGEN UT AV KRISA AB 1930-ÅRA -->
+    <section id="utavkrisa">
+        <div class="section-header">
+            <h2>5. Vegen ut av krisa i 1930-åra</h2>
+            <p>Politiske kompromiss, klasseforlik og aktiv statleg styring fekk Norge på fote att før 1940.</p>
+        </div>
+
+        <div class="trigger-panel blue">
+            <div class="card-tag">Krisepolitikk og velferdsstatens grunnlag</div>
+            <h3>Fire søyler som løfta Norge ut av depresjonen</h3>
+
+            <div class="domino-steps">
+                <div class="domino-item">
+                    <span class="domino-date blue-title">1. Kriseforliket og AP-regjeringa (1935)</span>
+                    I mars 1935 inngjekk <strong>Arbeidarpartiet</strong> og <strong>Bondepartiet</strong> det historiske <em>Kriseforliket</em>. Johan Nygaardsvold danna AP-regjering med støtte frå Bondepartiet. Bøndene fekk høgare prisar på jordbruksvarer og vern mot tvangsauksjonar, medan AP fekk gjennomslag for statlege midlar til å bekjempa arbeidsløysa.
+                </div>
+
+                <div class="domino-item">
+                    <span class="domino-date blue-title">2. Hovedavtalen mellom LO og NAF (1935)</span>
+                    Same år underteikna LO og Norsk Arbeidsgiverforening (NAF) <strong>Hovedavtalen</strong> – kalla «arbeidslivets grunnlov». Partane anerkjende kvarandre, slo fast retten til å organisera seg og laga faste spelereglar for lønsforhandlingar og konfliktar. Dermed vart 1920-åras bitre streikebølgjer erstatta av samarbeid.
+                </div>
+
+                <div class="domino-item">
+                    <span class="domino-date blue-title">3. Økonomisk regulering i jordbruk og fiske</span>
+                    Staten braut med den gamle laissez-faire-liberalismen og regulerte marknadene for å sikra inntektene i primærnæringane: <strong>Omsetningslova</strong> (1930) oppretta samvirkeorganisasjonar (som Tine/mjølkesentralar) som regulerte prisar og produksjon i jordbruket, medan <strong>Råfisklova</strong> (1938) gav fiskarane gjennom <em>Norges Råfisklag</em> einevelde til å fastsetja minsteprisar på fisk.
+                </div>
+
+                <div class="domino-item">
+                    <span class="domino-date blue-title">4. Aktiv krisepolitikk: «En norsk 3-årsplan»</span>
+                    Inspirert av økonomen John Maynard Keynes og AP-økonomen Ole Colbjørnsen (<em>«En norsk 3-årsplan»</em>, 1933) brukte staten aktivt pengar på offentlege arbeid (vegbygging, jernbane, kraftutbygging) og sosialpolitikk (alderstrygd 1936, arbeidsløysetrygd 1938) for å auka kjøpekrafta og setja hjula i gang att.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKSJON 6: INTERAKTIVE SPEL -->
+    <section id="spel">
+        <div class="section-header">
+            <h2>Interaktive spel: Test og fest kunnskapen</h2>
+            <p>Bruk spela under til å øva på sentrale omgrep, utviklingslinjer og lokale døme frå 1918–1940.</p>
+        </div>
+
+        <!-- SPEL 1: KOBLE BEGREP OG FORKLARING -->
+        <div class="game-box">
+            <h3>Spel 1: Koble omgrep / døme med rett forklaring</h3>
+            <p class="game-desc">Klikk først på eit omgrep til venstre, og deretter på forklaringa som passar best til høgre.</p>
+
+            <div class="match-grid">
+                <div class="match-col" id="matchTerms"></div>
+                <div class="match-col" id="matchDefs"></div>
+            </div>
+            <div style="margin-top: 1rem; display: flex; gap: 0.75rem; align-items: center;">
+                <button type="button" class="btn-primary" onclick="initMatchGame()">Start på nytt</button>
+                <span id="matchScore" style="font-weight: 700; color: var(--primary);">Treff: 0 / 6</span>
+            </div>
+            <div id="matchFeedback" class="feedback-msg"></div>
+        </div>
+
+        <!-- SPEL 2: KRONOLOGI (UTAN ÅRSTAL) -->
+        <div class="game-box">
+            <h3>Spel 2: Set hendingane i rett rekkjefølgje</h3>
+            <p class="game-desc">Bruk pilene (↑ / ↓) til å sortera hendingane frå tidlegast (øvst) til seinast (nedst).</p>
+
+            <div class="chrono-list" id="chronoList"></div>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <button type="button" class="btn-primary" onclick="checkChrono()">Sjekk rekkjefølgja</button>
+                <button type="button" class="btn-small" onclick="initChronoGame()">Bland på nytt</button>
+            </div>
+            <div id="chronoFeedback" class="feedback-msg"></div>
+        </div>
+
+        <!-- SPEL 3: HURTIGQUIZ -->
+        <div class="game-box">
+            <h3>Spel 3: Vg3-hurtigquiz om Norge 1918–1940</h3>
+            <p class="game-desc">Svar på dei fem spørsmåla og sjekk kor godt du har oversikt over pensum.</p>
+            <div id="quizContainer"></div>
+            <button type="button" class="btn-primary" onclick="gradeQuiz()">Rett quizen</button>
+            <div id="quizFeedback" class="feedback-msg"></div>
+        </div>
+    </section>
+
+    <!-- SEKSJON 7: OPPGÅVER OG OPPLASTING / EKSPORT -->
+    <section id="oppgaver">
+        <div class="section-header">
+            <h2>Refleksjonsoppgåver</h2>
+            <p>Skriv svara dine rett i felta under, eller arbeid i eige dokument og last opp svaret ditt nederst på sida.</p>
+        </div>
+
+        <div class="tasks-container">
+            <div class="student-meta">
+                <div class="input-group">
+                    <label for="studentName">Namn på elev</label>
+                    <input type="text" id="studentName" placeholder="Skriv fullt namn...">
+                </div>
+                <div class="input-group">
+                    <label for="studentClass">Klasse / Fag</label>
+                    <input type="text" id="studentClass" value="Historie Vg3">
+                </div>
+            </div>
+
+            <div class="task-item">
+                <h4>Oppgåve 1: Mellomkrigskrisene og Rogaland (Stavanger, Haugesund og Sauda)</h4>
+                <p class="task-hint">Gjer greie for etterkrigskrisa frå 1920, parikrisa og verdskrisa frå 1930. Vis korleis krisene råka hermetikkindustrien rundt Stavanger, skipsfarten i Haugesund og Sauda Smelteverk i Sauda, og forklar korleis reiarlag som Knutsen, Haaland og Wrangell – samt smelteverket i Sauda – møtte utfordringane og fann nye vegar ut av krisa.</p>
+                <textarea id="ans1" placeholder="Skriv svaret ditt her..."></textarea>
+            </div>
+
+            <div class="task-item">
+                <h4>Oppgåve 2: Arbeidarpartiets forvandling (1918–1935)</h4>
+                <p class="task-hint">Forklar korleis Arbeidarpartiet utvikla seg frå eit revolusjonært parti medlemskap i Komintern til eit reformistisk regjeringsparti i 1935. Kople denne politiske utviklinga til den økonomiske utviklinga under og etter den første verdskrigen.</p>
+                <textarea id="ans2" placeholder="Skriv svaret ditt her..."></textarea>
+            </div>
+
+            <div class="task-item">
+                <h4>Oppgåve 3: Fascisme og demokrati i Norge</h4>
+                <p class="task-hint">Gjer greie for døme på fascistiske og proto-fascistiske rørsler i Norge i mellomkrigstida (t.d. Fedrelandslaget, Samfundshjelpen og Nasjonal Samling), og drøft kvifor Norge – i motsetnad til Tyskland og Italia – ikkje fekk ei fascistisk maktovertaking.</p>
+                <textarea id="ans3" placeholder="Skriv svaret ditt her..."></textarea>
+            </div>
+
+            <div class="task-item">
+                <h4>Oppgåve 4: Vegen ut av krisa i 1930-åra</h4>
+                <p class="task-hint">Forklar korleis Norge kom seg ut av den økonomiske krisa i 1930-åra. Bruk omgrepa Kriseforliket, Hovedavtalen, AP-regjeringa, marknadsreguleringar i jordbruk og fiske (Omsetningslova/Råfisklova) og «en norsk 3-årsplan».</p>
+                <textarea id="ans4" placeholder="Skriv svaret ditt her..."></textarea>
+            </div>
+
+            <!-- NEDERST PÅ SIDA: LAST OPP WORD/PDF ELLER LAST NED SVAR -->
+            <div class="submission-zone">
+                <h3>📤 Innlevering: Last opp svar som Word eller PDF</h3>
+                <p style="font-size: 0.94rem; color: var(--text-muted);">
+                    Har du skrive oppgåvesvara dine i Microsoft Word (<strong>.doc / .docx</strong>) eller lagra dei som <strong>PDF (.pdf)</strong>?
+                    Bruk knappen under for å lasta opp fila di for kontroll og stadfesting. Du kan òg lagra svara du har skrive over direkte til Word eller PDF.
+                </p>
+
+                <div class="action-row">
+                    <label for="fileUploadInput" class="file-upload-label">
+                        📎 Last opp svar (Word eller PDF)
+                    </label>
+                    <input type="file" id="fileUploadInput" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onchange="handleFileUpload(event)">
+
+                    <button type="button" class="btn-primary" onclick="exportToWord()">💾 Last ned svara over som Word (.docx)</button>
+                    <button type="button" class="btn-primary" onclick="exportToPDF()">📄 Last ned svara over som PDF</button>
+                </div>
+
+                <div id="uploadedFileCard" class="uploaded-file-card"></div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p><strong>Historie Vg3 · Læringsressurs om Norges historie 1918–1940</strong></p>
+        <p style="margin-top: 0.4rem;">
+            Fagleg kjelde:
+            <a href="https://snl.no/Norges_historie_fra_1905_til_1939#Mellomkrigstiden_(1918%E2%80%931939)" target="_blank" rel="noopener">Store norske leksikon (SNL): Mellomkrigstida (1918–1939)</a>
+        </p>
+    </div>
+</footer>
+
+<script>
+    /* ==========================================
+       SPEL 1: KOBLE OMGREP OG FORKLARING
+       ========================================== */
+    const matchPairs = [
+        { id: 1, term: "Paripolitikk", def: "Pengepolitikk som tvinga kronekursen opp i gullverdi, noko som gav prisfall og tung gjeldsbyrde." },
+        { id: 2, term: "Linje- og tankfart", def: "Nye satsingsområde (faste ruter og oljetankskip) som redda reiarlag i Haugesund ut av krisa." },
+        { id: 3, term: "Kriseforliket", def: "Politisk avtale mellom Arbeidarpartiet og Bondepartiet som gav AP regjeringsmakta og bøndene krisehjelp." },
+        { id: 4, term: "Hovedavtalen", def: "«Arbeidslivets grunnlov» mellom LO og NAF som erstatta streikebølgjer med faste forhandlingsreglar." },
+        { id: 5, term: "Råfisklova", def: "Lov som gav fiskarane gjennom eige salslag rett til å fastsetja minsteprisar på fisk." },
+        { id: 6, term: "Nasjonal Samling (NS)", def: "Fascistisk parti skipa av Vidkun Quisling som berre fekk kring 2 % av røystene på 1930-talet." }
+    ];
+
+    let selectedTerm = null;
+    let selectedDef = null;
+    let matchedCount = 0;
+
+    function shuffle(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function initMatchGame() {
+        selectedTerm = null;
+        selectedDef = null;
+        matchedCount = 0;
+        document.getElementById("matchScore").textContent = "Treff: 0 / 6";
+        const fb = document.getElementById("matchFeedback");
+        fb.className = "feedback-msg";
+        fb.textContent = "";
+
+        const termsCol = document.getElementById("matchTerms");
+        const defsCol = document.getElementById("matchDefs");
+        termsCol.innerHTML = "";
+        defsCol.innerHTML = "";
+
+        shuffle(matchPairs).forEach(item => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "match-btn";
+            btn.textContent = item.term;
+            btn.dataset.id = item.id;
+            btn.onclick = () => selectMatchItem("term", btn);
+            termsCol.appendChild(btn);
+        });
+
+        shuffle(matchPairs).forEach(item => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "match-btn";
+            btn.textContent = item.def;
+            btn.dataset.id = item.id;
+            btn.onclick = () => selectMatchItem("def", btn);
+            defsCol.appendChild(btn);
+        });
+    }
+
+    function selectMatchItem(type, btn) {
+        if (btn.classList.contains("matched")) return;
+
+        if (type === "term") {
+            document.querySelectorAll("#matchTerms .match-btn").forEach(b => b.classList.remove("selected", "wrong"));
+            btn.classList.add("selected");
+            selectedTerm = btn;
+        } else {
+            document.querySelectorAll("#matchDefs .match-btn").forEach(b => b.classList.remove("selected", "wrong"));
+            btn.classList.add("selected");
+            selectedDef = btn;
+        }
+
+        if (selectedTerm && selectedDef) {
+            if (selectedTerm.dataset.id === selectedDef.dataset.id) {
+                selectedTerm.classList.remove("selected");
+                selectedDef.classList.remove("selected");
+                selectedTerm.classList.add("matched");
+                selectedDef.classList.add("matched");
+                selectedTerm.disabled = true;
+                selectedDef.disabled = true;
+                matchedCount++;
+                document.getElementById("matchScore").textContent = `Treff: ${matchedCount} / 6`;
+                selectedTerm = null;
+                selectedDef = null;
+
+                if (matchedCount === matchPairs.length) {
+                    const fb = document.getElementById("matchFeedback");
+                    fb.textContent = "Flott jobba! Du har kobla alle omgrepa med rett forklaring.";
+                    fb.className = "feedback-msg show ok";
+                }
+            } else {
+                const t = selectedTerm;
+                const d = selectedDef;
+                t.classList.add("wrong");
+                d.classList.add("wrong");
+                setTimeout(() => {
+                    t.classList.remove("selected", "wrong");
+                    d.classList.remove("selected", "wrong");
+                }, 600);
+                selectedTerm = null;
+                selectedDef = null;
+            }
+        }
+    }
+
+    /* ==========================================
+       SPEL 2: KRONOLOGI (UTAN ÅRSTAL)
+       ========================================== */
+    const chronoEvents = [
+        { order: 1, text: "Arbeidarpartiet vert radikalisert og melder seg inn i den kommunistiske internasjonalen (Komintern)." },
+        { order: 2, text: "Etterkrigskrisa slår inn med prisfall, konkurser i hermetikkindustri og skipsfart, og høg arbeidsløyse." },
+        { order: 3, text: "Paripolitikken tvingar kronekursen opp og fører til gjeldskrise og tvangsauksjonar i bygdene." },
+        { order: 4, text: "Den store verdskrisa fører til massearbeidsløyse, og Vidkun Quisling skipar Nasjonal Samling." },
+        { order: 5, text: "Kriseforliket mellom AP og Bondepartiet og Hovedavtalen mellom LO og NAF legg grunnlaget for ny vekst." }
+    ];
+
+    let currentChrono = [];
+
+    function initChronoGame() {
+        currentChrono = shuffle(chronoEvents);
+        const fb = document.getElementById("chronoFeedback");
+        fb.className = "feedback-msg";
+        renderChrono();
+    }
+
+    function renderChrono() {
+        const list = document.getElementById("chronoList");
+        list.innerHTML = "";
+        currentChrono.forEach((ev, idx) => {
+            const row = document.createElement("div");
+            row.className = "chrono-item";
+            row.innerHTML = `
+                <span><strong>${idx + 1}.</strong> ${ev.text}</span>
+                <div class="chrono-controls">
+                    <button type="button" class="btn-small" onclick="moveChrono(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>↑</button>
+                    <button type="button" class="btn-small" onclick="moveChrono(${idx}, 1)" ${idx === currentChrono.length - 1 ? "disabled" : ""}>↓</button>
+                </div>
+            `;
+            list.appendChild(row);
+        });
+    }
+
+    function moveChrono(index, dir) {
+        const target = index + dir;
+        if (target < 0 || target >= currentChrono.length) return;
+        const temp = currentChrono[index];
+        currentChrono[index] = currentChrono[target];
+        currentChrono[target] = temp;
+        renderChrono();
+    }
+
+    function checkChrono() {
+        let correct = 0;
+        currentChrono.forEach((ev, idx) => {
+            if (ev.order === idx + 1) correct++;
+        });
+        const fb = document.getElementById("chronoFeedback");
+        if (correct === currentChrono.length) {
+            fb.textContent = "Heilt rett! Alle dei fem hendingane står i korrekt historisk rekkjefølgje.";
+            fb.className = "feedback-msg show ok";
+        } else {
+            fb.textContent = `Du har ${correct} av ${currentChrono.length} hendingar på rett plass. Prøv å justera rekkjefølgja!`;
+            fb.className = "feedback-msg show err";
+        }
+    }
+
+    /* ==========================================
+       SPEL 3: HURTIGQUIZ
+       ========================================== */
+    const quizData = [
+        {
+            q: "1. Kva var hovudårsaka til at paripolitikken på 1920-talet skapte så store problem for bønder, fiskarar og industri?",
+            options: [
+                "At den norske krona fall kraftig i verdi og gav hyperinflasjon",
+                "At krona vart tvinga opp i gamal gullverdi, noko som gav deflasjon, tyngre realgjeld og dyrare eksportvarer",
+                "At staten forbaud all eksport av fisk og trelast til Storbritannia"
+            ],
+            answer: 1
+        },
+        {
+            q: "2. Korleis klarte reiarlag i Haugesund (som Knutsen, Haaland og Wrangell) å koma seg ut av skipsfartskrisa?",
+            options: [
+                "Ved å satsa på stabil linjefart og moderne tankskip for oljefrakt (tankfart)",
+                "Ved å gå tilbake til seglskip utan motor",
+                "Ved å flytta all verksemd til jordbruk på Jæren"
+            ],
+            answer: 0
+        },
+        {
+            q: "3. Kvifor gjekk Arbeidarpartiet bort frå revolusjonslinja og inn i Kriseforliket i 1935?",
+            options: [
+                "Fordi det ikkje fanst arbeidsløyse i Norge etter 1930",
+                "Fordi verdskrisa og massearbeidsløysa kravde rask praktisk reformpolitikk og fleirtal på Stortinget",
+                "Fordi Komintern påla Arbeidarpartiet å samarbeida med Bondepartiet"
+            ],
+            answer: 1
+        },
+        {
+            q: "4. Kva er ei viktig forklaring på at Norge ikkje fekk ei fascistisk maktovertaking som i Tyskland og Italia?",
+            options: [
+                "Norge hadde ingen tapt verdskrig med bitre frikorps, men sterke demokratiske tradisjonar og tidleg kriseløysing",
+                "Det fanst ingen høgreradikale eller fascistiske organisasjonar i Norge",
+                "Vidkun Quisling nekta å stilla til stortingsval"
+            ],
+            answer: 0
+        },
+        {
+            q: "5. Kva innebar Omsetningslova (1930) og Råfisklova (1938)?",
+            options: [
+                "At staten selde alle norske kraftverk til utanlandske selskap",
+                "At bønder og fiskarar fekk lovfesta samvirke- og salsorganisasjonar som regulerte prisar og omsetnad",
+                "At all fagorganisering vart forboden under økonomiske kriser"
+            ],
+            answer: 1
+        }
+    ];
+
+    function initQuiz() {
+        const container = document.getElementById("quizContainer");
+        container.innerHTML = "";
+        quizData.forEach((item, qIdx) => {
+            const qDiv = document.createElement("div");
+            qDiv.className = "quiz-question";
+            let optsHtml = "";
+            item.options.forEach((opt, oIdx) => {
+                optsHtml += `
+                    <label class="quiz-option">
+                        <input type="radio" name="q${qIdx}" value="${oIdx}">
+                        <span>${opt}</span>
+                    </label>
+                `;
+            });
+            qDiv.innerHTML = `<p class="q-title">${item.q}</p><div class="quiz-options">${optsHtml}</div>`;
+            container.appendChild(qDiv);
+        });
+    }
+
+    function gradeQuiz() {
+        let score = 0;
+        let answered = 0;
+        quizData.forEach((item, qIdx) => {
+            const checked = document.querySelector(`input[name="q${qIdx}"]:checked`);
+            if (checked) {
+                answered++;
+                if (parseInt(checked.value, 10) === item.answer) score++;
+            }
+        });
+
+        const fb = document.getElementById("quizFeedback");
+        if (answered < quizData.length) {
+            fb.textContent = "Svar på alle fem spørsmåla før du rettar quizen.";
+            fb.className = "feedback-msg show err";
+            return;
+        }
+        fb.textContent = `Resultat: Du fekk ${score} av ${quizData.length} rette!`;
+        fb.className = score >= 4 ? "feedback-msg show ok" : "feedback-msg show err";
+    }
+
+    /* ==========================================
+       OPPLASTING OG EKSPORT AV WORD / PDF
+       ========================================== */
+    function handleFileUpload(event) {
+        const file = event.target.files[0];
+        const card = document.getElementById("uploadedFileCard");
+        if (!file) return;
+
+        const allowedExtensions = [".pdf", ".doc", ".docx"];
+        const fileNameLower = file.name.toLowerCase();
+        const isValid = allowedExtensions.some(ext => fileNameLower.endsWith(ext));
+
+        if (!isValid) {
+            card.style.display = "block";
+            card.style.borderLeftColor = "#b91c1c";
+            card.innerHTML = `<strong>❌ Ugyldig filformat:</strong> «${file.name}». Ver venleg og last opp ei Word-fil (.doc/.docx) eller ein PDF (.pdf).`;
+            return;
+        }
+
+        const sizeKB = (file.size / 1024).toFixed(1);
+        const now = new Date().toLocaleString("nn-NO");
+        const student = document.getElementById("studentName").value.trim() || "Ikkje oppgitt";
+
+        card.style.display = "block";
+        card.style.borderLeftColor = "#15803d";
+        card.innerHTML = `
+            <strong>✅ Fil lasta opp og klar for innlevering!</strong><br>
+            <span>Filnamn: <strong>${file.name}</strong> (${sizeKB} KB)</span><br>
+            <span>Elev: ${student} · Tidspunkt: ${now}</span>
+        `;
+    }
+
+    function collectAnswers() {
+        return {
+            name: document.getElementById("studentName").value.trim() || "Elev",
+            studentClass: document.getElementById("studentClass").value.trim() || "Historie Vg3",
+            q1: document.getElementById("ans1").value.trim() || "(Ikkje svara)",
+            q2: document.getElementById("ans2").value.trim() || "(Ikkje svara)",
+            q3: document.getElementById("ans3").value.trim() || "(Ikkje svara)",
+            q4: document.getElementById("ans4").value.trim() || "(Ikkje svara)"
+        };
+    }
+
+    async function exportToWord() {
+        const data = collectAnswers();
+        if (!window.docx) {
+            alert("Kunne ikkje laste Word-eksportbiblioteket. Sjekk internettilkoplinga.");
+            return;
+        }
+        const { Document, Packer, Paragraph, TextRun, HeadingLevel } = window.docx;
+
+        const doc = new Document({
+            sections: [{
+                properties: {},
+                children: [
+                    new Paragraph({ text: "Norges historie 1918–1940 – Oppgåvesvar", heading: HeadingLevel.HEADING_1 }),
+                    new Paragraph({
+                        children: [
+                            new TextRun({ text: `Namn: ${data.name}   |   Fag/Klasse: ${data.studentClass}`, bold: true })
+                        ]
+                    }),
+                    new Paragraph({ text: "" }),
+                    new Paragraph({ text: "Oppgåve 1: Mellomkrigskrisene og Rogaland (Stavanger, Haugesund og Sauda)", heading: HeadingLevel.HEADING_2 }),
+                    new Paragraph({ text: data.q1 }),
+                    new Paragraph({ text: "" }),
+                    new Paragraph({ text: "Oppgåve 2: Arbeidarpartiets forvandling (1918–1935)", heading: HeadingLevel.HEADING_2 }),
+                    new Paragraph({ text: data.q2 }),
+                    new Paragraph({ text: "" }),
+                    new Paragraph({ text: "Oppgåve 3: Fascisme og demokrati i Norge", heading: HeadingLevel.HEADING_2 }),
+                    new Paragraph({ text: data.q3 }),
+                    new Paragraph({ text: "" }),
+                    new Paragraph({ text: "Oppgåve 4: Vegen ut av krisa i 1930-åra", heading: HeadingLevel.HEADING_2 }),
+                    new Paragraph({ text: data.q4 })
+                ]
+            }]
+        });
+
+        const blob = await Packer.toBlob(doc);
+        saveAs(blob, `Svar_Norge_1918_1940_${data.name.replace(/\s+/g, "_")}.docx`);
+    }
+
+    function exportToPDF() {
+        const data = collectAnswers();
+        if (!window.jspdf) {
+            alert("Kunne ikkje laste PDF-biblioteket. Sjekk internettilkoplinga.");
+            return;
+        }
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF();
+        let y = 18;
+
+        const addWrapped = (title, body) => {
+            if (y > 265) { pdf.addPage(); y = 18; }
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(12);
+            pdf.text(title, 14, y);
+            y += 7;
+            pdf.setFont("helvetica", "normal");
+            pdf.setFontSize(10.5);
+            const lines = pdf.splitTextToSize(body, 180);
+            lines.forEach(line => {
+                if (y > 280) { pdf.addPage(); y = 18; }
+                pdf.text(line, 14, y);
+                y += 5.5;
+            });
+            y += 6;
+        };
+
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(16);
+        pdf.text("Norges historie 1918–1940 – Oppgåvesvar", 14, y);
+        y += 8;
+        pdf.setFontSize(10.5);
+        pdf.setFont("helvetica", "normal");
+        pdf.text(`Elev: ${data.name}   |   Klasse: ${data.studentClass}`, 14, y);
+        y += 12;
+
+        addWrapped("Oppgåve 1: Mellomkrigskrisene og Rogaland (Stavanger, Haugesund og Sauda)", data.q1);
+        addWrapped("Oppgåve 2: Arbeidarpartiets forvandling (1918–1935)", data.q2);
+        addWrapped("Oppgåve 3: Fascisme og demokrati i Norge", data.q3);
+        addWrapped("Oppgåve 4: Vegen ut av krisa i 1930-åra", data.q4);
+
+        pdf.save(`Svar_Norge_1918_1940_${data.name.replace(/\s+/g, "_")}.pdf`);
+    }
+
+    // Initialiser spel ved oppstart
+    initMatchGame();
+    initChronoGame();
+    initQuiz();
+</script>
+</body>
+</html>
